@@ -71,6 +71,7 @@ public static class DS2Offsets
         public static class SaveDataManagerOffsets
         {
             public const int SaveSlotStart = 0x0;
+            public const int LastSavedTime = 0x1360;
             public const int CurrentSaveSlotIdx = 0x1368;
         }
 

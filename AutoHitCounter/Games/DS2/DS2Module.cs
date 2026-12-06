@@ -121,15 +121,15 @@ public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
             _lastHit = DateTime.Now;
         }
 
+        _igtService.Update();
+        OnTimeChanged?.Invoke(_igtService.ElapsedMilliseconds);
+
         if (_eventService.ShouldSplit())
         {
             OnEventSet?.Invoke();
         }
 
         _eventLogReader.Poll();
-
-        _igtService.Update();
-        OnTimeChanged?.Invoke(_igtService.ElapsedMilliseconds);
     }
 
     private bool IsLoaded()

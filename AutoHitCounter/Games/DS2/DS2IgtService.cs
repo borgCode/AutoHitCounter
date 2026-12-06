@@ -13,14 +13,13 @@ namespace AutoHitCounter.Games.DS2;
 
 public class DS2IgtService(IMemoryService memoryService, HookManager hookManager, Action onRunStart)
 {
-    private long _baseMs;
-    private readonly Stopwatch _stopwatch = new();
+    private long _elapsedMs;
+    private bool _isStopped = true;
     private readonly nint _igtState = Base + IgtState;
 
     private const int SaveSlotSize = 0x1F0;
 
-    
-    public long ElapsedMilliseconds => _baseMs + _stopwatch.ElapsedMilliseconds;
+    public long ElapsedMilliseconds => _elapsedMs;
 
     public void InstallHooks()
     {
@@ -30,27 +29,30 @@ public class DS2IgtService(IMemoryService memoryService, HookManager hookManager
 
     public void InitializeFromCurrentState()
     {
-        if (!IsPlayerLoaded())
-            return;
-        
+        _isStopped = !IsPlayerLoaded();
+        if (!_isStopped) RefreshElapsed();
+    }
+
+    private void RefreshElapsed()
+    {
         var saveDataManager = ResolveSaveDataManager();
+        if (saveDataManager == IntPtr.Zero) return;
 
         var slotIndex = memoryService.Read<int>(
             saveDataManager + GameManagerImp.SaveDataManagerOffsets.CurrentSaveSlotIdx);
-
-        if (slotIndex < 0 || slotIndex >= 10)
-            return;
+        if (slotIndex < 0 || slotIndex >= 10) return;
 
         var slotBase = saveDataManager + slotIndex * SaveSlotSize;
         var playTime = memoryService.Read<uint>(slotBase + GameManagerImp.SaveSlotOffsets.PlayTime);
+        var lastSavedTime = memoryService.Read<long>(
+            saveDataManager + GameManagerImp.SaveDataManagerOffsets.LastSavedTime);
 
-        if (playTime == 0)
-            return;
+        var sinceSave = Stopwatch.GetTimestamp() - lastSavedTime;
+        if (sinceSave < 0) sinceSave = 0;
 
-        _baseMs = playTime * 1000L;
-        _stopwatch.Restart();
+        _elapsedMs = playTime * 1000L + sinceSave * 1000 / Stopwatch.Frequency;
     }
-    
+
     private nint ResolveSaveDataManager()
     {
         if (IsScholar)
@@ -84,39 +86,31 @@ public class DS2IgtService(IMemoryService memoryService, HookManager hookManager
     public void Update()
     {
         var status = memoryService.Read<int>(_igtState);
-        if (status == (int)DS2TimerStatus.NoChange) return;
-
-        memoryService.Write(_igtState, (int)DS2TimerStatus.NoChange);
-
-        switch (status)
+        if (status != (int)DS2TimerStatus.NoChange)
         {
-            case (int)DS2TimerStatus.NewGame:
-                _baseMs = 0;
-                _stopwatch.Restart();
-                onRunStart?.Invoke();
-                return;
-            case (int)DS2TimerStatus.StopTimer:
-                _stopwatch.Stop();
-                return;
-            case (int)DS2TimerStatus.LoadGame:
-                var saveDataManager = ResolveSaveDataManager();
-                var slotIndex =
-                    memoryService.Read<int>(saveDataManager +
-                                            GameManagerImp.SaveDataManagerOffsets.CurrentSaveSlotIdx);
-                if (slotIndex >= 0 && slotIndex < 10)
-                {
-                    var slotBase = saveDataManager + slotIndex * SaveSlotSize;
-                    _baseMs = memoryService.Read<uint>(slotBase + GameManagerImp.SaveSlotOffsets.PlayTime) * 1000L;
-                    _stopwatch.Restart();
-                }
+            memoryService.Write(_igtState, (int)DS2TimerStatus.NoChange);
 
-                return;
+            switch (status)
+            {
+                case (int)DS2TimerStatus.NewGame:
+                    _isStopped = false;
+                    onRunStart?.Invoke();
+                    break;
+                case (int)DS2TimerStatus.StopTimer:
+                    RefreshElapsed();
+                    _isStopped = true;
+                    return;
+                case (int)DS2TimerStatus.LoadGame:
+                    _isStopped = false;
+                    break;
+            }
         }
+
+        if (!_isStopped) RefreshElapsed();
     }
 
-    public void Stop() => _stopwatch.Stop();
-    
-    
+    public void Stop() => _isStopped = true;
+
 
     #region Scholar
 
