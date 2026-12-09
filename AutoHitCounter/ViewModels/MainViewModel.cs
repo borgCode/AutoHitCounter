@@ -527,7 +527,11 @@ namespace AutoHitCounter.ViewModels
         public void SaveRunState() =>
             _runStateService.SaveRunState(_activeProfile, Splits, CurrentSplit, IsRunComplete, InGameTime);
 
-        public void FlushRunState() => _runStateService.FlushRunState(_activeProfile);
+        public void FlushRunState()
+        {
+            SaveRunState();
+            _runStateService.FlushRunState(_activeProfile);
+        }
 
         #endregion
 
@@ -1136,16 +1140,16 @@ namespace AutoHitCounter.ViewModels
 
         private void RestoreSnapshot(RunSnapshot snapshot)
         {
+            UpdateInGameTime((long)snapshot.InGameTime.TotalMilliseconds);
             var toRestore = _runStateService.RestoreSnapshot(Splits, snapshot);
             _splitNav.SetPosition(toRestore, snapshot.IsRunComplete);
-            InGameTime = snapshot.InGameTime;
         }
 
         private void RestoreFromSavedRun(RunState state)
         {
+            UpdateInGameTime(state.IgtMilliseconds);
             var toRestore = _runStateService.RestoreFromSavedRun(Splits, state);
             _splitNav.SetPosition(toRestore, state.IsRunComplete);
-            InGameTime = TimeSpan.FromMilliseconds(state.IgtMilliseconds);
         }
 
         private void ResetSplits()
