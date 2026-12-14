@@ -729,6 +729,14 @@ namespace AutoHitCounter.ViewModels
             }
         }
 
+        private void ResetInGameTime()
+        {
+            InGameTime = TimeSpan.Zero;
+            _lastIgt = "0:00:00";
+            InGameTimeFormatted = _lastIgt;
+            _overlayServerService.BroadcastIgt(_lastIgt);
+        }
+
         private ProfileEditorWindow _profileEditorWindow;
         private EventLogWindow _eventLogWindow;
         private EventLogViewModel _eventLogViewModel;
@@ -1122,11 +1130,18 @@ namespace AutoHitCounter.ViewModels
             IsRunComplete = false;
             UpdateSplits();
             if (profile != null && _runStateService.TryGet(_selectedGame?.GameName, profile.Name, out var snapshot))
+            {
                 RestoreSnapshot(snapshot);
+            }
             else if (profile?.SavedRun != null)
+            {
                 RestoreFromSavedRun(profile.SavedRun);
+            }
             else
+            {
+                ResetInGameTime();
                 _splitNav.InitFresh();
+            }
 
             OnPropertyChanged(nameof(CurrentSplit));
             OnPropertyChanged(nameof(CurrentSplitNumber));
@@ -1177,8 +1192,7 @@ namespace AutoHitCounter.ViewModels
 
             _orchestrator.ManualReset();
 
-            InGameTime = TimeSpan.Zero;
-            InGameTimeFormatted = "0:00:00";
+            ResetInGameTime();
 
             if (_orchestrator.ActiveGame == _selectedGame)
                 _orchestrator.UpdateEvents(GetActiveEvents());
