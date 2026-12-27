@@ -15,6 +15,7 @@ public static class EldenRingCustomCodeOffsets
     public const int HasCountedKillBoxFlag = 0x6;
     public const int CheckThrowTransitionFlag = 0x7;
     public const int HasCountedSlideFallFlag = 0x8;
+    public const int HasCountedDeathblightFlag = 0x9;
     public const int Hit = 0x10;
     public const int CheckPlayerDead = 0x20;
 

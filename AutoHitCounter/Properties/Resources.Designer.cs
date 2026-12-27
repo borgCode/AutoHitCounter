@@ -904,10 +904,14 @@ namespace AutoHitCounter.Properties {
         /// <summary>
         ///   Looks up a localized string similar to 09 83 b8 00 00 00       or     DWORD PTR [rbx+0xb8],eax
         ///80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # d &lt;_main+0xd&gt;
-        ///74 06                   je     15 &lt;skip&gt;
-        ///ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 15 &lt;skip&gt;
-        ///000000000015 &lt;skip&gt;:
-        ///e9 00 00 00 00          jmp    1a &lt;skip+0x5&gt;.
+        ///74 31                   je     40 &lt;skip&gt;
+        ///ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 15 &lt;_main+0x15&gt;
+        ///83 f8 08                cmp    eax,0x8
+        ///75 26                   jne    40 &lt;skip&gt;
+        ///48 8b 4b 08             mov    rcx,QWORD PTR [rbx+0x8]
+        ///48 8b 89 90 01 00 00    mov    rcx,QWORD PTR [rcx+0x190]
+        ///48 8b 09                mov    rcx,QWORD PTR [rcx]
+        ///48 83 ec 2 [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string EldenRingAuxProc {
             get {
@@ -1121,15 +1125,14 @@ namespace AutoHitCounter.Properties {
         /// <summary>
         ///   Looks up a localized string similar to 50                      push   rax
         ///e8 00 00 00 00          call   6 &lt;_main+0x6&gt;
-        ///74 35                   je     3d &lt;exit&gt;
+        ///74 45                   je     4d &lt;exit&gt;
         ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # f &lt;_main+0xf&gt;
         ///48 3b 88 08 e5 01 00    cmp    rcx,QWORD PTR [rax+0x1e508]
-        ///75 25                   jne    3d &lt;exit&gt;
-        ///51                      push   rcx
-        ///48 83 ec 20             sub    rsp,0x20
-        ///48 8b 89 78 01 00 00    mov    rcx,QWORD PTR [rcx+0x178]
-        ///ba e0 4c 00 00          mov    edx,0x4ce0
-        ///e8 00 00 00 00          call  [rest of string was truncated]&quot;;.
+        ///75 35                   jne    4d &lt;exit&gt;
+        ///80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 1f &lt;_main+0x1f&gt;
+        ///c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 26 &lt;_main+0x26&gt;
+        ///75 25                   jne    4d &lt;exit&gt;
+        ///51    [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string EldenRingKillChr {
             get {

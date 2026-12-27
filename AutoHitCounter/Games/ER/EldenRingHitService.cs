@@ -40,6 +40,7 @@ public class EldenRingHitService(IMemoryService memoryService, HookManager hookM
         memoryService.Write(Base + InThrowFlag, false);
         memoryService.Write(Base + HasCountedKillBoxFlag, false);
         memoryService.Write(Base + HasCountedSlideFallFlag, false);
+        memoryService.Write(Base + HasCountedDeathblightFlag, false);
     }
 
     public void EnsureHooksInstalled()
@@ -193,12 +194,15 @@ public class EldenRingHitService(IMemoryService memoryService, HookManager hookM
     {
         var bytes = AsmLoader.GetAsmBytes(AsmScript.EldenRingAuxProc);
         var hit = Base + Hit;
+        var hasCountedDeathblightFlag = Base + HasCountedDeathblightFlag;
         var code = Base + AuxProc;
 
         AsmHelper.WriteRelativeOffsets(bytes, [
             (code + 0x6, checkAuxFlag, 7, 0x6 + 2),
             (code + 0xF, hit, 6, 0xF + 2),
-            (code + 0x15, Hooks.AuxProc + 6, 5, 0x15 + 1)
+            (code + 0x2C, Functions.IsNoDeathEnabled, 5, 0x2C + 1),
+            (code + 0x39, hasCountedDeathblightFlag, 7, 0x39 + 2),
+            (code + 0x40, Hooks.AuxProc + 6, 5, 0x40 + 1)
         ]);
 
         memoryService.WriteBytes(code, bytes);
@@ -313,14 +317,17 @@ public class EldenRingHitService(IMemoryService memoryService, HookManager hookM
         var bytes = AsmLoader.GetAsmBytes(AsmScript.EldenRingKillChr);
         var hit = Base + Hit;
         var checkPlayerDeadFunc = Base + CheckPlayerDead;
+        var hasCountedDeathblightFlag = Base + HasCountedDeathblightFlag;
 
         var code = Base + KillChr;
         AsmHelper.WriteRelativeOffsets(bytes, [
             (code + 0x1, checkPlayerDeadFunc, 5, 0x1 + 1),
             (code + 0x8, WorldChrMan.Base, 7, 0x8 + 3),
-            (code + 0x29, Functions.HasSpEffectId, 5, 0x29 + 1),
-            (code + 0x37, hit, 6, 0x37 + 2),
-            (code + 0x48, Hooks.KillChr + 10, 5, 0x48 + 1),
+            (code + 0x18, hasCountedDeathblightFlag, 7, 0x18 + 2),
+            (code + 0x1F, hasCountedDeathblightFlag, 7, 0x1F + 2),
+            (code + 0x39, Functions.HasSpEffectId, 5, 0x39 + 1),
+            (code + 0x47, hit, 6, 0x47 + 2),
+            (code + 0x58, Hooks.KillChr + 10, 5, 0x58 + 1),
         ]);
 
         AsmHelper.WriteImmediateDword(bytes, WorldChrMan.PlayerIns, 0xF + 3);
