@@ -318,8 +318,9 @@ public class EldenRingHitService(IMemoryService memoryService, HookManager hookM
         AsmHelper.WriteRelativeOffsets(bytes, [
             (code + 0x1, checkPlayerDeadFunc, 5, 0x1 + 1),
             (code + 0x8, WorldChrMan.Base, 7, 0x8 + 3),
-            (code + 0x18, hit, 6, 0x18 + 2),
-            (code + 0x29, Hooks.KillChr + 10, 5, 0x29 + 1),
+            (code + 0x29, Functions.HasSpEffectId, 5, 0x29 + 1),
+            (code + 0x37, hit, 6, 0x37 + 2),
+            (code + 0x48, Hooks.KillChr + 10, 5, 0x48 + 1),
         ]);
 
         AsmHelper.WriteImmediateDword(bytes, WorldChrMan.PlayerIns, 0xF + 3);

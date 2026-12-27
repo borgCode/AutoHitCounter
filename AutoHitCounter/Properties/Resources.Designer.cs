@@ -1121,16 +1121,15 @@ namespace AutoHitCounter.Properties {
         /// <summary>
         ///   Looks up a localized string similar to 50                      push   rax
         ///e8 00 00 00 00          call   6 &lt;_main+0x6&gt;
-        ///74 16                   je     1e &lt;exit&gt;
+        ///74 35                   je     3d &lt;exit&gt;
         ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # f &lt;_main+0xf&gt;
         ///48 3b 88 08 e5 01 00    cmp    rcx,QWORD PTR [rax+0x1e508]
-        ///75 06                   jne    1e &lt;exit&gt;
-        ///ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 1e &lt;exit&gt;
-        ///
-        ///00000000001e &lt;exit&gt;:
-        ///58                      pop    rax
-        ///48 89 cb                mov    rbx,rcx
-        ///48 8b 89 90 01 00 00    mov    rcx,Q [rest of string was truncated]&quot;;.
+        ///75 25                   jne    3d &lt;exit&gt;
+        ///51                      push   rcx
+        ///48 83 ec 20             sub    rsp,0x20
+        ///48 8b 89 78 01 00 00    mov    rcx,QWORD PTR [rcx+0x178]
+        ///ba e0 4c 00 00          mov    edx,0x4ce0
+        ///e8 00 00 00 00          call  [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string EldenRingKillChr {
             get {
