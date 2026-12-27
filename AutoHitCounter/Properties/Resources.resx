@@ -3498,4 +3498,42 @@ ff 25 00 00 00 00       jmp    QWORD PTR [rip+0x0]        # 1b &lt;_main+0x1b&gt
 00 00                   add    BYTE PTR [rax],al
 00 00                   add    BYTE PTR [rax],al</value>
   </data>
+  <data name="EldenRingSlideFall" xml:space="preserve">
+    <value>e8 00 00 00 00          call   5 &lt;_main+0x5&gt;
+50                      push   rax
+48 83 ec 28             sub    rsp,0x28
+48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 11 &lt;_main+0x11&gt;
+48 8b 80 08 e5 01 00    mov    rax,QWORD PTR [rax+0x1e508]
+48 39 43 08             cmp    QWORD PTR [rbx+0x8],rax
+75 5c                   jne    7a &lt;exit&gt;
+48 89 d9                mov    rcx,rbx
+e8 00 00 00 00          call   26 &lt;_main+0x26&gt;
+b8 00 00 a0 41          mov    eax,0x41a00000
+66 0f 6e c8             movd   xmm1,eax
+0f 2f c1                comiss xmm0,xmm1
+77 09                   ja     3d &lt;high&gt;
+c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 3b &lt;_main+0x3b&gt;
+eb 3d                   jmp    7a &lt;exit&gt;
+
+000000000000003d &lt;high&gt;:
+80 7c 24 28 00          cmp    BYTE PTR [rsp+0x28],0x0
+74 36                   je     7a &lt;exit&gt;
+80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 4b &lt;high+0xe&gt;
+75 2d                   jne    7a &lt;exit&gt;
+48 8b 4b 08             mov    rcx,QWORD PTR [rbx+0x8]
+48 8b 89 78 01 00 00    mov    rcx,QWORD PTR [rcx+0x178]
+ba 0a 01 00 00          mov    edx,0x10a
+e8 00 00 00 00          call   62 &lt;high+0x25&gt;
+84 c0                   test   al,al
+75 14                   jne    7a &lt;exit&gt;
+e8 00 00 00 00          call   6b &lt;high+0x2e&gt;
+74 0d                   je     7a &lt;exit&gt;
+c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 74 &lt;high+0x37&gt;
+ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 7a &lt;exit&gt;
+
+000000000000007a &lt;exit&gt;:
+48 83 c4 28             add    rsp,0x28
+58                      pop    rax
+e9 00 00 00 00          jmp    84 &lt;exit+0xa&gt;</value>
+  </data>
 </root>

@@ -33,6 +33,7 @@ public static class EldenRingPatterns
         scanner.Queue(nameof(KillChr), KillChr, addr => EldenRingOffsets.Hooks.KillChr = addr);
         scanner.Queue(nameof(HandleThrow), HandleThrow, addr => EldenRingOffsets.Hooks.HandleThrow = addr);
         scanner.Queue(nameof(ClearThrowState), ClearThrowState, addr => EldenRingOffsets.Hooks.ClearThrowState = addr);
+        scanner.Queue(nameof(SlideFall), SlideFall, addr => EldenRingOffsets.Hooks.SlideFall = addr);
         scanner.Queue(nameof(SetEvent), SetEvent, addr => EldenRingOffsets.Hooks.SetEvent = addr);
         scanner.Queue(nameof(StartNewGame), StartNewGame, addr => EldenRingOffsets.Hooks.StartNewGame = addr);
         
@@ -44,6 +45,8 @@ public static class EldenRingPatterns
         scanner.Queue(nameof(IsNoDeathEnabled), IsNoDeathEnabled, addr => EldenRingOffsets.Functions.IsNoDeathEnabled = addr);
         scanner.Queue(nameof(IsTorrent), IsTorrent, addr => EldenRingOffsets.Functions.IsTorrent = addr);
         scanner.Queue(nameof(EnvKillingOriginal), EnvKillingOriginal, addr => EldenRingOffsets.Functions.EnvKillingOriginal = addr);
+        scanner.Queue(nameof(IsSliding), IsSliding, addr => EldenRingOffsets.Functions.IsSliding = addr);
+        scanner.Queue(nameof(GetFallHeight), GetFallHeight, addr => EldenRingOffsets.Functions.GetFallHeight = addr);
         
         
         scanner.Queue(nameof(NoLogo), NoLogo, addr => EldenRingOffsets.Patches.NoLogo = addr);
@@ -241,6 +244,16 @@ public static class EldenRingPatterns
     );
 
 
+    public static readonly Pattern SlideFall = new(
+        [
+            0x80, 0xB9, 0x92, 0x00, 0x00, 0x00, 0x00, 0x74, 0x00, 0xE8, 0x00, 0x00, 0x00, 0x00, 0x84, 0xC0, 0x75, 0x00,
+            0x48, 0x8B, 0xCB, 0xE8, 0x00, 0x00, 0x00, 0x00, 0x0F, 0x28, 0xF0
+        ],
+        "xxxxxxxx?x????xxx?xxxx????xxx",
+        0x9,
+        AddressingMode.Absolute
+    );
+
     public static readonly Pattern SetEvent = new(
         [
             0x48, 0x89, 0x5C, 0x24, 0x08, 0x44, 0x8B, 0x49, 0x1C, 0x44, 0x8B, 0xD2, 0x33, 0xD2, 0x41, 0x8B, 0xC2,
@@ -304,6 +317,30 @@ public static class EldenRingPatterns
         5
     );
     
+    public static readonly Pattern IsSliding = new(
+        [
+            0x80, 0xB9, 0x92, 0x00, 0x00, 0x00, 0x00, 0x74, 0x00, 0xE8, 0x00, 0x00, 0x00, 0x00, 0x84, 0xC0, 0x75, 0x00,
+            0x48, 0x8B, 0xCB, 0xE8, 0x00, 0x00, 0x00, 0x00, 0x0F, 0x28, 0xF0
+        ],
+        "xxxxxxxx?x????xxx?xxxx????xxx",
+        0x9,
+        AddressingMode.Relative,
+        1,
+        5
+    );
+
+    public static readonly Pattern GetFallHeight = new(
+        [
+            0x80, 0xB9, 0x92, 0x00, 0x00, 0x00, 0x00, 0x74, 0x00, 0xE8, 0x00, 0x00, 0x00, 0x00, 0x84, 0xC0, 0x75, 0x00,
+            0x48, 0x8B, 0xCB, 0xE8, 0x00, 0x00, 0x00, 0x00, 0x0F, 0x28, 0xF0
+        ],
+        "xxxxxxxx?x????xxx?xxxx????xxx",
+        0x15,
+        AddressingMode.Relative,
+        1,
+        5
+    );
+
     public static readonly Pattern IsNoDeathEnabled = new(
         new byte[] { 0x40, 0x53, 0x48, 0x83, 0xEC, 0x20, 0xF6, 0x81, 0x9B, 0x01, 0x00, 0x00, 0x01, 0x48, 0x8B, 0xD9, 0x74, 0x08, 0xB0, 0x01, 0x48, 0x83, 0xC4, 0x20, 0x5B, 0xC3 },
         "xxxxxxxxxxxxxxxxxxxxxxxxxx",

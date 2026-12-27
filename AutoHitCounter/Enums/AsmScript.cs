@@ -92,6 +92,7 @@ public enum AsmScript
     EldenRingKillChr,
     EldenRingHandleThrow,
     EldenRingClearThrowState,
+    EldenRingSlideFall,
     EldenRingEventLog,
     EldenRingRunStart,
     

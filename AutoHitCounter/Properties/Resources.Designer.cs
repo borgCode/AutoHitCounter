@@ -1150,6 +1150,25 @@ namespace AutoHitCounter.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to e8 00 00 00 00          call   5 &lt;_main+0x5&gt;
+        ///50                      push   rax
+        ///48 83 ec 28             sub    rsp,0x28
+        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 11 &lt;_main+0x11&gt;
+        ///48 8b 80 08 e5 01 00    mov    rax,QWORD PTR [rax+0x1e508]
+        ///48 39 43 08             cmp    QWORD PTR [rbx+0x8],rax
+        ///75 5c                   jne    7a &lt;exit&gt;
+        ///48 89 d9                mov    rcx,rbx
+        ///e8 00 00 00 00          call   26 &lt;_main+0x26&gt;
+        ///b8 00 00 a0 41          mov    eax,0x41a00000
+        ///66 0f 6e c8     [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string EldenRingSlideFall {
+            get {
+                return ResourceManager.GetString("EldenRingSlideFall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 53                      push   rbx
         ///50                      push   rax
         ///41 50                   push   r8

@@ -137,6 +137,7 @@ public static class EldenRingOffsets
         public static nint KillChr;
         public static nint HandleThrow;
         public static nint ClearThrowState;
+        public static nint SlideFall;
         public static nint SetEvent;
         public static nint StartNewGame;
     }
@@ -150,6 +151,8 @@ public static class EldenRingOffsets
         public static nint IsNoDeathEnabled;
         public static nint IsTorrent;
         public static nint EnvKillingOriginal;
+        public static nint IsSliding;
+        public static nint GetFallHeight;
     }
 
     public static class Patches
@@ -606,6 +609,30 @@ public static class EldenRingOffsets
         };
 
 
+        Hooks.SlideFall = moduleBase + Version switch
+        {
+            Version1_2_0 => 0x444AE7,
+            Version1_2_1 or Version1_2_2 => 0x444B57,
+            Version1_2_3 => 0x444C77,
+            Version1_3_0 or Version1_3_1 or Version1_3_2 => 0x4458D7,
+            Version1_4_0 => 0x4480F7,
+            Version1_4_1 => 0x448007,
+            Version1_5_0 => 0x448387,
+            Version1_6_0 => 0x4493E7,
+            Version1_7_0 => 0x449537,
+            Version1_8_0 or Version1_8_1 => 0x44AEC7,
+            Version1_9_0 or Version1_9_1 => 0x44B007,
+            Version2_0_0 or Version2_0_1 => 0x44B1A7,
+            Version2_2_0 or Version2_2_3 => 0x44DF97,
+            Version2_3_0 => 0x44E0A7,
+            Version2_4_0 or Version2_5_0 => 0x44E0E7,
+            Version2_6_0 or Version2_6_1 => 0x44E0B7,
+            Version2_6_2 => 0x44DFA7,
+            Version2_7_0 or Version2_7_1 => 0x44E507,
+            _ => 0
+        };
+
+
         Hooks.SetEvent = moduleBase + Version switch
         {
             Version1_2_0 => 0x5D9E40,
@@ -759,6 +786,54 @@ public static class EldenRingOffsets
         };
 
 
+        Functions.IsSliding = moduleBase + Version switch
+        {
+            Version1_2_0 => 0x3ECAC0,
+            Version1_2_1 or Version1_2_2 => 0x3ECB30,
+            Version1_2_3 => 0x3ECC50,
+            Version1_3_0 or Version1_3_1 or Version1_3_2 => 0x3ED430,
+            Version1_4_0 => 0x3EF940,
+            Version1_4_1 => 0x3EF940,
+            Version1_5_0 => 0x3EFD10,
+            Version1_6_0 => 0x3F0AF0,
+            Version1_7_0 => 0x3F0B40,
+            Version1_8_0 or Version1_8_1 => 0x3F2030,
+            Version1_9_0 or Version1_9_1 => 0x3F2160,
+            Version2_0_0 or Version2_0_1 => 0x3F2230,
+            Version2_2_0 or Version2_2_3 => 0x3F48F0,
+            Version2_3_0 => 0x3F4900,
+            Version2_4_0 or Version2_5_0 => 0x3F4920,
+            Version2_6_0 or Version2_6_1 => 0x3F48F0,
+            Version2_6_2 => 0x3F47F0,
+            Version2_7_0 or Version2_7_1 => 0x3F4A20,
+            _ => 0
+        };
+
+
+        Functions.GetFallHeight = moduleBase + Version switch
+        {
+            Version1_2_0 => 0x444820,
+            Version1_2_1 or Version1_2_2 => 0x444890,
+            Version1_2_3 => 0x4449B0,
+            Version1_3_0 or Version1_3_1 or Version1_3_2 => 0x445610,
+            Version1_4_0 => 0x447E30,
+            Version1_4_1 => 0x447D40,
+            Version1_5_0 => 0x4480C0,
+            Version1_6_0 => 0x449120,
+            Version1_7_0 => 0x449270,
+            Version1_8_0 or Version1_8_1 => 0x44AC00,
+            Version1_9_0 or Version1_9_1 => 0x44AD40,
+            Version2_0_0 or Version2_0_1 => 0x44AEE0,
+            Version2_2_0 or Version2_2_3 => 0x44DCD0,
+            Version2_3_0 => 0x44DDE0,
+            Version2_4_0 or Version2_5_0 => 0x44DE20,
+            Version2_6_0 or Version2_6_1 => 0x44DDF0,
+            Version2_6_2 => 0x44DCE0,
+            Version2_7_0 or Version2_7_1 => 0x44E240,
+            _ => 0
+        };
+
+
         Functions.IsNoDeathEnabled = moduleBase + Version switch
         {
             Version1_2_0 => 0x42E580,
@@ -884,6 +959,7 @@ public static class EldenRingOffsets
         PrintOffset("KillChr", Hooks.KillChr);
         PrintOffset("HandleThrow", Hooks.HandleThrow);
         PrintOffset("ClearThrowState", Hooks.ClearThrowState);
+        PrintOffset("SlideFall", Hooks.SlideFall);
         PrintOffset("SetEvent", Hooks.SetEvent);
         PrintOffset("StartNewGame", Hooks.StartNewGame);
 
@@ -896,6 +972,8 @@ public static class EldenRingOffsets
         PrintOffset("IsNoDeathEnabled", Functions.IsNoDeathEnabled);
         PrintOffset("IsTorrent", Functions.IsTorrent);
         PrintOffset("EnvKillingOriginal", Functions.EnvKillingOriginal);
+        PrintOffset("IsSliding", Functions.IsSliding);
+        PrintOffset("GetFallHeight", Functions.GetFallHeight);
 
 
         Console.WriteLine("\n--- Patches ---");

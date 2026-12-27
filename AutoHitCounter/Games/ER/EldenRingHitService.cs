@@ -32,12 +32,14 @@ public class EldenRingHitService(IMemoryService memoryService, HookManager hookM
         InstallKillChrHook();
         InstallHandleThrowHook();
         InstallClearThrowStateHook();
+        InstallSlideFallHook();
     }
 
     public void ResetFlags()
     {
         memoryService.Write(Base + InThrowFlag, false);
         memoryService.Write(Base + HasCountedKillBoxFlag, false);
+        memoryService.Write(Base + HasCountedSlideFallFlag, false);
     }
 
     public void EnsureHooksInstalled()
@@ -367,5 +369,32 @@ public class EldenRingHitService(IMemoryService memoryService, HookManager hookM
 
         memoryService.WriteBytes(code, bytes);
         InstallHook(code, Hooks.ClearThrowState, [0x40, 0x53, 0x48, 0x83, 0xEC, 0x30]);
+    }
+
+    private void InstallSlideFallHook()
+    {
+        var bytes = AsmLoader.GetAsmBytes(AsmScript.EldenRingSlideFall);
+        var hit = Base + Hit;
+        var hasCountedFlag = Base + HasCountedSlideFallFlag;
+        var checkPlayerDeadFunc = Base + CheckPlayerDead;
+        var code = Base + SlideFall;
+
+        AsmHelper.WriteRelativeOffsets(bytes, [
+            (code, Functions.IsSliding, 5, 1),
+            (code + 0xA, WorldChrMan.Base, 7, 0xA + 3),
+            (code + 0x21, Functions.GetFallHeight, 5, 0x21 + 1),
+            (code + 0x34, hasCountedFlag, 7, 0x34 + 2),
+            (code + 0x44, hasCountedFlag, 7, 0x44 + 2),
+            (code + 0x5D, Functions.HasStateInfo, 5, 0x5D + 1),
+            (code + 0x66, checkPlayerDeadFunc, 5, 0x66 + 1),
+            (code + 0x6D, hasCountedFlag, 7, 0x6D + 2),
+            (code + 0x74, hit, 6, 0x74 + 2),
+            (code + 0x7F, Hooks.SlideFall + 5, 5, 0x7F + 1),
+        ]);
+
+        AsmHelper.WriteImmediateDword(bytes, WorldChrMan.PlayerIns, 0x11 + 3);
+
+        memoryService.WriteBytes(code, bytes);
+        InstallHook(code, Hooks.SlideFall, AsmHelper.BuildNearCall(Hooks.SlideFall, Functions.IsSliding));
     }
 }
