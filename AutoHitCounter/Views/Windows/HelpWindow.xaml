@@ -93,8 +93,8 @@
                             </TextBlock>
                             <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource EditorSplitsBrush}"
                                        Margin="0,10,0,0" LineHeight="22">
-                                Auto Hit Counter is a tool which tracks boss hits in all From Software Titles that are available on PC
-                                (Dark Souls Remastered,Dark Souls 2,Dark Souls 3, Sekiro and Elden Ring).
+                                Auto Hit Counter is a tool which tracks boss hits in Dark Souls (Prepare to Die Edition), Dark Souls Remastered,
+                                Dark Souls 2, Dark Souls 3, Sekiro, Elden Ring, Nightreign and Bloodborne (on shadPS4 and BBport).
                                 This tool both increment hits and advance splits once a boss is defeated automatically, while the tool is capable of counting every instance of a hit it only adds one for every 3 seconds to avoid counting 20 on attacks similar to Malenia's Waterfowl Dance.
                             </TextBlock>
                             <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource EditorSplitsBrush}"

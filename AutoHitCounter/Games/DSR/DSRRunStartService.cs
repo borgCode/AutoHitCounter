@@ -29,7 +29,7 @@ public class DSRRunStartService(IMemoryService memoryService, HookManager hookMa
         EnsureHookInstalled();
         if (memoryService.Read<byte>(Base + RunStartFlag) != 1)
             return false;
-        memoryService.WriteBytes(Base + RunStartFlag, [0]);
+        memoryService.Write(Base + RunStartFlag, false);
         return true;
     }
 

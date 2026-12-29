@@ -28,7 +28,7 @@ public class BBRunStartService(IMemoryService memoryService, HookManager hookMan
     {
         if (memoryService.Read<byte>(Base + RunStartFlag) != 1)
             return false;
-        memoryService.WriteBytes(Base + RunStartFlag, [0]);
+        memoryService.Write(Base + RunStartFlag, false);
         return true;
     }
 }

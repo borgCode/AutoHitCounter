@@ -20,7 +20,7 @@ public class SettingsViewModel : BaseViewModel
     public event Action OnGameSettingChanged;
 
     public IReadOnlyList<GameTitle> GameTitles { get; } = EnumExtensions.GetValues<GameTitle>()
-        .Where(title => title != GameTitle.DarkSoulsRemastered && title != GameTitle.Manual).ToList();
+        .Where(title => title != GameTitle.DarkSouls && title != GameTitle.DarkSoulsRemastered && title != GameTitle.Manual).ToList();
 
     private GameTitle _selectedSettingsGame;
     private OverlaySettingsWindow _overlaySettingsWindow;

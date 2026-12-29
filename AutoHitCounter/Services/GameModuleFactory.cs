@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using AutoHitCounter.Enums;
 using AutoHitCounter.Games.BB;
+using AutoHitCounter.Games.DS;
 using AutoHitCounter.Games.DS2;
 using AutoHitCounter.Games.DS3;
 using AutoHitCounter.Games.DSR;
@@ -34,6 +35,7 @@ public class GameModuleFactory(
 
     private static readonly Dictionary<GameTitle, GameRegistration> Registrations = new()
     {
+        [GameTitle.DarkSouls]           = new(["darksouls"], "DSREvents", true),
         [GameTitle.DarkSoulsRemastered] = new(["darksoulsremastered"], "DSREvents", true),
         [GameTitle.DarkSouls2]          = new(["darksoulsii"], "DS2Events", true),
         [GameTitle.DarkSouls3]          = new(["darksoulsiii"], "DS3Events", true),
@@ -65,6 +67,7 @@ public class GameModuleFactory(
 
         return game.Title switch
         {
+            GameTitle.DarkSouls           => new DSModule(memoryService, stateService, hookManager, tickService, events),
             GameTitle.DarkSoulsRemastered => new DSRModule(memoryService, stateService, hookManager, tickService, events),
             GameTitle.DarkSouls2          => new DS2Module(memoryService, stateService, hookManager, tickService, events, rules),
             GameTitle.DarkSouls3          => new DS3Module(memoryService, stateService, hookManager, tickService, events),

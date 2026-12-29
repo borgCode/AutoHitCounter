@@ -148,6 +148,13 @@
     <Compile Include="Games\BB\BBOffsets.cs" />
     <Compile Include="Games\BB\BBRunStartService.cs" />
     <Compile Include="Games\BB\BBSettingsService.cs" />
+    <Compile Include="Games\DS\DSCustomCodeOffsets.cs" />
+    <Compile Include="Games\DS\DSEmevdEventService.cs" />
+    <Compile Include="Games\DS\DSEventService.cs" />
+    <Compile Include="Games\DS\DSHitService.cs" />
+    <Compile Include="Games\DS\DSModule.cs" />
+    <Compile Include="Games\DS\DSOffsets.cs" />
+    <Compile Include="Games\DS\DSRunStartService.cs" />
     <Compile Include="Games\DS2\DS2EventService.cs" />
     <Compile Include="Games\DS2\DS2HitService.cs" />
     <Compile Include="Games\DS2\DS2IgtService.cs" />

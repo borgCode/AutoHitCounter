@@ -7,6 +7,7 @@ public static class GameFlagRegistry
 {
     private static readonly Dictionary<GameTitle, IReadOnlyList<(string Key, string DisplayName)>> _flags = new()
     {
+        [GameTitle.DarkSouls] = [],
         [GameTitle.DarkSoulsRemastered] = [],
         [GameTitle.DarkSouls2] =
         [

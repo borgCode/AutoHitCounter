@@ -665,6 +665,121 @@ namespace AutoHitCounter.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 8b 15 00 00 00 00       mov    edx,DWORD PTR ds:0x0
+        ///85 d2                   test   edx,edx
+        ///74 6e                   je     78 &lt;original&gt;
+        ///3b 72 3c                cmp    esi,DWORD PTR [edx+0x3c]
+        ///75 69                   jne    78 &lt;original&gt;
+        ///85 ff                   test   edi,edi
+        ///74 65                   je     78 &lt;original&gt;
+        ///39 f7                   cmp    edi,esi
+        ///74 61                   je     78 &lt;original&gt;
+        ///81 7f 64 69 12 08 00    cmp    DWORD PTR [edi+0x64],0x81269
+        ///74 58                   je     78 &lt;or [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string DSApplySpEffectAndProcessStatus {
+            get {
+                return ResourceManager.GetString("DSApplySpEffectAndProcessStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to a1 00 00 00 00          mov    eax,ds:0x0
+        ///8d 0c 80                lea    ecx,[eax+eax*4]
+        ///89 b1 00 00 00 00       mov    DWORD PTR [ecx+0x0],esi
+        ///c6 81 00 00 00 00 01    mov    BYTE PTR [ecx+0x0],0x1
+        ///40                      inc    eax
+        ///25 ff 01 00 00          and    eax,0x1ff
+        ///a3 00 00 00 00          mov    ds:0x0,eax
+        ///a1 00 00 00 00          mov    eax,ds:0x0
+        ///e9 fc ff ff ff          jmp    26 &lt;_main+0x26&gt;.
+        /// </summary>
+        internal static string DSEmevdEventLog {
+            get {
+                return ResourceManager.GetString("DSEmevdEventLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 50                      push   eax
+        ///51                      push   ecx
+        ///a1 00 00 00 00          mov    eax,ds:0x0
+        ///8d 0c 80                lea    ecx,[eax+eax*4]
+        ///8b 54 24 0c             mov    edx,DWORD PTR [esp+0xc]
+        ///89 91 00 00 00 00       mov    DWORD PTR [ecx+0x0],edx
+        ///80 7c 24 10 00          cmp    BYTE PTR [esp+0x10],0x0
+        ///0f 95 81 00 00 00 00    setne  BYTE PTR [ecx+0x0]
+        ///40                      inc    eax
+        ///25 ff 01 00 00          and    eax,0x1ff
+        ///a3 00 00 00 00          mov    ds:0x0,eax
+        ///59        [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string DSEventLog {
+            get {
+                return ResourceManager.GetString("DSEventLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to f6 86 ff 01 00 00 04    test   BYTE PTR [esi+0x1ff],0x4
+        ///75 38                   jne    41 &lt;done&gt;
+        ///8b 06                   mov    eax,DWORD PTR [esi]
+        ///8b 90 74 02 00 00       mov    edx,DWORD PTR [eax+0x274]
+        ///6a 00                   push   0x0
+        ///89 f1                   mov    ecx,esi
+        ///ff d2                   call   edx
+        ///84 c0                   test   al,al
+        ///75 26                   jne    41 &lt;done&gt;
+        ///8b 86 d4 02 00 00       mov    eax,DWORD PTR [esi+0x2d4]
+        ///01 f8                   add    eax,edi
+        ///7f 15         [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string DSFallDamage {
+            get {
+                return ResourceManager.GetString("DSFallDamage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 85 c0                   test   eax,eax
+        ///74 4a                   je     4e &lt;original&gt;
+        ///8b 0d 00 00 00 00       mov    ecx,DWORD PTR ds:0x0
+        ///85 c9                   test   ecx,ecx
+        ///74 40                   je     4e &lt;original&gt;
+        ///8b 49 3c                mov    ecx,DWORD PTR [ecx+0x3c]
+        ///85 c9                   test   ecx,ecx
+        ///74 39                   je     4e &lt;original&gt;
+        ///3b 4c 24 04             cmp    ecx,DWORD PTR [esp+0x4]
+        ///75 33                   jne    4e &lt;original&gt;
+        ///83 b9 d4 02 00 00 00    cmp    DWORD PTR [ [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string DSKillBox {
+            get {
+                return ResourceManager.GetString("DSKillBox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 55                      push   ebp
+        ///89 e5                   mov    ebp,esp
+        ///83 ec 04                sub    esp,0x4
+        ///c7 45 fc 00 00 00 00    mov    DWORD PTR [ebp-0x4],0x0
+        ///a1 00 00 00 00          mov    eax,ds:0x0
+        ///85 c0                   test   eax,eax
+        ///74 7d                   je     93 &lt;call_original&gt;
+        ///8b 40 3c                mov    eax,DWORD PTR [eax+0x3c]
+        ///85 c0                   test   eax,eax
+        ///74 76                   je     93 &lt;call_original&gt;
+        ///3b 45 08                cmp    eax,DWORD PTR [ebp+0x8]
+        ///75 [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string DSProcessHit {
+            get {
+                return ResourceManager.GetString("DSProcessHit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 48 89 7c 24 40          mov    QWORD PTR [rsp+0x40],rdi
         ///50                      push   rax
         ///48 b8 00 00 00 00 00    movabs rax,0x0
@@ -878,6 +993,36 @@ namespace AutoHitCounter.Properties {
         internal static string DSRSetThrowState {
             get {
                 return ResourceManager.GetString("DSRSetThrowState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 8b 15 00 00 00 00       mov    edx,DWORD PTR ds:0x0
+        ///c6 05 00 00 00 00 01    mov    BYTE PTR ds:0x0,0x1
+        ///e9 fc ff ff ff          jmp    e &lt;_main+0xe&gt;.
+        /// </summary>
+        internal static string DSRunStart {
+            get {
+                return ResourceManager.GetString("DSRunStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 83 7c 24 08 00          cmp    DWORD PTR [esp+0x8],0x0
+        ///7f 21                   jg     28 &lt;original&gt;
+        ///85 db                   test   ebx,ebx
+        ///79 1d                   jns    28 &lt;original&gt;
+        ///83 bf d4 02 00 00 00    cmp    DWORD PTR [edi+0x2d4],0x0
+        ///7e 14                   jle    28 &lt;original&gt;
+        ///a1 00 00 00 00          mov    eax,ds:0x0
+        ///85 c0                   test   eax,eax
+        ///74 0b                   je     28 &lt;original&gt;
+        ///3b 78 3c                cmp    edi,DWORD PTR [eax+0x3c]
+        ///75 06                   jne    28  [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string DSSpEffectHpCheck {
+            get {
+                return ResourceManager.GetString("DSSpEffectHpCheck", resourceCulture);
             }
         }
         

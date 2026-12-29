@@ -6,6 +6,9 @@ namespace AutoHitCounter.Enums;
 
 public enum GameTitle
 {
+    [Description("Dark Souls")]
+    DarkSouls,
+
     [Description("Dark Souls Remastered")]
     DarkSoulsRemastered,
     

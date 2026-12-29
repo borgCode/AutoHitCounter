@@ -4,6 +4,15 @@ namespace AutoHitCounter.Enums;
 
 public enum AsmScript
 {
+    DSProcessHit,
+    DSEventLog,
+    DSEmevdEventLog,
+    DSApplySpEffectAndProcessStatus,
+    DSFallDamage,
+    DSSpEffectHpCheck,
+    DSKillBox,
+    DSRunStart,
+
     DSRHit,
     DSRApplyHealthDelta,
     DSRKillChr,

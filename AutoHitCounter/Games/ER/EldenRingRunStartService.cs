@@ -29,7 +29,7 @@ public class EldenRingRunStartService(IMemoryService memoryService, HookManager 
         EnsureHookInstalled();
         if (memoryService.Read<byte>(Base + RunStartFlag) != 1)
             return false;
-        memoryService.WriteBytes(Base + RunStartFlag, [0]);
+        memoryService.Write(Base + RunStartFlag, false);
         return true;
     }
 
