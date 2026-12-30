@@ -80,7 +80,7 @@ public static class DS2Offsets
             public const int PlayTime = 0x1CC;
         }
 
-        public static int PlayerCtrl => IsScholar ? 0xD0 : 0x74;
+        public static int Step => IsScholar ? 0x24AC : 0xDEC;
     }
 
     public static nint MapId;

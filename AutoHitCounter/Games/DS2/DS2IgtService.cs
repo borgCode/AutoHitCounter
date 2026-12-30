@@ -27,9 +27,9 @@ public class DS2IgtService(IMemoryService memoryService, HookManager hookManager
         else InstallVanillaHooks();
     }
 
-    public void InitializeFromCurrentState()
+    public void InitializeFromCurrentState(bool isLoaded)
     {
-        _isStopped = !IsPlayerLoaded();
+        _isStopped = !isLoaded;
         if (!_isStopped) RefreshElapsed();
     }
 
@@ -66,20 +66,6 @@ public class DS2IgtService(IMemoryService memoryService, HookManager hookManager
             var gameMan = memoryService.Read<int>(GameManagerImp.Base);
             var gameDataMan = memoryService.Read<int>(gameMan + GameManagerImp.GameDataManager);
             return memoryService.Read<int>(gameDataMan + GameManagerImp.SaveDataManager);
-        }
-    }
-
-    private bool IsPlayerLoaded()
-    {
-        if (IsScholar)
-        {
-            var gameMan = memoryService.Read<nint>(GameManagerImp.Base);
-            return memoryService.Read<nint>(gameMan + GameManagerImp.PlayerCtrl) != IntPtr.Zero;
-        }
-        else
-        {
-            var gameMan = memoryService.Read<int>(GameManagerImp.Base);
-            return (nint)memoryService.Read<int>(gameMan + GameManagerImp.PlayerCtrl) != IntPtr.Zero;
         }
     }
 

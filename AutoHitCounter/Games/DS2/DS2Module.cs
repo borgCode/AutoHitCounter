@@ -24,6 +24,7 @@ public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
     private DS2EventService _eventService;
     private DS2SettingsService _settingsService;
     private DS2IgtService _igtService;
+    private const int InGameStep = 30;
     private EventLogReader _eventLogReader;
     private readonly IHitRulesProvider _rules;
 
@@ -87,7 +88,7 @@ public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
         _hitService.InstallHooks();
         _eventService.InstallHook();
         _igtService.InstallHooks();
-        _igtService.InitializeFromCurrentState();
+        _igtService.InitializeFromCurrentState(IsLoaded());
 
         ApplyRules();
 
@@ -134,16 +135,10 @@ public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
 
     private bool IsLoaded()
     {
-        if (IsScholar)
-        {
-            var gameMan = _memoryService.Read<nint>(GameManagerImp.Base);
-            return _memoryService.Read<nint>(gameMan + GameManagerImp.PlayerCtrl) != IntPtr.Zero;
-        }
-        else
-        {
-            var gameMan = _memoryService.Read<int>(GameManagerImp.Base);
-            return (nint)_memoryService.Read<int>(gameMan + GameManagerImp.PlayerCtrl) != IntPtr.Zero;
-        }
+        var gameMan = IsScholar
+            ? _memoryService.Read<nint>(GameManagerImp.Base)
+            : _memoryService.Read<int>(GameManagerImp.Base);
+        return _memoryService.Read<int>(gameMan + GameManagerImp.Step) == InGameStep;
     }
     
     public void Dispose()
