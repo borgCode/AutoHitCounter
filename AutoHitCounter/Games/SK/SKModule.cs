@@ -135,6 +135,7 @@ public class SKModule : IGameModule, IDisposable, IVersionedGameModule
     public void Dispose()
     {
         _stateService.Unsubscribe(State.Attached, Initialize);
+        _rules.OnHitRulesChanged -= ApplyRules;
         _tickService.UnregisterGameTick();
         OnHit = null;
         OnEventSet = null;
