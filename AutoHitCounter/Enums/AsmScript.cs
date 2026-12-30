@@ -71,19 +71,17 @@ public enum AsmScript
     
     
     SKCheckPlayerDead,
-    SKHit,
+    SKReadThrowState,
+    SKProcessHit,
     SKLethalFall,
     SKFadeFall,
     SKApplyHealthDelta,
-    SKPostHit,
-    SKStaggerIgnoreCheck,
     SKAuxProc,
     SKCheckAuxAttacker,
     SKHkbFireEvent,
     SKFadeFallHeight,
     SKDeferredFallCheck,
     SKApplySpEffectDamage,
-    SKSakuraDance,
     SKEventLog,
     SKRunStart,
 

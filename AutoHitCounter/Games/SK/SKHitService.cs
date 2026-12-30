@@ -16,20 +16,18 @@ public class SKHitService(IMemoryService memoryService, HookManager hookManager)
     public void InstallHooks()
     {
         WritePlayerDeadCheck();
+        WriteReadThrowState();
 
-        InstallHitHook();
-        InstallPostHitHook();
+        InstallProcessHitHook();
         InstallLethalFall();
         InstallFadeFall();
         InstallApplyHealthDeltaHook();
-        InstallStaggerIgnoreCheck();
         InstallAuxProcHook();
         InstallCheckAuxAttackerHook();
         InstallHkbFireEventHook();
         InstallFadeFallHeightHook();
         InstallDeferredFallCheckHook();
         InstallApplySpEffectDamageHook();
-        InstallSakuraDanceHook();
     }
 
     public bool HasHit()
@@ -52,64 +50,39 @@ public class SKHitService(IMemoryService memoryService, HookManager hookManager)
         memoryService.WriteBytes(code, bytes);
     }
 
-    private void InstallHitHook()
+    private void WriteReadThrowState()
     {
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.SKHit);
-        var pendingHitFlag = Base + PendingHitFlag;
-        var staggerCheckFlag = Base + StaggerCheckFlag;
-        var shouldCountRoberto = Base + ShouldCountRobertoStagger;
-        var pureLightningFlag = Base + PureLightningFlag;
-        var hit = Base + Hit;
-        var checkPlayerDeadFunc = Base + CheckPlayerDead;
-        var code = Base + HitCode;
+        var code = Base + ReadThrowState;
 
-
-        AsmHelper.WriteRelativeOffsets(bytes, [
-            (code, pendingHitFlag, 7, 2),
-            (code + 0xD, checkPlayerDeadFunc, 5, 0xD + 1),
-            (code + 0x18, WorldChrMan.Base, 7, 0x18 + 3),
-            (code + 0x4D, shouldCountRoberto, 7, 0x4D + 2),
-            (code + 0x87, WorldChrMan.Base, 7, 0x87 + 3),
-            (code + 0x9C, Functions.HasSpEffectId, 5, 0x9C + 1),
-            (code + 0x114, WorldChrMan.Base, 7, 0x114 + 3),
-            (code + 0x12E, Functions.HasSpEffectId, 5, 0x12E + 1),
-            (code + 0x13D, staggerCheckFlag, 7, 0x13D + 2),
-            (code + 0x14A, EventFlagMan.Base, 7, 0x14A + 3),
-            (code + 0x156, Functions.GetEvent, 5, 0x156 + 1),
-            (code + 0x163, hit, 6, 0x163 + 2),
-            (code + 0x16D, WorldChrMan.Base, 7, 0x16D + 3),
-            (code + 0x187, Functions.HasSpEffectId, 5, 0x187 + 1),
-            (code + 0x1AD, pureLightningFlag, 7, 0x1AD + 2),
-            (code + 0x1B6, pendingHitFlag, 7, 0x1B6 + 2),
-            (code + 0x1BE, Hooks.Hit + 5, 5, 0x1BE + 1),
-        ]);
+        var bytes = AsmLoader.GetAsmBytes(AsmScript.SKReadThrowState);
+        AsmHelper.WriteRelativeOffset(bytes, code, WorldChrMan.Base, 7, 3);
         memoryService.WriteBytes(code, bytes);
-        hookManager.InstallHook(code, Hooks.Hit, [0x48, 0x89, 0x44, 0x24, 0x50]);
     }
 
-    private void InstallPostHitHook()
+    private void InstallProcessHitHook()
     {
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.SKPostHit);
-        var pendingHitFlag = Base + PendingHitFlag;
-        var staggerCheckFlag = Base + StaggerCheckFlag;
-        var hit = Base + Hit;
-        var code = Base + PostHit;
+        var bytes = AsmLoader.GetAsmBytes(AsmScript.SKProcessHit);
+        var code = Base + ProcessHit;
 
         AsmHelper.WriteRelativeOffsets(bytes, [
-            (code + 0x1, pendingHitFlag, 7, 0x1 + 2),
-            (code + 0x36, WorldChrMan.Base, 7, 0x36 + 3),
-            (code + 0x50, Functions.HasSpEffectId, 5, 0x50 + 1),
-            (code + 0x73, WorldChrMan.Base, 7, 0x73 + 3),
-            (code + 0x8D, Functions.HasSpEffectId, 5, 0x8D + 1),
-            (code + 0x98, staggerCheckFlag, 7, 0x98 + 2),
-            (code + 0xA1, pendingHitFlag, 7, 0xA1 + 2),
-            (code + 0xA8, hit, 6, 0xA8 + 2),
-            (code + 0xB0, pendingHitFlag, 7, 0xB0 + 2),
-            (code + 0xBF, Hooks.PostHit + 7, 5, 0xBF + 1),
+            (code + 0x2D, Base + CheckPlayerDead, 5, 0x2D + 1),
+            (code + 0x38, WorldChrMan.Base, 7, 0x38 + 3),
+            (code + 0x63, Base + ReadThrowState, 5, 0x63 + 1),
+            (code + 0xEA, Base + ShouldCountRobertoStagger, 7, 0xEA + 2),
+            (code + 0x101, EventFlagMan.Base, 7, 0x101 + 3),
+            (code + 0x10D, Functions.GetEvent, 5, 0x10D + 1),
+            (code + 0x19D, Functions.ProcessHit, 5, 0x19D + 1),
+            (code + 0x1AD, Base + ReadThrowState, 5, 0x1AD + 1),
+            (code + 0x276, WorldChrMan.Base, 7, 0x276 + 3),
+            (code + 0x294, Base + Hit, 6, 0x294 + 2),
+            (code + 0x29F, WorldChrMan.Base, 7, 0x29F + 3),
+            (code + 0x2B4, Functions.HasSpEffectId, 5, 0x2B4 + 1),
         ]);
 
         memoryService.WriteBytes(code, bytes);
-        hookManager.InstallHook(code, Hooks.PostHit, [0x48, 0x81, 0xC4, 0x18, 0x01, 0x00, 0x00]);
+
+        var originalBytes = AsmHelper.BuildNearCall(Hooks.ProcessHit, Functions.ProcessHit);
+        hookManager.InstallCallHook(code, Hooks.ProcessHit, originalBytes);
     }
 
     private void InstallLethalFall()
@@ -155,32 +128,15 @@ public class SKHitService(IMemoryService memoryService, HookManager hookManager)
             (code, deferredFallCheckFlag, 7, 2),
             (code + 0x9, WorldChrMan.Base, 7, 0x9 + 3),
             (code + 0x44, deferredFallCheckFlag, 7, 0x44 + 2),
-            (code + 0x5D, hit, 6, 0x5D + 2),
-            (code + 0x6A, Hooks.ApplyHealthDelta + 5, 5, 0x6A + 1),
+            (code + 0x5D, Base + ReadThrowState, 5, 0x5D + 1),
+            (code + 0x6C, hit, 6, 0x6C + 2),
+            (code + 0x79, Hooks.ApplyHealthDelta + 5, 5, 0x79 + 1),
         ]);
 
         AsmHelper.WriteAbsoluteAddress(bytes, FallDmgRetAddr, 0x33 + 2);
 
         memoryService.WriteBytes(code, bytes);
         hookManager.InstallHook(code, Hooks.ApplyHealthDelta, [0x48, 0x89, 0x5C, 0x24, 0x08]);
-    }
-
-    private void InstallStaggerIgnoreCheck()
-    {
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.SKStaggerIgnoreCheck);
-        var staggerCheckFlag = Base + StaggerCheckFlag;
-        var hit = Base + Hit;
-        var code = Base + StaggerCheck;
-
-        AsmHelper.WriteRelativeOffsets(bytes, [
-            (code, staggerCheckFlag, 7, 2),
-            (code + 0x16, hit, 6, 0x16 + 2),
-            (code + 0x1C, staggerCheckFlag, 7, 0x1C + 2),
-            (code + 0x29, Hooks.StaggerIgnoreCheck + 6, 5, 0x29 + 1),
-        ]);
-
-        memoryService.WriteBytes(code, bytes);
-        hookManager.InstallHook(code, Hooks.StaggerIgnoreCheck, [0x45, 0x0F, 0x57, 0xC0, 0x85, 0xC0]);
     }
 
     private void InstallAuxProcHook()
@@ -288,25 +244,5 @@ public class SKHitService(IMemoryService memoryService, HookManager hookManager)
         
         memoryService.WriteBytes(code, bytes);
         hookManager.InstallHook(code, Hooks.ApplySpEffectDamage, [0x48, 0x8B, 0x88, 0xF8, 0x1F, 0x00, 0x00]);
-    }
-
-    private void InstallSakuraDanceHook()
-    {
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.SKSakuraDance);
-        var hit = Base + Hit;
-        var pureLightningFlag = Base + PureLightningFlag;
-        var code = Base + SakuraDance;
-        
-        AsmHelper.WriteRelativeOffsets(bytes, [
-        (code + 0x8, pureLightningFlag, 7, 0x8 + 2),
-        (code + 0x11, pureLightningFlag, 7, 0x11 + 2),
-        (code + 0x26, WorldChrMan.Base, 7, 0x26 + 3),
-        (code + 0x3B, Functions.HasSpEffectId, 5, 0x3B + 1),
-        (code + 0x47, hit, 6, 0x47 + 2),
-        (code + 0x4D, Hooks.SakuraDance  + 8, 5, 0x4D + 1),
-        ]);
-        
-        memoryService.WriteBytes(code, bytes);
-        hookManager.InstallHook(code, Hooks.SakuraDance, [0xF3, 0x0F, 0x10, 0xA5, 0x10, 0x02, 0x00, 0x00]);
     }
 }

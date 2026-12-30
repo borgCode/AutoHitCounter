@@ -1399,132 +1399,6 @@ c3
 31 c0
 c3</value>
   </data>
-  <data name="SKHit" xml:space="preserve">
-    <value>c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 7 &lt;_main+0x7&gt;
-48 89 44 24 50          mov    QWORD PTR [rsp+0x50],rax
-50                      push   rax
-e8 00 00 00 00          call   12 &lt;_main+0x12&gt;
-0f 84 a5 01 00 00       je     1bd &lt;skip_count&gt;
-48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 1f &lt;_main+0x1f&gt;
-48 8b 80 88 00 00 00    mov    rax,QWORD PTR [rax+0x88]
-48 39 d0                cmp    rax,rdx
-0f 84 8e 01 00 00       je     1bd &lt;skip_count&gt;
-48 8b 80 f8 1f 00 00    mov    rax,QWORD PTR [rax+0x1ff8]
-48 3b 88 98 00 00 00    cmp    rcx,QWORD PTR [rax+0x98]
-0f 85 7a 01 00 00       jne    1bd &lt;skip_count&gt;
-41 81 78 4c 56 32 98    cmp    DWORD PTR [r8+0x4c],0xc983256
-0c 
-75 0d                   jne    5a &lt;check_next&gt;
-80 3d 00 00 00 00 01    cmp    BYTE PTR [rip+0x0],0x1        # 54 &lt;_main+0x54&gt;
-0f 84 09 01 00 00       je     163 &lt;hit&gt;
-
-00000000005a &lt;check_next&gt;:
-41 81 78 4c 04 4c 0f    cmp    DWORD PTR [r8+0x4c],0xf4c04
-00 
-0f 84 55 01 00 00       je     1bd &lt;skip_count&gt;
-41 81 78 4c 3e 3a 05    cmp    DWORD PTR [r8+0x4c],0xf053a3e
-0f 
-0f 84 d0 00 00 00       je     146 &lt;handle_dragon&gt;
-41 81 78 4c 63 39 05    cmp    DWORD PTR [r8+0x4c],0xf053963
-0f 
-75 2b                   jne    ab &lt;proceed&gt;
-51                      push   rcx
-52                      push   rdx
-ba 7f 9e 01 00          mov    edx,0x19e7f
-48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 8e &lt;check_next+0x34&gt;
-48 8b 89 88 00 00 00    mov    rcx,QWORD PTR [rcx+0x88]
-48 8b 89 d0 11 00 00    mov    rcx,QWORD PTR [rcx+0x11d0]
-e8 00 00 00 00          call   a1 &lt;check_next+0x47&gt;
-5a                      pop    rdx
-59                      pop    rcx
-84 c0                   test   al,al
-0f 85 12 01 00 00       jne    1bd &lt;skip_count&gt;
-
-0000000000ab &lt;proceed&gt;:
-45 0f 57 ff             xorps  xmm15,xmm15
-45 0f 2f 38             comiss xmm15,DWORD PTR [r8]
-0f 82 b2 00 00 00       jb     16b &lt;set_pending&gt;
-45 0f 2f 78 04          comiss xmm15,DWORD PTR [r8+0x4]
-0f 82 a7 00 00 00       jb     16b &lt;set_pending&gt;
-45 0f 2f 78 08          comiss xmm15,DWORD PTR [r8+0x8]
-0f 82 9c 00 00 00       jb     16b &lt;set_pending&gt;
-45 0f 2f 78 0c          comiss xmm15,DWORD PTR [r8+0xc]
-0f 82 91 00 00 00       jb     16b &lt;set_pending&gt;
-45 0f 2f 78 10          comiss xmm15,DWORD PTR [r8+0x10]
-0f 82 86 00 00 00       jb     16b &lt;set_pending&gt;
-41 80 b8 d9 00 00 00    cmp    BYTE PTR [r8+0xd9],0x0
-00 
-75 74                   jne    163 &lt;hit&gt;
-41 83 b8 88 00 00 00    cmp    DWORD PTR [r8+0x88],0x0
-00 
-7d 6a                   jge    163 &lt;hit&gt;
-41 0f b6 40 24          movzx  eax,BYTE PTR [r8+0x24]
-ff c8                   dec    eax
-83 f8 07                cmp    eax,0x7
-0f 84 b4 00 00 00       je     1bd &lt;skip_count&gt;
-83 f8 0a                cmp    eax,0xa
-0f 87 ab 00 00 00       ja     1bd &lt;skip_count&gt;
-51                      push   rcx
-52                      push   rdx
-48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 11b &lt;proceed+0x70&gt;
-48 8b 89 88 00 00 00    mov    rcx,QWORD PTR [rcx+0x88]
-48 8b 89 d0 11 00 00    mov    rcx,QWORD PTR [rcx+0x11d0]
-ba 31 88 01 00          mov    edx,0x18831
-e8 00 00 00 00          call   133 &lt;proceed+0x88&gt;
-5a                      pop    rdx
-59                      pop    rcx
-84 c0                   test   al,al
-0f 85 80 00 00 00       jne    1bd &lt;skip_count&gt;
-c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 144 &lt;proceed+0x99&gt;
-eb 77                   jmp    1bd &lt;skip_count&gt;
-
-00000146 &lt;handle_dragon&gt;:
-51                      push   rcx
-52                      push   rdx
-41 50                   push   r8
-48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 151 &lt;handle_dragon+0xb&gt;
-ba 20 d3 be 00          mov    edx,0xbed320
-e8 00 00 00 00          call   15b &lt;handle_dragon+0x15&gt;
-41 58                   pop    r8
-5a                      pop    rdx
-59                      pop    rcx
-84 c0                   test   al,al
-74 5a                   je     1bd &lt;skip_count&gt;
-
-00000163 &lt;hit&gt;:
-ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 169 &lt;hit+0x6&gt;
-eb 52                   jmp    1bd &lt;skip_count&gt;
-
-0000016b &lt;set_pending&gt;:
-51                      push   rcx
-52                      push   rdx
-48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 174 &lt;set_pending+0x9&gt;
-48 8b 89 88 00 00 00    mov    rcx,QWORD PTR [rcx+0x88]
-48 8b 89 d0 11 00 00    mov    rcx,QWORD PTR [rcx+0x11d0]
-ba 88 a3 01 00          mov    edx,0x1a388
-e8 00 00 00 00          call   18c &lt;set_pending+0x21&gt;
-5a                      pop    rdx
-59                      pop    rcx
-84 c0                   test   al,al
-75 2b                   jne    1bd &lt;skip_count&gt;
-45 0f 2f 38             comiss xmm15,DWORD PTR [r8]
-72 1e                   jb     1b6 &lt;not_pure_lightning&gt;
-45 0f 2f 78 04          comiss xmm15,DWORD PTR [r8+0x4]
-72 17                   jb     1b6 &lt;not_pure_lightning&gt;
-45 0f 2f 78 08          comiss xmm15,DWORD PTR [r8+0x8]
-72 10                   jb     1b6 &lt;not_pure_lightning&gt;
-45 0f 2f 78 10          comiss xmm15,DWORD PTR [r8+0x10]
-72 09                   jb     1b6 &lt;not_pure_lightning&gt;
-c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 1b4 &lt;set_pending+0x49&gt;
-eb 07                   jmp    1bd &lt;skip_count&gt;
-
-000001b6 &lt;not_pure_lightning&gt;:
-c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 1bd &lt;skip_count&gt;
-
-000001bd &lt;skip_count&gt;:
-58                      pop    rax
-e9 00 00 00 00          jmp    1c3 &lt;skip_count+0x6&gt;</value>
-  </data>
   <data name="SKDeflectCheck" xml:space="preserve">
     <value>c7 45 c0 ff ff ff ff    mov    DWORD PTR [rbp-0x40],0xffffffff
 80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # e &lt;_main+0xe&gt;
@@ -1569,112 +1443,39 @@ e9 00 00 00 00          jmp    29 &lt;exit+0xd&gt;</value>
 53                      push   rbx
 48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 10 &lt;_main+0x10&gt;
 48 85 c0                test   rax,rax
-74 4e                   je     63 &lt;skip&gt;
+74 5d                   je     72 &lt;skip&gt;
 48 8b 80 88 00 00 00    mov    rax,QWORD PTR [rax+0x88]
 48 85 c0                test   rax,rax
-74 42                   je     63 &lt;skip&gt;
+74 51                   je     72 &lt;skip&gt;
 48 8b 80 f8 1f 00 00    mov    rax,QWORD PTR [rax+0x1ff8]
 48 85 c0                test   rax,rax
-74 36                   je     63 &lt;skip&gt;
+74 45                   je     72 &lt;skip&gt;
 48 3b 48 18             cmp    rcx,QWORD PTR [rax+0x18]
-75 30                   jne    63 &lt;skip&gt;
+75 3f                   jne    72 &lt;skip&gt;
 48 bb 00 00 00 00 00    movabs rbx,0x0
 00 00 00 
 48 39 5c 24 10          cmp    QWORD PTR [rsp+0x10],rbx
 75 09                   jne    4d &lt;continue&gt;
 c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 4b &lt;_main+0x4b&gt;
-eb 16                   jmp    63 &lt;skip&gt;
+eb 25                   jmp    72 &lt;skip&gt;
 
-00000000004d &lt;continue&gt;:
+000000000000004d &lt;continue&gt;:
 48 8b 40 18             mov    rax,QWORD PTR [rax+0x18]
 8b 80 30 01 00 00       mov    eax,DWORD PTR [rax+0x130]
 01 d0                   add    eax,edx
 85 c0                   test   eax,eax
-7f 06                   jg     63 &lt;skip&gt;
-ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 63 &lt;skip&gt;
+7f 15                   jg     72 &lt;skip&gt;
+e8 00 00 00 00          call   62 &lt;continue+0x15&gt;
+bb 54 00 00 00          mov    ebx,0x54
+0f a3 c3                bt     ebx,eax
+72 06                   jb     72 &lt;skip&gt;
+ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 72 &lt;skip&gt;
 
-000000000063 &lt;skip&gt;:
+0000000000000072 &lt;skip&gt;:
 5b                      pop    rbx
 58                      pop    rax
 48 89 5c 24 08          mov    QWORD PTR [rsp+0x8],rbx
-e9 00 00 00 00          jmp    6f &lt;skip+0xc&gt;</value>
-  </data>
-  <data name="SKPostHit" xml:space="preserve">
-    <value>50                      push   rax
-80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 8 &lt;_main+0x8&gt;
-0f 84 a9 00 00 00       je     b7 &lt;commit_skip&gt;
-41 83 be e0 01 00 00    cmp    DWORD PTR [r14+0x1e0],0x0
-00 
-0f 8f 85 00 00 00       jg     a1 &lt;commit_hit&gt;
-41 80 be c7 01 00 00    cmp    BYTE PTR [r14+0x1c7],0x0
-00 
-0f 85 86 00 00 00       jne    b0 &lt;commit_discard&gt;
-41 0f b6 46 24          movzx  eax,BYTE PTR [r14+0x24]
-83 f8 0b                cmp    eax,0xb
-75 27                   jne    5b &lt;no_breath&gt;
-51                      push   rcx
-52                      push   rdx
-48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 3d &lt;_main+0x3d&gt;
-48 8b 89 88 00 00 00    mov    rcx,QWORD PTR [rcx+0x88]
-48 8b 89 d0 11 00 00    mov    rcx,QWORD PTR [rcx+0x11d0]
-ba 32 9a 01 00          mov    edx,0x19a32
-e8 00 00 00 00          call   55 &lt;_main+0x55&gt;
-5a                      pop    rdx
-59                      pop    rcx
-84 c0                   test   al,al
-75 55                   jne    b0 &lt;commit_discard&gt;
-
-00000000005b &lt;no_breath&gt;:
-41 80 be 64 01 00 00    cmp    BYTE PTR [r14+0x164],0x0
-00 
-75 3c                   jne    a1 &lt;commit_hit&gt;
-41 0f b6 46 24          movzx  eax,BYTE PTR [r14+0x24]
-ff c8                   dec    eax
-83 f8 0a                cmp    eax,0xa
-77 3f                   ja     b0 &lt;commit_discard&gt;
-51                      push   rcx
-52                      push   rdx
-48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 7a &lt;no_breath+0x1f&gt;
-48 8b 89 88 00 00 00    mov    rcx,QWORD PTR [rcx+0x88]
-48 8b 89 d0 11 00 00    mov    rcx,QWORD PTR [rcx+0x11d0]
-ba 31 88 01 00          mov    edx,0x18831
-e8 00 00 00 00          call   92 &lt;no_breath+0x37&gt;
-5a                      pop    rdx
-59                      pop    rcx
-84 c0                   test   al,al
-75 18                   jne    b0 &lt;commit_discard&gt;
-c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 9f &lt;no_breath+0x44&gt;
-eb 0f                   jmp    b0 &lt;commit_discard&gt;
-
-0000000000a1 &lt;commit_hit&gt;:
-c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # a8 &lt;commit_hit+0x7&gt;
-ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # ae &lt;commit_hit+0xd&gt;
-eb 07                   jmp    b7 &lt;commit_skip&gt;
-
-0000000000b0 &lt;commit_discard&gt;:
-c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # b7 &lt;commit_skip&gt;
-
-0000000000b7 &lt;commit_skip&gt;:
-58                      pop    rax
-48 81 c4 18 01 00 00    add    rsp,0x118
-e9 00 00 00 00          jmp    c4 &lt;commit_skip+0xd&gt;</value>
-  </data>
-  <data name="SKStaggerIgnoreCheck" xml:space="preserve">
-    <value>80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 7 &lt;_main+0x7&gt;
-74 1a                   je     23 &lt;original&gt;
-85 c0                   test   eax,eax
-74 0f                   je     1c &lt;exit&gt;
-80 bf c7 01 00 00 00    cmp    BYTE PTR [rdi+0x1c7],0x0
-75 06                   jne    1c &lt;exit&gt;
-ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 1c &lt;exit&gt;
-
-00000000001c &lt;exit&gt;:
-c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 23 &lt;original&gt;
-
-000000000023 &lt;original&gt;:
-45 0f 57 c0             xorps  xmm8,xmm8
-85 c0                   test   eax,eax
-e9 00 00 00 00          jmp    2e &lt;original+0xb&gt;</value>
+e9 00 00 00 00          jmp    7e &lt;skip+0xc&gt;</value>
   </data>
   <data name="SKAuxProc" xml:space="preserve">
     <value>d3 e0                   shl    eax,cl
@@ -2672,34 +2473,6 @@ ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # bc &lt;exit_pop_rbx&
 58                      pop    rax
 48 8b 88 f8 1f 00 00    mov    rcx,QWORD PTR [rax+0x1ff8]
 e9 00 00 00 00          jmp    cc &lt;exit+0xf&gt;</value>
-  </data>
-  <data name="SKSakuraDance" xml:space="preserve">
-    <value>f3 0f 10 a5 10 02 00    movss  xmm4,DWORD PTR [rbp+0x210]
-00 
-80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # f &lt;_main+0xf&gt;
-74 3c                   je     4d &lt;exit&gt;
-c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 18 &lt;_main+0x18&gt;
-83 7d 6c 00             cmp    DWORD PTR [rbp+0x6c],0x0
-75 29                   jne    47 &lt;count_hit&gt;
-51                      push   rcx
-52                      push   rdx
-50                      push   rax
-ba c9 26 02 00          mov    edx,0x226c9
-48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 2d &lt;_main+0x2d&gt;
-48 8b 89 88 00 00 00    mov    rcx,QWORD PTR [rcx+0x88]
-48 8b 89 d0 11 00 00    mov    rcx,QWORD PTR [rcx+0x11d0]
-e8 00 00 00 00          call   40 &lt;_main+0x40&gt;
-84 c0                   test   al,al
-58                      pop    rax
-5a                      pop    rdx
-59                      pop    rcx
-75 06                   jne    4d &lt;exit&gt;
-
-000000000047 &lt;count_hit&gt;:
-ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 4d &lt;exit&gt;
-
-00000000004d &lt;exit&gt;:
-e9 00 00 00 00          jmp    52 &lt;exit+0x5&gt;</value>
   </data>
   <data name="EldenRingRunStart" xml:space="preserve">
     <value>ba 05 00 00 00          mov    edx,0x5
@@ -3810,5 +3583,234 @@ e9 fc ff ff ff          jmp    4f &lt;original+0x1&gt;</value>
     <value>8b 15 00 00 00 00       mov    edx,DWORD PTR ds:0x0
 c6 05 00 00 00 00 01    mov    BYTE PTR ds:0x0,0x1
 e9 fc ff ff ff          jmp    e &lt;_main+0xe&gt;</value>
+  </data>
+  <data name="SKProcessHit" xml:space="preserve">
+    <value>48 83 ec 58             sub    rsp,0x58
+0f b6 84 24 80 00 00    movzx  eax,BYTE PTR [rsp+0x80]
+00 
+88 44 24 20             mov    BYTE PTR [rsp+0x20],al
+4c 89 44 24 28          mov    QWORD PTR [rsp+0x28],r8
+48 89 4c 24 30          mov    QWORD PTR [rsp+0x30],rcx
+48 89 54 24 38          mov    QWORD PTR [rsp+0x38],rdx
+4c 89 4c 24 40          mov    QWORD PTR [rsp+0x40],r9
+48 c7 44 24 48 00 00    mov    QWORD PTR [rsp+0x48],0x0
+00 00 
+e8 00 00 00 00          call   32 &lt;_main+0x32&gt;
+0f 84 51 01 00 00       je     189 &lt;call_original&gt;
+48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 3f &lt;_main+0x3f&gt;
+48 8b 80 88 00 00 00    mov    rax,QWORD PTR [rax+0x88]
+48 39 d0                cmp    rax,rdx
+0f 84 3a 01 00 00       je     189 &lt;call_original&gt;
+48 8b 80 f8 1f 00 00    mov    rax,QWORD PTR [rax+0x1ff8]
+48 3b 88 98 00 00 00    cmp    rcx,QWORD PTR [rax+0x98]
+0f 85 26 01 00 00       jne    189 &lt;call_original&gt;
+e8 00 00 00 00          call   68 &lt;_main+0x68&gt;
+b9 54 00 00 00          mov    ecx,0x54
+0f a3 c1                bt     ecx,eax
+0f 82 13 01 00 00       jb     189 &lt;call_original&gt;
+c6 44 24 4d 01          mov    BYTE PTR [rsp+0x4d],0x1
+ba 31 88 01 00          mov    edx,0x18831
+e8 1a 02 00 00          call   29f &lt;hasEffect&gt;
+88 44 24 49             mov    BYTE PTR [rsp+0x49],al
+ba 32 9a 01 00          mov    edx,0x19a32
+e8 0c 02 00 00          call   29f &lt;hasEffect&gt;
+88 44 24 4a             mov    BYTE PTR [rsp+0x4a],al
+ba c9 26 02 00          mov    edx,0x226c9
+e8 fe 01 00 00          call   29f &lt;hasEffect&gt;
+88 44 24 4b             mov    BYTE PTR [rsp+0x4b],al
+4c 8b 44 24 28          mov    r8,QWORD PTR [rsp+0x28]
+41 8b 40 4c             mov    eax,DWORD PTR [r8+0x4c]
+3d 56 32 98 0c          cmp    eax,0xc983256
+74 35                   je     ea &lt;roberto&gt;
+3d 04 4c 0f 00          cmp    eax,0xf4c04
+0f 84 c9 00 00 00       je     189 &lt;call_original&gt;
+3d 3e 3a 05 0f          cmp    eax,0xf053a3e
+74 3a                   je     101 &lt;dragon_wind&gt;
+3d 63 39 05 0f          cmp    eax,0xf053963
+74 4f                   je     11d &lt;dragon_lightning&gt;
+3d 1a 44 e8 0e          cmp    eax,0xee8441a
+74 0e                   je     e3 &lt;splash&gt;
+3d 4a 3c e8 0e          cmp    eax,0xee83c4a
+74 07                   je     e3 &lt;splash&gt;
+3d 32 40 e8 0e          cmp    eax,0xee84032
+75 48                   jne    12b &lt;classify&gt;
+
+00000000000000e3 &lt;splash&gt;:
+c6 44 24 4c 01          mov    BYTE PTR [rsp+0x4c],0x1
+eb 41                   jmp    12b &lt;classify&gt;
+
+00000000000000ea &lt;roberto&gt;:
+80 3d 00 00 00 00 01    cmp    BYTE PTR [rip+0x0],0x1        # f1 &lt;roberto+0x7&gt;
+0f 85 92 00 00 00       jne    189 &lt;call_original&gt;
+c6 44 24 48 05          mov    BYTE PTR [rsp+0x48],0x5
+e9 88 00 00 00          jmp    189 &lt;call_original&gt;
+
+0000000000000101 &lt;dragon_wind&gt;:
+48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 108 &lt;dragon_wind+0x7&gt;
+ba 20 d3 be 00          mov    edx,0xbed320
+e8 00 00 00 00          call   112 &lt;dragon_wind+0x11&gt;
+84 c0                   test   al,al
+74 73                   je     189 &lt;call_original&gt;
+c6 44 24 48 01          mov    BYTE PTR [rsp+0x48],0x1
+eb 6c                   jmp    189 &lt;call_original&gt;
+
+000000000000011d &lt;dragon_lightning&gt;:
+ba 7f 9e 01 00          mov    edx,0x19e7f
+e8 78 01 00 00          call   29f &lt;hasEffect&gt;
+84 c0                   test   al,al
+75 5e                   jne    189 &lt;call_original&gt;
+
+000000000000012b &lt;classify&gt;:
+4c 8b 44 24 28          mov    r8,QWORD PTR [rsp+0x28]
+41 83 38 00             cmp    DWORD PTR [r8],0x0
+7f 3b                   jg     171 &lt;has_damage&gt;
+41 83 78 04 00          cmp    DWORD PTR [r8+0x4],0x0
+7f 34                   jg     171 &lt;has_damage&gt;
+41 83 78 08 00          cmp    DWORD PTR [r8+0x8],0x0
+7f 2d                   jg     171 &lt;has_damage&gt;
+41 83 78 10 00          cmp    DWORD PTR [r8+0x10],0x0
+7f 26                   jg     171 &lt;has_damage&gt;
+41 83 78 0c 00          cmp    DWORD PTR [r8+0xc],0x0
+7f 18                   jg     16a &lt;pure_lightning&gt;
+41 81 78 4c f4 38 05    cmp    DWORD PTR [r8+0x4c],0xf0538f4
+0f 
+74 07                   je     163 &lt;set_stagger&gt;
+41 80 78 24 08          cmp    BYTE PTR [r8+0x24],0x8
+74 26                   je     189 &lt;call_original&gt;
+
+0000000000000163 &lt;set_stagger&gt;:
+c6 44 24 48 02          mov    BYTE PTR [rsp+0x48],0x2
+eb 1f                   jmp    189 &lt;call_original&gt;
+
+000000000000016a &lt;pure_lightning&gt;:
+c6 44 24 48 04          mov    BYTE PTR [rsp+0x48],0x4
+eb 05                   jmp    176 &lt;check_mist_raven&gt;
+
+0000000000000171 &lt;has_damage&gt;:
+c6 44 24 48 03          mov    BYTE PTR [rsp+0x48],0x3
+
+0000000000000176 &lt;check_mist_raven&gt;:
+ba 88 a3 01 00          mov    edx,0x1a388
+e8 1f 01 00 00          call   29f &lt;hasEffect&gt;
+84 c0                   test   al,al
+74 05                   je     189 &lt;call_original&gt;
+c6 44 24 48 00          mov    BYTE PTR [rsp+0x48],0x0
+
+0000000000000189 &lt;call_original&gt;:
+48 8b 4c 24 30          mov    rcx,QWORD PTR [rsp+0x30]
+48 8b 54 24 38          mov    rdx,QWORD PTR [rsp+0x38]
+4c 8b 44 24 28          mov    r8,QWORD PTR [rsp+0x28]
+4c 8b 4c 24 40          mov    r9,QWORD PTR [rsp+0x40]
+e8 00 00 00 00          call   1a2 &lt;call_original+0x19&gt;
+80 7c 24 4d 00          cmp    BYTE PTR [rsp+0x4d],0x0
+0f 84 ed 00 00 00       je     29a &lt;done&gt;
+e8 00 00 00 00          call   1b2 &lt;call_original+0x29&gt;
+83 f8 02                cmp    eax,0x2
+0f 84 d9 00 00 00       je     294 &lt;count&gt;
+4c 8b 44 24 28          mov    r8,QWORD PTR [rsp+0x28]
+0f b6 44 24 48          movzx  eax,BYTE PTR [rsp+0x48]
+85 c0                   test   eax,eax
+0f 84 cd 00 00 00       je     29a &lt;done&gt;
+83 f8 01                cmp    eax,0x1
+0f 84 be 00 00 00       je     294 &lt;count&gt;
+83 f8 02                cmp    eax,0x2
+74 7e                   je     259 &lt;check_deflect&gt;
+83 f8 04                cmp    eax,0x4
+74 50                   je     230 &lt;after_lightning&gt;
+83 f8 05                cmp    eax,0x5
+74 68                   je     24d &lt;after_roberto&gt;
+41 83 b8 e0 01 00 00    cmp    DWORD PTR [r8+0x1e0],0x0
+00 
+0f 8f a1 00 00 00       jg     294 &lt;count&gt;
+41 80 b8 c7 01 00 00    cmp    BYTE PTR [r8+0x1c7],0x0
+00 
+0f 85 99 00 00 00       jne    29a &lt;done&gt;
+80 7c 24 4a 00          cmp    BYTE PTR [rsp+0x4a],0x0
+74 1c                   je     224 &lt;check_guard&gt;
+41 80 78 24 0b          cmp    BYTE PTR [r8+0x24],0xb
+0f 84 87 00 00 00       je     29a &lt;done&gt;
+80 7c 24 4c 00          cmp    BYTE PTR [rsp+0x4c],0x0
+74 0a                   je     224 &lt;check_guard&gt;
+41 80 b8 64 01 00 00    cmp    BYTE PTR [r8+0x164],0x0
+00 
+75 76                   jne    29a &lt;done&gt;
+
+0000000000000224 &lt;check_guard&gt;:
+41 80 b8 64 01 00 00    cmp    BYTE PTR [r8+0x164],0x0
+00 
+75 66                   jne    294 &lt;count&gt;
+eb 33                   jmp    263 &lt;check_stagger&gt;
+
+0000000000000230 &lt;after_lightning&gt;:
+41 f6 80 31 02 00 00    test   BYTE PTR [r8+0x231],0x8
+08 
+75 60                   jne    29a &lt;done&gt;
+80 7c 24 4b 00          cmp    BYTE PTR [rsp+0x4b],0x0
+74 53                   je     294 &lt;count&gt;
+41 83 b8 e0 01 00 00    cmp    DWORD PTR [r8+0x1e0],0x0
+00 
+7f 49                   jg     294 &lt;count&gt;
+eb 4d                   jmp    29a &lt;done&gt;
+
+000000000000024d &lt;after_roberto&gt;:
+41 80 b8 c7 01 00 00    cmp    BYTE PTR [r8+0x1c7],0x0
+00 
+74 3d                   je     294 &lt;count&gt;
+eb 41                   jmp    29a &lt;done&gt;
+
+0000000000000259 &lt;check_deflect&gt;:
+41 80 b8 c7 01 00 00    cmp    BYTE PTR [r8+0x1c7],0x0
+00 
+75 37                   jne    29a &lt;done&gt;
+
+0000000000000263 &lt;check_stagger&gt;:
+80 7c 24 49 00          cmp    BYTE PTR [rsp+0x49],0x0
+75 30                   jne    29a &lt;done&gt;
+41 0f b6 40 24          movzx  eax,BYTE PTR [r8+0x24]
+ff c8                   dec    eax
+83 f8 0a                cmp    eax,0xa
+77 24                   ja     29a &lt;done&gt;
+48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 27d &lt;check_stagger+0x1a&gt;
+48 8b 80 88 00 00 00    mov    rax,QWORD PTR [rax+0x88]
+48 8b 80 f8 1f 00 00    mov    rax,QWORD PTR [rax+0x1ff8]
+48 8b 00                mov    rax,QWORD PTR [rax]
+83 78 38 00             cmp    DWORD PTR [rax+0x38],0x0
+74 06                   je     29a &lt;done&gt;
+
+0000000000000294 &lt;count&gt;:
+ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 29a &lt;done&gt;
+
+000000000000029a &lt;done&gt;:
+48 83 c4 58             add    rsp,0x58
+c3                      ret
+
+000000000000029f &lt;hasEffect&gt;:
+48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 2a6 &lt;hasEffect+0x7&gt;
+48 8b 89 88 00 00 00    mov    rcx,QWORD PTR [rcx+0x88]
+48 8b 89 d0 11 00 00    mov    rcx,QWORD PTR [rcx+0x11d0]
+e9 00 00 00 00          jmp    2b9 &lt;hasEffect+0x1a&gt;</value>
+  </data>
+  <data name="SKReadThrowState" xml:space="preserve">
+    <value>48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 7 &lt;_main+0x7&gt;
+48 85 c0                test   rax,rax
+74 32                   je     3e &lt;none&gt;
+48 8b 80 88 00 00 00    mov    rax,QWORD PTR [rax+0x88]
+48 85 c0                test   rax,rax
+74 26                   je     3e &lt;none&gt;
+48 8b 80 f8 1f 00 00    mov    rax,QWORD PTR [rax+0x1ff8]
+48 85 c0                test   rax,rax
+74 1a                   je     3e &lt;none&gt;
+48 8b 80 88 00 00 00    mov    rax,QWORD PTR [rax+0x88]
+48 85 c0                test   rax,rax
+74 0e                   je     3e &lt;none&gt;
+48 8b 40 10             mov    rax,QWORD PTR [rax+0x10]
+48 85 c0                test   rax,rax
+74 05                   je     3e &lt;none&gt;
+0f b6 40 18             movzx  eax,BYTE PTR [rax+0x18]
+c3                      ret
+
+000000000000003e &lt;none&gt;:
+31 c0                   xor    eax,eax
+c3                      ret</value>
   </data>
 </root>

@@ -14,24 +14,22 @@ public static class SKPatterns
         scanner.Queue(nameof(EventFlagMan), EventFlagMan, addr => SKOffsets.EventFlagMan.Base = addr);
         scanner.Queue(nameof(FallDmgRetAddr), FallDmgRetAddr, addr => SKOffsets.FallDmgRetAddr = addr);
         
-        scanner.Queue(nameof(Hit), Hit, addr => SKOffsets.Hooks.Hit = addr);
+        scanner.Queue(nameof(ProcessHitCall), ProcessHitCall, addr => SKOffsets.Hooks.ProcessHit = addr);
         scanner.Queue(nameof(LethalFall), LethalFall, addr => SKOffsets.Hooks.LethalFall = addr);
         scanner.Queue(nameof(FadeFall), FadeFall, addr => SKOffsets.Hooks.FadeFall = addr);
         scanner.Queue(nameof(ApplyHealthDelta), ApplyHealthDelta, addr => SKOffsets.Hooks.ApplyHealthDelta = addr);
-        scanner.Queue(nameof(PostHit), PostHit, addr => SKOffsets.Hooks.PostHit = addr);
-        scanner.Queue(nameof(StaggerIgnoreCheck), StaggerIgnoreCheck, addr => SKOffsets.Hooks.StaggerIgnoreCheck = addr);
         scanner.Queue(nameof(AuxProc), AuxProc, addr => SKOffsets.Hooks.AuxProc = addr);
         scanner.Queue(nameof(CheckAuxAttacker), CheckAuxAttacker, addr => SKOffsets.Hooks.CheckAuxAttacker = addr);
         scanner.Queue(nameof(HkbFireEvent), HkbFireEvent, addr => SKOffsets.Hooks.HkbFireEvent = addr);
         scanner.Queue(nameof(FadeFallHeight), FadeFallHeight, addr => SKOffsets.Hooks.FadeFallHeight = addr);
         scanner.Queue(nameof(DeferredFallCheck), DeferredFallCheck, addr => SKOffsets.Hooks.DeferredFallCheck = addr);
         scanner.Queue(nameof(ApplySpEffectDamage), ApplySpEffectDamage, addr => SKOffsets.Hooks.ApplySpEffectDamage = addr);
-        scanner.Queue(nameof(SakuraDance), SakuraDance, addr => SKOffsets.Hooks.SakuraDance = addr);
         scanner.Queue(nameof(SetEvent), SetEvent, addr => SKOffsets.Hooks.SetEvent = addr);
         scanner.Queue(nameof(StartNewGame), StartNewGame, addr => SKOffsets.Hooks.StartNewGame = addr);
         
         scanner.Queue(nameof(HasSpEffectId), HasSpEffectId, addr => SKOffsets.Functions.HasSpEffectId = addr);
         scanner.Queue(nameof(GetEvent), GetEvent, addr => SKOffsets.Functions.GetEvent = addr);
+        scanner.Queue(nameof(ProcessHit), ProcessHit, addr => SKOffsets.Functions.ProcessHit = addr);
  
         scanner.Queue(nameof(NoLogo), NoLogo, addr => SKOffsets.Patches.NoLogo = addr);
         scanner.Queue(nameof(MenuTutorialSkip), MenuTutorialSkip, addr => SKOffsets.Patches.MenuTutorialSkip = addr);
@@ -77,14 +75,13 @@ public static class SKPatterns
         AddressingMode.Absolute
     );
     
-    public static readonly Pattern Hit = new(
+    public static readonly Pattern ProcessHitCall = new(
         [
-            0x48, 0x89, 0x44, 0x24, 0x50, 0x49, 0x89, 0x5B, 0xE8, 0x49, 0x8B, 0xF0, 0x49, 0x89, 0x6B, 0xE0, 0x48, 0x8B,
-            0xF9, 0x4D, 0x89, 0x63, 0xD8, 0x48, 0x8B, 0xEA, 0x4D, 0x89, 0x6B, 0xD0, 0x4D, 0x89, 0x73, 0xC8, 0x45, 0x0F,
-            0xB6, 0xF1, 0x4D, 0x89, 0x7B, 0xC0
+            0xC6, 0x44, 0x24, 0x20, 0x00, 0x44, 0x0F, 0xB6, 0xCD, 0x4C, 0x8B, 0xC3, 0x48, 0x8B, 0xD6, 0x48, 0x8B, 0xCF,
+            0xE8
         ],
-        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-        0,
+        "xxxxxxxxxxxxxxxxxxx",
+        0x12,
         AddressingMode.Absolute
     );
 
@@ -115,23 +112,6 @@ public static class SKPatterns
             0xF0, 0x8B, 0xFA, 0x48, 0x8B, 0xD9, 0x85, 0xD2, 0x79, 0x23, 0xF6, 0x81, 0x28, 0x02, 0x00, 0x00, 0x02
         ],
         "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-        0,
-        AddressingMode.Absolute
-    );
-
-    public static readonly Pattern PostHit = new(
-        [
-            0x48, 0x8B, 0x88, 0xD0, 0x11, 0x00, 0x00, 0x0F, 0x5B, 0xC9, 0xE8, 0x00, 0x00, 0x00, 0x00, 0x48, 0x81, 0xC4,
-            0x18, 0x01, 0x00, 0x00, 0x41, 0x5F, 0x41, 0x5E, 0x5F, 0x5E, 0x5B, 0x5D, 0xC3
-        ],
-        "xxxxxxxxxxx????xxxxxxxxxxxxxxxx",
-        15,
-        AddressingMode.Absolute
-    );
-
-    public static readonly Pattern StaggerIgnoreCheck = new(
-        [0x45, 0x0F, 0x57, 0xC0, 0x85, 0xC0, 0x75, 0x16, 0x38, 0x87, 0x64, 0x01, 0x00, 0x00],
-        "xxxxxxxxxxxxxx",
         0,
         AddressingMode.Absolute
     );
@@ -195,15 +175,6 @@ public static class SKPatterns
         AddressingMode.Absolute
         );
     
-    public static readonly Pattern SakuraDance = new(
-        [0xF3, 0x0F, 0x10, 0xA5, 0x10, 0x02, 0x00, 0x00, 0xF3, 0x0F, 0x10, 0x9D, 0x0C, 0x02, 0x00, 0x00, 0xF3, 0x0F, 0x10, 0x95, 0x08, 0x02, 0x00, 0x00, 0xF3, 0x0F, 0x10, 0x8D, 0x04, 0x02, 0x00, 0x00, 0xF3, 0x0F, 0x10, 0xAD, 0x00, 0x02, 0x00, 0x00, 0x0F, 0x2F, 0xEE, 0x77, 0x18, 0x0F, 0x2F, 0xCE, 0x77, 0x13, 0x0F, 0x2F, 0xD6, 0x77, 0x0E, 0x0F, 0x2F, 0xDE, 0x77, 0x09
-        ],
-        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-
-        0,
-        AddressingMode.Absolute
-        );
-    
     public static readonly Pattern SetEvent = new(
         [0x45, 0x33, 0xC9, 0x44, 0x0F, 0xB6, 0xC3, 0xBA, 0xDA],
         "xxxxxxxxx",
@@ -242,6 +213,17 @@ public static class SKPatterns
         5
     );
     
+    public static readonly Pattern ProcessHit = new(
+        [
+            0x48, 0x89, 0x44, 0x24, 0x50, 0x49, 0x89, 0x5B, 0xE8, 0x49, 0x8B, 0xF0, 0x49, 0x89, 0x6B, 0xE0, 0x48, 0x8B,
+            0xF9, 0x4D, 0x89, 0x63, 0xD8, 0x48, 0x8B, 0xEA, 0x4D, 0x89, 0x6B, 0xD0, 0x4D, 0x89, 0x73, 0xC8, 0x45, 0x0F,
+            0xB6, 0xF1, 0x4D, 0x89, 0x7B, 0xC0
+        ],
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        -0x16,
+        AddressingMode.Absolute
+    );
+
     public static readonly Pattern NoLogo = new(
         [0xBB, 0x01, 0x00, 0x00, 0x00, 0x89, 0x5C, 0x24, 0x20, 0x44, 0x0F, 0xB6, 0x4E, 0x04],
         "xxxxxxxxxxxxxx",

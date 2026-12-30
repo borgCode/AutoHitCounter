@@ -71,12 +71,9 @@ public static class SKOffsets
 
     public static class Hooks
     {
-        public static nint Hit;
         public static nint LethalFall;
         public static nint FadeFall;
         public static nint ApplyHealthDelta;
-        public static nint PostHit;
-        public static nint StaggerIgnoreCheck;
         public static nint AuxProc;
         public static nint CheckAuxAttacker;
         public static nint HkbFireEvent;
@@ -84,7 +81,7 @@ public static class SKOffsets
         public static nint DeferredFallCheck;
         public static nint SetEvent;
         public static nint ApplySpEffectDamage;
-        public static nint SakuraDance;
+        public static nint ProcessHit;
         public static nint StartNewGame;
     }
 
@@ -92,6 +89,7 @@ public static class SKOffsets
     {
         public static nint HasSpEffectId;
         public static nint GetEvent;
+        public static nint ProcessHit;
     }
 
     public static class Patches
@@ -147,14 +145,6 @@ public static class SKOffsets
         };
 
 
-        Hooks.Hit = moduleBase + Version switch
-        {
-            Version1_2_0 => 0xB589F6,
-            Version1_3_0 or Version1_4_0 => 0xB590A6,
-            Version1_5_0 or Version1_6_0 => 0xB6F6A6,
-            _ => 0
-        };
-
         Hooks.LethalFall = moduleBase + Version switch
         {
             Version1_2_0 => 0xB809C4,
@@ -176,22 +166,6 @@ public static class SKOffsets
             Version1_2_0 => 0xBBDBE0,
             Version1_3_0 or Version1_4_0 => 0xBBE290,
             Version1_5_0 or Version1_6_0 => 0xBD4D40,
-            _ => 0
-        };
-
-        Hooks.PostHit = moduleBase + Version switch
-        {
-            Version1_2_0 => 0xB58475,
-            Version1_3_0 or Version1_4_0 => 0xB58B25,
-            Version1_5_0 or Version1_6_0 => 0xB6F125,
-            _ => 0
-        };
-
-        Hooks.StaggerIgnoreCheck = moduleBase + Version switch
-        {
-            Version1_2_0 => 0xB55456,
-            Version1_3_0 or Version1_4_0 => 0xB55B06,
-            Version1_5_0 or Version1_6_0 => 0xB6C106,
             _ => 0
         };
 
@@ -246,11 +220,19 @@ public static class SKOffsets
             _ => 0
         };
 
-        Hooks.SakuraDance = moduleBase + Version switch
+        Hooks.ProcessHit = moduleBase + Version switch
         {
-            Version1_2_0 => 0xB56BA3,
-            Version1_3_0 or Version1_4_0 => 0xB57253,
-            Version1_5_0 or Version1_6_0 => 0xB6D853,
+            Version1_2_0 => 0xB5244B,
+            Version1_3_0 or Version1_4_0 => 0xB52AFB,
+            Version1_5_0 or Version1_6_0 => 0xB690FB,
+            _ => 0
+        };
+
+        Functions.ProcessHit = moduleBase + Version switch
+        {
+            Version1_2_0 => 0xB589E0,
+            Version1_3_0 or Version1_4_0 => 0xB59090,
+            Version1_5_0 or Version1_6_0 => 0xB6F690,
             _ => 0
         };
 
@@ -337,19 +319,16 @@ public static class SKOffsets
 
 
         Console.WriteLine("\n--- Hooks ---");
-        PrintOffset("Hit", Hooks.Hit);
         PrintOffset("LethalFall", Hooks.LethalFall);
         PrintOffset("FadeFall", Hooks.FadeFall);
         PrintOffset("ApplyHealthDelta", Hooks.ApplyHealthDelta);
-        PrintOffset("PostHit", Hooks.PostHit);
-        PrintOffset("StaggerIgnoreCheck", Hooks.StaggerIgnoreCheck);
         PrintOffset("AuxProc", Hooks.AuxProc);
         PrintOffset("CheckAuxAttacker", Hooks.CheckAuxAttacker);
         PrintOffset("HkbFireEvent", Hooks.HkbFireEvent);
         PrintOffset("FadeFallHeight", Hooks.FadeFallHeight);
         PrintOffset("DeferredFallCheck", Hooks.DeferredFallCheck);
         PrintOffset("ApplySpEffectDamage", Hooks.ApplySpEffectDamage);
-        PrintOffset("SakuraDance", Hooks.SakuraDance);
+        PrintOffset("ProcessHit", Hooks.ProcessHit);
         PrintOffset("SetEvent", Hooks.SetEvent);
         PrintOffset("StartNewGame", Hooks.StartNewGame);
 
@@ -357,6 +336,7 @@ public static class SKOffsets
         Console.WriteLine("\n--- Functions ---");
         PrintOffset("HasSpEffectId", Functions.HasSpEffectId);
         PrintOffset("GetEvent", Functions.GetEvent);
+        PrintOffset("ProcessHit", Functions.ProcessHit);
 
         Console.WriteLine("\n--- Patches ---");
         PrintOffset("NoLogo", Patches.NoLogo);

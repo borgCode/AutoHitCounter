@@ -1715,10 +1715,10 @@ namespace AutoHitCounter.Properties {
         ///53                      push   rbx
         ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 10 &lt;_main+0x10&gt;
         ///48 85 c0                test   rax,rax
-        ///74 4e                   je     63 &lt;skip&gt;
+        ///74 5d                   je     72 &lt;skip&gt;
         ///48 8b 80 88 00 00 00    mov    rax,QWORD PTR [rax+0x88]
         ///48 85 c0                test   rax,rax
-        ///74 42                   je     63 &lt;skip&gt;
+        ///74 51                   je     72 &lt;skip&gt;
         ///48 8b 80 f8 1f 00 00    mov    rax,QWORD PTR [rax+0x1ff8]
         ///4 [rest of string was truncated]&quot;;.
         /// </summary>
@@ -1924,24 +1924,6 @@ namespace AutoHitCounter.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 7 &lt;_main+0x7&gt;
-        ///48 89 44 24 50          mov    QWORD PTR [rsp+0x50],rax
-        ///50                      push   rax
-        ///e8 00 00 00 00          call   12 &lt;_main+0x12&gt;
-        ///0f 84 a5 01 00 00       je     1bd &lt;skip_count&gt;
-        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 1f &lt;_main+0x1f&gt;
-        ///48 8b 80 88 00 00 00    mov    rax,QWORD PTR [rax+0x88]
-        ///48 39 d0                cmp    rax,rdx
-        ///0f 84 8e 01 00 00       je     1bd &lt;skip_count&gt;
-        ///48 8b 80 f8 1f 00 [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string SKHit {
-            get {
-                return ResourceManager.GetString("SKHit", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 50                      push   rax
         ///e8 00 00 00 00          call   6 &lt;_main+0x6&gt;
         ///74 28                   je     30 &lt;exit&gt;
@@ -1980,22 +1962,41 @@ namespace AutoHitCounter.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 50                      push   rax
-        ///80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 8 &lt;_main+0x8&gt;
-        ///0f 84 a9 00 00 00       je     b7 &lt;commit_skip&gt;
-        ///41 83 be e0 01 00 00    cmp    DWORD PTR [r14+0x1e0],0x0
+        ///   Looks up a localized string similar to 48 83 ec 58             sub    rsp,0x58
+        ///0f b6 84 24 80 00 00    movzx  eax,BYTE PTR [rsp+0x80]
         ///00 
-        ///0f 8f 85 00 00 00       jg     a1 &lt;commit_hit&gt;
-        ///41 80 be c7 01 00 00    cmp    BYTE PTR [r14+0x1c7],0x0
-        ///00 
-        ///0f 85 86 00 00 00       jne    b0 &lt;commit_discard&gt;
-        ///41 0f b6 46 24          movzx  eax,BYTE PTR [r14+0x24]
-        ///83 f8 0b                cmp    eax,0xb
-        ///75 27                   jne  [rest of string was truncated]&quot;;.
+        ///88 44 24 20             mov    BYTE PTR [rsp+0x20],al
+        ///4c 89 44 24 28          mov    QWORD PTR [rsp+0x28],r8
+        ///48 89 4c 24 30          mov    QWORD PTR [rsp+0x30],rcx
+        ///48 89 54 24 38          mov    QWORD PTR [rsp+0x38],rdx
+        ///4c 89 4c 24 40          mov    QWORD PTR [rsp+0x40],r9
+        ///48 c7 44 24 48 00 00    mov    QWORD PTR [rsp+0x48],0x0
+        ///00 00 
+        ///e8 00 00 00 00          call   32 &lt;_main+0x32&gt;
+        ///0f 84 51 01 00 0 [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string SKPostHit {
+        internal static string SKProcessHit {
             get {
-                return ResourceManager.GetString("SKPostHit", resourceCulture);
+                return ResourceManager.GetString("SKProcessHit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 7 &lt;_main+0x7&gt;
+        ///48 85 c0                test   rax,rax
+        ///74 32                   je     3e &lt;none&gt;
+        ///48 8b 80 88 00 00 00    mov    rax,QWORD PTR [rax+0x88]
+        ///48 85 c0                test   rax,rax
+        ///74 26                   je     3e &lt;none&gt;
+        ///48 8b 80 f8 1f 00 00    mov    rax,QWORD PTR [rax+0x1ff8]
+        ///48 85 c0                test   rax,rax
+        ///74 1a                   je     3e &lt;none&gt;
+        ///48 8b 80 88 00 00 00    mov    rax,QWORD PTR [rax+0x88]
+        ///48 85 c0       [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string SKReadThrowState {
+            get {
+                return ResourceManager.GetString("SKReadThrowState", resourceCulture);
             }
         }
         
@@ -2008,46 +2009,6 @@ namespace AutoHitCounter.Properties {
         internal static string SKRunStart {
             get {
                 return ResourceManager.GetString("SKRunStart", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to f3 0f 10 a5 10 02 00    movss  xmm4,DWORD PTR [rbp+0x210]
-        ///00 
-        ///80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # f &lt;_main+0xf&gt;
-        ///74 3c                   je     4d &lt;exit&gt;
-        ///c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 18 &lt;_main+0x18&gt;
-        ///83 7d 6c 00             cmp    DWORD PTR [rbp+0x6c],0x0
-        ///75 29                   jne    47 &lt;count_hit&gt;
-        ///51                      push   rcx
-        ///52                      push   rdx
-        ///50                      push   rax
-        ///ba c9 26 02 00          mov    edx,0 [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string SKSakuraDance {
-            get {
-                return ResourceManager.GetString("SKSakuraDance", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 7 &lt;_main+0x7&gt;
-        ///74 1a                   je     23 &lt;original&gt;
-        ///85 c0                   test   eax,eax
-        ///74 0f                   je     1c &lt;exit&gt;
-        ///80 bf c7 01 00 00 00    cmp    BYTE PTR [rdi+0x1c7],0x0
-        ///75 06                   jne    1c &lt;exit&gt;
-        ///ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 1c &lt;exit&gt;
-        ///
-        ///00000000001c &lt;exit&gt;:
-        ///c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 23 &lt;original&gt;
-        ///
-        ///000000000023 &lt;original&gt;:
-        ///45 0f  [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string SKStaggerIgnoreCheck {
-            get {
-                return ResourceManager.GetString("SKStaggerIgnoreCheck", resourceCulture);
             }
         }
         
