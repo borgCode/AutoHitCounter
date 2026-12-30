@@ -777,6 +777,50 @@ c7 05 00 00 00 00 03    mov    DWORD PTR [rip+0x0],0x3        # 11 &lt;_main+0x1
 00 00 00
 e9 00 00 00 00          jmp    16 &lt;_main+0x16&gt;</value>
   </data>
+  <data name="ScholarLoadStart" xml:space="preserve">
+    <value>c7 03 01 00 00 00       mov    DWORD PTR [rbx],0x1
+48 8d 0d 00 00 00 00    lea    rcx,[rip+0x0]        # d &lt;_main+0xd&gt;
+48 b8 00 00 00 00 00    movabs rax,0x0
+00 00 00 
+ff d0                   call   rax
+e9 00 00 00 00          jmp    1e &lt;_main+0x1e&gt;</value>
+  </data>
+  <data name="ScholarLoadEnd" xml:space="preserve">
+    <value>c7 03 00 00 00 00       mov    DWORD PTR [rbx],0x0
+48 83 3d 00 00 00 00    cmp    QWORD PTR [rip+0x0],0x0        # e &lt;_main+0xe&gt;
+00 
+74 33                   je     43 &lt;exit&gt;
+48 8d 0d 00 00 00 00    lea    rcx,[rip+0x0]        # 17 &lt;_main+0x17&gt;
+48 b8 00 00 00 00 00    movabs rax,0x0
+00 00 00 
+ff d0                   call   rax
+48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 2a &lt;_main+0x2a&gt;
+48 2b 05 00 00 00 00    sub    rax,QWORD PTR [rip+0x0]        # 31 &lt;_main+0x31&gt;
+48 01 05 00 00 00 00    add    QWORD PTR [rip+0x0],rax        # 38 &lt;_main+0x38&gt;
+48 c7 05 00 00 00 00    mov    QWORD PTR [rip+0x0],0x0        # 43 &lt;exit&gt;
+00 00 00 00 
+
+0000000000000043 &lt;exit&gt;:
+e9 00 00 00 00          jmp    48 &lt;exit+0x5&gt;</value>
+  </data>
+  <data name="ScholarLoadTeardown" xml:space="preserve">
+    <value>48 89 ab bc 24 00 00    mov    QWORD PTR [rbx+0x24bc],rbp
+48 83 3d 00 00 00 00    cmp    QWORD PTR [rip+0x0],0x0        # f &lt;_main+0xf&gt;
+00 
+74 33                   je     44 &lt;exit&gt;
+48 8d 0d 00 00 00 00    lea    rcx,[rip+0x0]        # 18 &lt;_main+0x18&gt;
+48 b8 00 00 00 00 00    movabs rax,0x0
+00 00 00 
+ff d0                   call   rax
+48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 2b &lt;_main+0x2b&gt;
+48 2b 05 00 00 00 00    sub    rax,QWORD PTR [rip+0x0]        # 32 &lt;_main+0x32&gt;
+48 01 05 00 00 00 00    add    QWORD PTR [rip+0x0],rax        # 39 &lt;_main+0x39&gt;
+48 c7 05 00 00 00 00    mov    QWORD PTR [rip+0x0],0x0        # 44 &lt;exit&gt;
+00 00 00 00 
+
+0000000000000044 &lt;exit&gt;:
+e9 00 00 00 00          jmp    49 &lt;exit+0x5&gt;</value>
+  </data>
   <data name="EldenRingAuxDamageAttacker" xml:space="preserve">
     <value>50                      push   rax
 48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 8 &lt;_main+0x8&gt;
@@ -1893,6 +1937,54 @@ e9 fc ff ff ff          jmp    19 &lt;exit+0xb&gt;</value>
 c7 05 00 00 00 00 03    mov    DWORD PTR ds:0x0,0x3
 00 00 00 
 e9 fc ff ff ff          jmp    11 &lt;_main+0x11&gt;</value>
+  </data>
+  <data name="VanillaLoadStart" xml:space="preserve">
+    <value>c7 06 01 00 00 00       mov    DWORD PTR [esi],0x1
+68 00 00 00 00          push   0x0
+ff 15 00 00 00 00       call   DWORD PTR ds:0x0
+e9 fc ff ff ff          jmp    12 &lt;_main+0x12&gt;</value>
+  </data>
+  <data name="VanillaLoadEnd" xml:space="preserve">
+    <value>c7 06 00 00 00 00       mov    DWORD PTR [esi],0x0
+a1 00 00 00 00          mov    eax,ds:0x0
+0b 05 00 00 00 00       or     eax,DWORD PTR ds:0x0
+74 42                   je     55 &lt;exit&gt;
+68 00 00 00 00          push   0x0
+ff 15 00 00 00 00       call   DWORD PTR ds:0x0
+a1 00 00 00 00          mov    eax,ds:0x0
+8b 15 00 00 00 00       mov    edx,DWORD PTR ds:0x0
+2b 05 00 00 00 00       sub    eax,DWORD PTR ds:0x0
+1b 15 00 00 00 00       sbb    edx,DWORD PTR ds:0x0
+01 05 00 00 00 00       add    DWORD PTR ds:0x0,eax
+11 15 00 00 00 00       adc    DWORD PTR ds:0x0,edx
+c7 05 00 00 00 00 00    mov    DWORD PTR ds:0x0,0x0
+00 00 00 
+c7 05 00 00 00 00 00    mov    DWORD PTR ds:0x0,0x0
+00 00 00 
+
+00000055 &lt;exit&gt;:
+e9 fc ff ff ff          jmp    56 &lt;exit+0x1&gt;</value>
+  </data>
+  <data name="VanillaLoadTeardown" xml:space="preserve">
+    <value>89 9e fc 0d 00 00       mov    DWORD PTR [esi+0xdfc],ebx
+a1 00 00 00 00          mov    eax,ds:0x0
+0b 05 00 00 00 00       or     eax,DWORD PTR ds:0x0
+74 42                   je     55 &lt;exit&gt;
+68 00 00 00 00          push   0x0
+ff 15 00 00 00 00       call   DWORD PTR ds:0x0
+a1 00 00 00 00          mov    eax,ds:0x0
+8b 15 00 00 00 00       mov    edx,DWORD PTR ds:0x0
+2b 05 00 00 00 00       sub    eax,DWORD PTR ds:0x0
+1b 15 00 00 00 00       sbb    edx,DWORD PTR ds:0x0
+01 05 00 00 00 00       add    DWORD PTR ds:0x0,eax
+11 15 00 00 00 00       adc    DWORD PTR ds:0x0,edx
+c7 05 00 00 00 00 00    mov    DWORD PTR ds:0x0,0x0
+00 00 00 
+c7 05 00 00 00 00 00    mov    DWORD PTR ds:0x0,0x0
+00 00 00 
+
+00000055 &lt;exit&gt;:
+e9 fc ff ff ff          jmp    56 &lt;exit+0x1&gt;</value>
   </data>
   <data name="DSREvents" xml:space="preserve">
     <value>BossName,DeathFlag

@@ -13,7 +13,7 @@ using static AutoHitCounter.Games.DS2.DS2Offsets;
 
 namespace AutoHitCounter.Games.DS2;
 
-public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
+public class DS2Module : IGameModule, IDisposable, IVersionedGameModule, IResumableTimer
 {
     private readonly IMemoryService _memoryService;
     private readonly IStateService _stateService;
@@ -24,6 +24,8 @@ public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
     private DS2EventService _eventService;
     private DS2SettingsService _settingsService;
     private DS2IgtService _igtService;
+    private DS2RtaService _rtaService;
+    private long _elapsedMs;
     private const int InGameStep = 30;
     private EventLogReader _eventLogReader;
     private readonly IHitRulesProvider _rules;
@@ -76,7 +78,8 @@ public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
         _hitService = new DS2HitService(_memoryService, _hookManager);
         _eventService = new DS2EventService(_memoryService, _hookManager, _events);
         _settingsService = new DS2SettingsService(_memoryService, _hookManager);
-        _igtService = new DS2IgtService(_memoryService, _hookManager, OnRunStart);
+        _igtService = new DS2IgtService(_memoryService, _hookManager, HandleRunStart);
+        _rtaService = new DS2RtaService(_memoryService, _hookManager);
         _eventLogReader = new EventLogReader(_memoryService,
             Base + EventLogWriteIdx,
             Base + EventLogBuffer);
@@ -89,6 +92,7 @@ public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
         _eventService.InstallHook();
         _igtService.InstallHooks();
         _igtService.InitializeFromCurrentState(IsLoaded());
+        ApplyRtaSetting();
 
         ApplyRules();
 
@@ -123,7 +127,8 @@ public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
         }
 
         _igtService.Update();
-        OnTimeChanged?.Invoke(_igtService.ElapsedMilliseconds);
+        UpdateElapsed();
+        OnTimeChanged?.Invoke(_elapsedMs);
 
         if (_eventService.ShouldSplit())
         {
@@ -131,6 +136,45 @@ public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
         }
 
         _eventLogReader.Poll();
+    }
+
+    private void UpdateElapsed()
+    {
+        _elapsedMs = _rtaService.IsEnabled
+            ? _rtaService.ElapsedMilliseconds
+            : _igtService.ElapsedMilliseconds;
+    }
+
+    private void HandleRunStart()
+    {
+        OnRunStart?.Invoke();
+        _rtaService.StartRun(_igtService.GetRunStartTime());
+    }
+
+    private void ApplyRtaSetting()
+    {
+        if (!SettingsManager.Default.DS2RtaNoLoad)
+        {
+            _rtaService.Disable();
+            return;
+        }
+
+        if (_rtaService.IsEnabled) return;
+        _rtaService.Enable();
+        _rtaService.Resume(_elapsedMs);
+    }
+
+    public void SetElapsed(long milliseconds)
+    {
+        _elapsedMs = milliseconds;
+        _rtaService?.Stop();
+        _rtaService?.Resume(milliseconds);
+    }
+
+    public void ResetTimer()
+    {
+        _elapsedMs = 0;
+        _rtaService?.Stop();
     }
 
     private bool IsLoaded()
@@ -166,6 +210,8 @@ public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
 
     public void ApplySettings(bool onlyEnabled = false)
     {
+        if (_settingsService == null) return;
+
         var noBabyJump = SettingsManager.Default.DS2NoBabyJump;
         if (noBabyJump || !onlyEnabled) _settingsService.ToggleBabyJumpFix(noBabyJump);
 
@@ -174,5 +220,7 @@ public class DS2Module : IGameModule, IDisposable, IVersionedGameModule
 
         var disableDoubleClick = SettingsManager.Default.DS2DisableDoubleClick;
         if (disableDoubleClick || !onlyEnabled) _settingsService.ToggleDoubleClick(disableDoubleClick);
+
+        if (!onlyEnabled) ApplyRtaSetting();
     }
 }

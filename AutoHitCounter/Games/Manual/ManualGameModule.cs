@@ -9,7 +9,7 @@ using Stopwatch = System.Diagnostics.Stopwatch;
 
 namespace AutoHitCounter.Games.Manual;
 
-public class ManualGameModule : IGameModule, IDisposable
+public class ManualGameModule : IGameModule, IDisposable, IResumableTimer
 {
     private readonly Stopwatch _stopwatch = new();
     private readonly DispatcherTimer _timer;

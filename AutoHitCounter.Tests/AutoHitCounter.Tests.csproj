@@ -86,6 +86,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Games\DS2\DS2RtaServiceTests.cs" />
     <Compile Include="Services\CustomGameServiceTests.cs" />
     <Compile Include="Services\GameSessionOrchestratorTests.cs" />
     <Compile Include="Services\ProfileServiceTests.cs" />

@@ -23,6 +23,9 @@ public static class DS2Patterns
         scanner.Queue(nameof(Scholar.IgtNewGame), Scholar.IgtNewGame, addr => DS2Offsets.Hooks.IgtNewGame = addr);
         scanner.Queue(nameof(Scholar.IgtStop), Scholar.IgtStop, addr => DS2Offsets.Hooks.IgtStop = addr);
         scanner.Queue(nameof(Scholar.IgtLoadGame), Scholar.IgtLoadGame, addr => DS2Offsets.Hooks.IgtLoadGame = addr);
+        scanner.Queue(nameof(Scholar.LoadStart), Scholar.LoadStart, addr => DS2Offsets.Hooks.LoadStart = addr);
+        scanner.Queue(nameof(Scholar.LoadEnd), Scholar.LoadEnd, addr => DS2Offsets.Hooks.LoadEnd = addr);
+        scanner.Queue(nameof(Scholar.LoadTeardown), Scholar.LoadTeardown, addr => DS2Offsets.Hooks.LoadTeardown = addr);
         scanner.Queue(nameof(Scholar.NoBabyJump), Scholar.NoBabyJump, addr => DS2Offsets.Hooks.NoBabyJump = addr);
         scanner.Queue(nameof(Scholar.CreditSkip), Scholar.CreditSkip, addr => DS2Offsets.Hooks.CreditSkip = addr);
     }
@@ -31,6 +34,8 @@ public static class DS2Patterns
     {
         scanner.Queue(nameof(Vanilla.GameManagerImp), Vanilla.GameManagerImp, addr => DS2Offsets.GameManagerImp.Base = addr);
         scanner.Queue(nameof(Vanilla.MapId), Vanilla.MapId, addr => DS2Offsets.MapId = addr);
+        scanner.Queue(nameof(Vanilla.QueryPerformanceCounterImport), Vanilla.QueryPerformanceCounterImport,
+            addr => DS2Offsets.QueryPerformanceCounterImport = addr);
         scanner.Queue(nameof(Vanilla.KatanaMainApp), Vanilla.KatanaMainApp, addr => DS2Offsets.KatanaMainApp.Base = addr);
 
         scanner.Queue(nameof(Vanilla.Hit), Vanilla.Hit, addr => DS2Offsets.Hooks.Hit = addr);
@@ -43,6 +48,9 @@ public static class DS2Patterns
         scanner.Queue(nameof(Vanilla.IgtNewGame), Vanilla.IgtNewGame, addr => DS2Offsets.Hooks.IgtNewGame = addr);
         scanner.Queue(nameof(Vanilla.IgtStop), Vanilla.IgtStop, addr => DS2Offsets.Hooks.IgtStop = addr);
         scanner.Queue(nameof(Vanilla.IgtLoadGame), Vanilla.IgtLoadGame, addr => DS2Offsets.Hooks.IgtLoadGame = addr);
+        scanner.Queue(nameof(Vanilla.LoadStart), Vanilla.LoadStart, addr => DS2Offsets.Hooks.LoadStart = addr);
+        scanner.Queue(nameof(Vanilla.LoadEnd), Vanilla.LoadEnd, addr => DS2Offsets.Hooks.LoadEnd = addr);
+        scanner.Queue(nameof(Vanilla.LoadTeardown), Vanilla.LoadTeardown, addr => DS2Offsets.Hooks.LoadTeardown = addr);
         scanner.Queue(nameof(Vanilla.NoBabyJump), Vanilla.NoBabyJump, addr => DS2Offsets.Hooks.NoBabyJump = addr);
         scanner.Queue(nameof(Vanilla.CreditSkip), Vanilla.CreditSkip, addr => DS2Offsets.Hooks.CreditSkip = addr);
     }
@@ -162,6 +170,33 @@ public static class DS2Patterns
             AddressingMode.Absolute
         );
 
+        public static readonly Pattern LoadStart = new(
+            [
+                0xB2, 0x01, 0x48, 0x8B, 0xCF, 0xE8, 0x00, 0x00, 0x00, 0x00, 0x48, 0x8B, 0xCF, 0xE8, 0x00, 0x00, 0x00, 0x00, 0xC7, 0x03, 0x01, 0x00, 0x00, 0x00
+            ],
+            "xxxxxx????xxxx????xxxxxx",
+            0x12,
+            AddressingMode.Absolute
+        );
+
+        public static readonly Pattern LoadEnd = new(
+            [
+                0x33, 0xD2, 0x48, 0x8B, 0xCF, 0xE8, 0x00, 0x00, 0x00, 0x00, 0xC7, 0x03, 0x00, 0x00, 0x00, 0x00, 0x48, 0x8B, 0x5C, 0x24, 0x30
+            ],
+            "xxxxxx????xxxxxxxxxxx",
+            0xA,
+            AddressingMode.Absolute
+        );
+
+        public static readonly Pattern LoadTeardown = new(
+            [
+                0x48, 0x89, 0xAB, 0xBC, 0x24, 0x00, 0x00, 0x48, 0x8B, 0x4B, 0x30
+            ],
+            "xxxxxxxxxxx",
+            0,
+            AddressingMode.Absolute
+        );
+
         public static readonly Pattern NoBabyJump = new(
             [0x74, 0x12, 0xF3, 0x0F, 0x10, 0x83],
             "xxxxxx",
@@ -185,6 +220,17 @@ public static class DS2Patterns
             0,
             AddressingMode.Direct32,
             1
+        );
+
+        public static readonly Pattern QueryPerformanceCounterImport = new(
+            [
+                0xFF, 0x15, 0x00, 0x00, 0x00, 0x00, 0x8B, 0x4D, 0xF8, 0x8B, 0x55, 0xFC, 0x33, 0xC0, 0x68, 0x60, 0x13, 0x00,
+                0x00
+            ],
+            "xx????xxxxxxxxxxxxx",
+            0,
+            AddressingMode.Direct32,
+            2
         );
 
         public static readonly Pattern MapId = new(
@@ -288,6 +334,33 @@ public static class DS2Patterns
                 0xCD, 0x33, 0xC0
             ],
             "xxxxxxxxxxxxxxxxxxxxx",
+            0,
+            AddressingMode.Absolute
+        );
+
+        public static readonly Pattern LoadStart = new(
+            [
+                0xC7, 0x06, 0x01, 0x00, 0x00, 0x00, 0x5F, 0x5E, 0x5D, 0xC2, 0x04, 0x00
+            ],
+            "xxxxxxxxxxxx",
+            0,
+            AddressingMode.Absolute
+        );
+
+        public static readonly Pattern LoadEnd = new(
+            [
+                0x8B, 0x4D, 0x08, 0x6A, 0x00, 0xE8, 0x00, 0x00, 0x00, 0x00, 0xC7, 0x06, 0x00, 0x00, 0x00, 0x00, 0x5E, 0x5D, 0xC2, 0x04, 0x00
+            ],
+            "xxxxxx????xxxxxxxxxxx",
+            0xA,
+            AddressingMode.Absolute
+        );
+
+        public static readonly Pattern LoadTeardown = new(
+            [
+                0x89, 0x9E, 0xFC, 0x0D, 0x00, 0x00, 0x89, 0x9E, 0x00, 0x0E, 0x00, 0x00
+            ],
+            "xxxxxxxxxxxx",
             0,
             AddressingMode.Absolute
         );

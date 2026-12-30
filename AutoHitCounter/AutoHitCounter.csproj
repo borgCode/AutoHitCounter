@@ -158,6 +158,7 @@
     <Compile Include="Games\DS2\DS2EventService.cs" />
     <Compile Include="Games\DS2\DS2HitService.cs" />
     <Compile Include="Games\DS2\DS2IgtService.cs" />
+    <Compile Include="Games\DS2\DS2RtaService.cs" />
     <Compile Include="Games\DS2\DS2Module.cs" />
     <Compile Include="Games\DS2\DS2Offsets.cs" />
     <Compile Include="Games\DS2\DS2Patterns.cs" />
@@ -213,6 +214,7 @@
     <Compile Include="Interfaces\IEventService.cs" />
     <Compile Include="Interfaces\IExternalIntegrationService.cs" />
     <Compile Include="Interfaces\IGameModule.cs" />
+    <Compile Include="Interfaces\IResumableTimer.cs" />
     <Compile Include="Interfaces\IGameModuleFactory.cs" />
     <Compile Include="Interfaces\IGameSessionOrchestrator.cs" />
     <Compile Include="Interfaces\IHitRulesProvider.cs" />

@@ -1691,6 +1691,58 @@ namespace AutoHitCounter.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to c7 03 00 00 00 00       mov    DWORD PTR [rbx],0x0
+        ///48 83 3d 00 00 00 00    cmp    QWORD PTR [rip+0x0],0x0        # e &lt;_main+0xe&gt;
+        ///00 
+        ///74 33                   je     43 &lt;exit&gt;
+        ///48 8d 0d 00 00 00 00    lea    rcx,[rip+0x0]        # 17 &lt;_main+0x17&gt;
+        ///48 b8 00 00 00 00 00    movabs rax,0x0
+        ///00 00 00 
+        ///ff d0                   call   rax
+        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 2a &lt;_main+0x2a&gt;
+        ///48 2b 05 00 00 00 00    sub    rax,QWORD PTR [rip+0x0]        # 31 &lt;_main+0x31&gt;
+        ///48 01 05 00 00 [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string ScholarLoadEnd {
+            get {
+                return ResourceManager.GetString("ScholarLoadEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to c7 03 01 00 00 00       mov    DWORD PTR [rbx],0x1
+        ///48 8d 0d 00 00 00 00    lea    rcx,[rip+0x0]        # d &lt;_main+0xd&gt;
+        ///48 b8 00 00 00 00 00    movabs rax,0x0
+        ///00 00 00 
+        ///ff d0                   call   rax
+        ///e9 00 00 00 00          jmp    1e &lt;_main+0x1e&gt;.
+        /// </summary>
+        internal static string ScholarLoadStart {
+            get {
+                return ResourceManager.GetString("ScholarLoadStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 48 89 ab bc 24 00 00    mov    QWORD PTR [rbx+0x24bc],rbp
+        ///48 83 3d 00 00 00 00    cmp    QWORD PTR [rip+0x0],0x0        # f &lt;_main+0xf&gt;
+        ///00 
+        ///74 33                   je     44 &lt;exit&gt;
+        ///48 8d 0d 00 00 00 00    lea    rcx,[rip+0x0]        # 18 &lt;_main+0x18&gt;
+        ///48 b8 00 00 00 00 00    movabs rax,0x0
+        ///00 00 00 
+        ///ff d0                   call   rax
+        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 2b &lt;_main+0x2b&gt;
+        ///48 2b 05 00 00 00 00    sub    rax,QWORD PTR [rip+0x0]        # 32 &lt;_main+0x32&gt;
+        ///48 01 0 [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string ScholarLoadTeardown {
+            get {
+                return ResourceManager.GetString("ScholarLoadTeardown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 41 88 4e 17             mov    BYTE PTR [r14+0x17],cl
         ///48 8b 47 08             mov    rax,QWORD PTR [rdi+0x8]
         ///80 f9 02                cmp    cl,0x2
@@ -2227,6 +2279,56 @@ namespace AutoHitCounter.Properties {
         internal static string VanillaKillBox {
             get {
                 return ResourceManager.GetString("VanillaKillBox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to c7 06 00 00 00 00       mov    DWORD PTR [esi],0x0
+        ///a1 00 00 00 00          mov    eax,ds:0x0
+        ///0b 05 00 00 00 00       or     eax,DWORD PTR ds:0x0
+        ///74 42                   je     55 &lt;exit&gt;
+        ///68 00 00 00 00          push   0x0
+        ///ff 15 00 00 00 00       call   DWORD PTR ds:0x0
+        ///a1 00 00 00 00          mov    eax,ds:0x0
+        ///8b 15 00 00 00 00       mov    edx,DWORD PTR ds:0x0
+        ///2b 05 00 00 00 00       sub    eax,DWORD PTR ds:0x0
+        ///1b 15 00 00 00 00       sbb    edx,DWORD PTR ds:0x0
+        ///01 05 00 00 00 00       add    DWOR [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string VanillaLoadEnd {
+            get {
+                return ResourceManager.GetString("VanillaLoadEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to c7 06 01 00 00 00       mov    DWORD PTR [esi],0x1
+        ///68 00 00 00 00          push   0x0
+        ///ff 15 00 00 00 00       call   DWORD PTR ds:0x0
+        ///e9 fc ff ff ff          jmp    12 &lt;_main+0x12&gt;.
+        /// </summary>
+        internal static string VanillaLoadStart {
+            get {
+                return ResourceManager.GetString("VanillaLoadStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 89 9e fc 0d 00 00       mov    DWORD PTR [esi+0xdfc],ebx
+        ///a1 00 00 00 00          mov    eax,ds:0x0
+        ///0b 05 00 00 00 00       or     eax,DWORD PTR ds:0x0
+        ///74 42                   je     55 &lt;exit&gt;
+        ///68 00 00 00 00          push   0x0
+        ///ff 15 00 00 00 00       call   DWORD PTR ds:0x0
+        ///a1 00 00 00 00          mov    eax,ds:0x0
+        ///8b 15 00 00 00 00       mov    edx,DWORD PTR ds:0x0
+        ///2b 05 00 00 00 00       sub    eax,DWORD PTR ds:0x0
+        ///1b 15 00 00 00 00       sbb    edx,DWORD PTR ds:0x0
+        ///01 05 00 00 00 00       add   [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string VanillaLoadTeardown {
+            get {
+                return ResourceManager.GetString("VanillaLoadTeardown", resourceCulture);
             }
         }
         

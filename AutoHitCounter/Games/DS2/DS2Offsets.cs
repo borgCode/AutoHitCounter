@@ -81,9 +81,13 @@ public static class DS2Offsets
         }
 
         public static int Step => IsScholar ? 0x24AC : 0xDEC;
+
+        public static int LoadingScreen => IsScholar ? 0x24BC : 0xDFC;
     }
 
     public static nint MapId;
+
+    public static nint QueryPerformanceCounterImport;
 
     public static class KatanaMainApp
     {
@@ -107,6 +111,9 @@ public static class DS2Offsets
         public static nint IgtNewGame;
         public static nint IgtStop;
         public static nint IgtLoadGame;
+        public static nint LoadStart;
+        public static nint LoadEnd;
+        public static nint LoadTeardown;
         public static nint NoBabyJump;
         public static nint CreditSkip;
     }
@@ -136,6 +143,13 @@ public static class DS2Offsets
             Vanilla1_0_12 => 0x10D42D8,
             Scholar1_0_2 => 0x15641B4,
             Scholar1_0_3 => 0x156D1C4,
+            _ => 0
+        };
+
+        QueryPerformanceCounterImport = Version switch
+        {
+            Vanilla1_0_11 => moduleBase + 0x13727C0,
+            Vanilla1_0_12 => moduleBase + 0x14547C0,
             _ => 0
         };
 
@@ -239,6 +253,33 @@ public static class DS2Offsets
             _ => 0
         };
 
+        Hooks.LoadStart = moduleBase + Version switch
+        {
+            Vanilla1_0_11 => 0x238710,
+            Vanilla1_0_12 => 0x23B530,
+            Scholar1_0_2 => 0x1C0A18,
+            Scholar1_0_3 => 0x1C4198,
+            _ => 0
+        };
+
+        Hooks.LoadEnd = moduleBase + Version switch
+        {
+            Vanilla1_0_11 => 0x238762,
+            Vanilla1_0_12 => 0x23B582,
+            Scholar1_0_2 => 0x1C09AC,
+            Scholar1_0_3 => 0x1C412C,
+            _ => 0
+        };
+
+        Hooks.LoadTeardown = moduleBase + Version switch
+        {
+            Vanilla1_0_11 => 0x23DED7,
+            Vanilla1_0_12 => 0x240D07,
+            Scholar1_0_2 => 0x1BA91A,
+            Scholar1_0_3 => 0x1BE08A,
+            _ => 0
+        };
+
         Hooks.NoBabyJump = moduleBase + Version switch
         {
             Vanilla1_0_11 => 0x3A09C9,
@@ -279,6 +320,9 @@ public static class DS2Offsets
         PrintOffset("IgtStart", Hooks.IgtNewGame);
         PrintOffset("IgtStop", Hooks.IgtStop);
         PrintOffset("IgtLoadGame", Hooks.IgtLoadGame);
+        PrintOffset("LoadStart", Hooks.LoadStart);
+        PrintOffset("LoadEnd", Hooks.LoadEnd);
+        PrintOffset("LoadTeardown", Hooks.LoadTeardown);
         PrintOffset("NoBabyJump", Hooks.NoBabyJump);
         PrintOffset("CreditSkip", Hooks.CreditSkip);
 

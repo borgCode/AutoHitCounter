@@ -287,6 +287,20 @@ public class SettingsViewModel : BaseViewModel
         }
     }
 
+    private bool _ds2RtaNoLoad;
+
+    public bool DS2RtaNoLoad
+    {
+        get => _ds2RtaNoLoad;
+        set
+        {
+            if (!SetProperty(ref _ds2RtaNoLoad, value)) return;
+            SettingsManager.Default.DS2RtaNoLoad = value;
+            SettingsManager.Default.Save();
+            OnGameSettingChanged?.Invoke();
+        }
+    }
+
     #endregion
 
     #region Nightreign
@@ -453,6 +467,9 @@ public class SettingsViewModel : BaseViewModel
 
         _ds2DisableDoubleClick = SettingsManager.Default.DS2DisableDoubleClick;
         OnPropertyChanged(nameof(DS2DisableDoubleClick));
+
+        _ds2RtaNoLoad = SettingsManager.Default.DS2RtaNoLoad;
+        OnPropertyChanged(nameof(DS2RtaNoLoad));
     }
     
     private void ApplyNRSettings()

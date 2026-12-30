@@ -273,14 +273,31 @@ public class MainViewModelTests
     }
 
     [Fact]
-    public void Reset_CallsOrchestratorManualReset()
+    public void ActiveProfile_Switched_PassesSavedTimeToTimer()
+    {
+        var game = new Game { GameName = "Dark Souls 2", Title = GameTitle.DarkSouls2 };
+        _sut.SelectedGame = game;
+        _orchestrator.ActiveGame.Returns(game);
+
+        _sut.ActiveProfile = new Profile
+        {
+            Name = "All Bosses",
+            Splits = new List<SplitEntry>(),
+            SavedRun = new RunState { IgtMilliseconds = 1200000 }
+        };
+
+        _orchestrator.Received(1).SetElapsed(1200000);
+    }
+
+    [Fact]
+    public void Reset_CallsOrchestratorResetTimer()
     {
         SetupProfileWithSplits(("Boss", SplitType.Child));
         _orchestrator.ClearReceivedCalls();
 
         _sut.ResetCommand.Execute(null);
 
-        _orchestrator.Received().ManualReset();
+        _orchestrator.Received().ResetTimer();
     }
 
     [Fact]

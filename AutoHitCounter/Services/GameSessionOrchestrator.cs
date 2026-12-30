@@ -107,14 +107,14 @@ public class GameSessionOrchestrator : IGameSessionOrchestrator
         if (_currentModule is ManualGameModule m) m.StopTimer();
     }
 
-    public void ManualReset()
+    public void ResetTimer()
     {
-        if (_currentModule is ManualGameModule m) m.ResetTimer();
+        if (_currentModule is IResumableTimer timer) timer.ResetTimer();
     }
 
-    public void ManualSetElapsed(long milliseconds)
+    public void SetElapsed(long milliseconds)
     {
-        if (_currentModule is ManualGameModule m) m.SetElapsed(milliseconds);
+        if (_currentModule is IResumableTimer timer) timer.SetElapsed(milliseconds);
     }
 
     public void Dispose()

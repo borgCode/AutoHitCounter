@@ -32,6 +32,6 @@ public interface IGameSessionOrchestrator : IDisposable
 
     void ManualStart();
     void ManualStop();
-    void ManualReset();
-    void ManualSetElapsed(long milliseconds);
+    void ResetTimer();
+    void SetElapsed(long milliseconds);
 }

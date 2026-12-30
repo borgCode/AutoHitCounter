@@ -32,6 +32,13 @@ public static class DS2CustomCodeOffsets
     public const int IgtStopCode = 0x3200;
     public const int IgtLoadGameCode = 0x3260;
 
+    public const int LoadStartTime = 0x3300;
+    public const int LoadEndTime = 0x3308;
+    public const int LoadTotalTime = 0x3310;
+    public const int LoadStartCode = 0x3320;
+    public const int LoadEndCode = 0x3380;
+    public const int LoadTeardownCode = 0x3400;
+
     public const int BabyJump = 0x3600;
 
     public const int CreditSkipFlag = 0x3700;

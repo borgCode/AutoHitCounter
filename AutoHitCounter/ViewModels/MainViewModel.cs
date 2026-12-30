@@ -53,7 +53,11 @@ namespace AutoHitCounter.ViewModels
             stateService.Subscribe(State.AppStart, OnAppStart);
 
             if (Settings != null)
-                Settings.OnGameSettingChanged += () => _orchestrator.ApplyCurrentSettings();
+                Settings.OnGameSettingChanged += () =>
+                {
+                    _orchestrator.ApplyCurrentSettings();
+                    OnPropertyChanged(nameof(TimerLabel));
+                };
 
             _orchestrator.AttachmentChanged += OnOrchestratorAttachmentChanged;
             _orchestrator.HitReceived += async () =>
@@ -237,7 +241,11 @@ namespace AutoHitCounter.ViewModels
             ? $"Track hits for the currently selected game.\nCurrently Tracking: {_orchestrator.ActiveGame.GameName}"
             : "Not tracking";
 
-        public string TimerLabel => _orchestrator.ActiveGame?.IsManual == true ? "RTA" : "IGT";
+        public string TimerLabel => IsRealTime(_orchestrator.ActiveGame) ? "RTA" : "IGT";
+
+        private static bool IsRealTime(Game game) =>
+            game?.IsManual == true
+            || (game?.Title == GameTitle.DarkSouls2 && SettingsManager.Default.DS2RtaNoLoad);
 
         public ObservableCollection<SplitViewModel> Splits { get; } = new();
 
@@ -296,7 +304,11 @@ namespace AutoHitCounter.ViewModels
                 SetDistancePbCommand?.RaiseCanExecuteChanged();
 
                 if (_orchestrator.ActiveGame == _selectedGame)
+                {
                     _orchestrator.UpdateEvents(GetActiveEvents());
+                    if (value != null && _selectedGame?.IsManual == false)
+                        _orchestrator.SetElapsed((long)InGameTime.TotalMilliseconds);
+                }
 
                 OnHitRulesChanged?.Invoke();
             }
@@ -680,8 +692,8 @@ namespace AutoHitCounter.ViewModels
         {
             if (_selectedGame == null) return;
             _orchestrator.Track(_selectedGame);
-            if (_selectedGame.IsManual && InGameTime.TotalMilliseconds > 0)
-                _orchestrator.ManualSetElapsed((long)InGameTime.TotalMilliseconds);
+            if (InGameTime.TotalMilliseconds > 0)
+                _orchestrator.SetElapsed((long)InGameTime.TotalMilliseconds);
             SettingsManager.Default.LastSelectedGame = _selectedGame.GameName;
             SettingsManager.Default.Save();
             OnPropertyChanged(nameof(TrackingText));
@@ -1190,7 +1202,8 @@ namespace AutoHitCounter.ViewModels
             UpdateSplits();
             _splitNav.InitFresh();
 
-            _orchestrator.ManualReset();
+            if (_orchestrator.ActiveGame == _selectedGame)
+                _orchestrator.ResetTimer();
 
             ResetInGameTime();
 

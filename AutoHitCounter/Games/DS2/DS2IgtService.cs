@@ -33,6 +33,14 @@ public class DS2IgtService(IMemoryService memoryService, HookManager hookManager
         if (!_isStopped) RefreshElapsed();
     }
 
+    public long GetRunStartTime()
+    {
+        var saveDataManager = ResolveSaveDataManager();
+        return saveDataManager == IntPtr.Zero
+            ? 0
+            : memoryService.Read<long>(saveDataManager + GameManagerImp.SaveDataManagerOffsets.LastSavedTime);
+    }
+
     private void RefreshElapsed()
     {
         var saveDataManager = ResolveSaveDataManager();
