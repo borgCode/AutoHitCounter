@@ -44,6 +44,18 @@ public static class DSROffsets
         public const int PlayerIns = 0x68;
     }
 
+    public static class ChrIns
+    {
+        private static bool IsOldLayout => Version is Version1_0_1_0 or Version1_0_1_1 or Version1_0_1_2;
+
+        public static int ChrCtrl => IsOldLayout ? 0x48 : 0x68;
+        public static int NpcParamId => IsOldLayout ? 0xA8 : 0xC8;
+        public static int NoDamageFlag => IsOldLayout ? 0x287 : 0x2A7;
+        public static int Health => IsOldLayout ? 0x3D8 : 0x3E8;
+        public static int ThrowNode => IsOldLayout ? 0x438 : 0x448;
+        public static int AuxProcFlags => IsOldLayout ? 0x918 : 0x948;
+    }
+
     public static class GameDataMan
     {
         public static nint Base;
@@ -52,28 +64,27 @@ public static class DSROffsets
     }
 
     public static nint AuxDeathRetAddr;
-    public static nint EnvDeathRetAddr;
     
     
     
     public static class Hooks
     {
-        public static nint Hit;
+        public static nint ProcessHit;
         public static nint ApplyHealthDelta;
-        public static nint KillChr;
-        public static nint CheckAuxAttacker;
-        public static nint CheckAuxProc;
-        public static nint SetThrowState;
-        public static nint ClearThrowState;
+        public static nint KillBox;
+        public static nint ApplySpEffectAndProcessStatus;
         public static nint SetEvent;
         public static nint StartNewGame;
-        public static nint CheckHitEntityId;
         public static nint FallHeight;
     }
 
     public static class Functions
     {
+        public static nint ProcessHit;
+        public static nint ApplySpEffectAndProcessStatus;
         public static nint FallDamage;
+        public static nint KillBox;
+        public static nint GetHitFilter;
     }
 
     private static void InitializeBaseAddresses(nint moduleBase)
@@ -101,90 +112,55 @@ public static class DSROffsets
 
         AuxDeathRetAddr = moduleBase + Version switch
         {
-            Version1_0_1_0 => 0x31CF9E,
-            Version1_0_1_1 => 0x31CC9E,
-            Version1_0_1_2 => 0x3201BE,
+            Version1_0_1_0 => 0x324224,
+            Version1_0_1_1 => 0x323F24,
+            Version1_0_1_2 => 0x327444,
             Version1_0_3_0 => 0x32D384,
             Version1_0_3_1 => 0x32f594,
             _ => 0
         };
         
-        EnvDeathRetAddr = moduleBase + Version switch
+        
+        Hooks.ProcessHit = moduleBase + Version switch
         {
-            Version1_0_1_0 => 0x1151975,
-            Version1_0_1_1 => 0x11517F5,
-            Version1_0_1_2 => 0x31A89D,
-            Version1_0_3_0 => 0x32084D,
-            Version1_0_3_1 => 0x322A9D,        
+            Version1_0_1_0 => 0x1314C98,
+            Version1_0_1_1 => 0x1314B98,
+            Version1_0_1_2 => 0x1319E68,
+            Version1_0_3_0 => 0x1321D40,
+            Version1_0_3_1 => 0x1325658,
             _ => 0
         };
 
-        
-        Hooks.Hit = moduleBase + Version switch
-        {
-            
-            Version1_0_1_0 => 0x28065C5,
-            Version1_0_1_1 => 0x210131E,
-            Version1_0_1_2 => 0x2B90267,
-            Version1_0_3_0 => 0x2305994,
-            Version1_0_3_1 => 0x395221,
-            _ => 0
-        };
-        
         Hooks.ApplyHealthDelta = moduleBase + Version switch
         {
-            // WARNING: No match found for: Version1_0_1_0, Version1_0_1_1, Version1_0_1_2
+            Version1_0_1_0 => 0x31754C,
+            Version1_0_1_1 => 0x31724C,
+            Version1_0_1_2 => 0x31A76C,
             Version1_0_3_0 => 0x32071C,
             Version1_0_3_1 => 0x32296C,
             _ => 0
         };
         
-        Hooks.KillChr = moduleBase + Version switch
+        Hooks.KillBox = moduleBase + Version switch
         {
-            Version1_0_1_0 => 0xF2E482,
-            Version1_0_1_1 => 0x3080D02,
-            Version1_0_1_2 => 0x3565DD4,
-            Version1_0_3_0 => 0x298DA68,
-            Version1_0_3_1 => 0x2653E32,
+            Version1_0_1_0 => 0x2B47AF,
+            Version1_0_1_1 => 0x2B44AF,
+            Version1_0_1_2 => 0x2B78FF,
+            Version1_0_3_0 => 0x2BBF3F,
+            Version1_0_3_1 => 0x2BDA3F,
             _ => 0
         };
         
-        Hooks.CheckAuxAttacker = moduleBase + Version switch
+        Hooks.ApplySpEffectAndProcessStatus = moduleBase + Version switch
         {
-            Version1_0_1_0 => 0x2A70883,
-            Version1_0_1_1 => 0x34C5E2E,
-            Version1_0_1_2 => 0xF60E84,
-            Version1_0_3_0 => 0xF87274,
-            Version1_0_3_1 => 0x48E8B4,
-            _ => 0
-        };
-
-        Hooks.CheckAuxProc = moduleBase + Version switch
-        {
-            // WARNING: No match found for: Version1_0_1_0, Version1_0_1_1, Version1_0_1_2
-            Version1_0_3_0 => 0x90D184,
-            Version1_0_3_1 => 0x11B08D4,
+            Version1_0_1_0 => 0x1314C28,
+            Version1_0_1_1 => 0x1314B28,
+            Version1_0_1_2 => 0x1319DF8,
+            Version1_0_3_0 => 0x1321CD0,
+            Version1_0_3_1 => 0x13255E8,
             _ => 0
         };
         
-        Hooks.SetThrowState = moduleBase + Version switch
-        {
-            Version1_0_1_0 => 0xDE2A81,
-            Version1_0_1_1 => 0xCD88A1,
-            Version1_0_1_2 => 0x2D830E0,
-            Version1_0_3_0 => 0x69B491,
-            Version1_0_3_1 => 0x6FFB31,
-            _ => 0
-        };
-
-        Hooks.ClearThrowState = moduleBase + Version switch
-        {
-            
-            Version1_0_3_0 => 0x275be3e,
-            Version1_0_3_1 => 0x46a3ab,
-            _ => 0
-        };
-
         
         Hooks.SetEvent = moduleBase + Version switch
         {
@@ -206,25 +182,63 @@ public static class DSROffsets
             _ => 0
         };
         
-        Hooks.CheckHitEntityId = moduleBase + Version switch
-        {
-            // WARNING: No match found for: Version1_0_1_0, Version1_0_1_1, Version1_0_1_2
-            Version1_0_3_0 => 0x3C7B46,
-            Version1_0_3_1 => 0x3C7156,
-            _ => 0
-        };
-
         Hooks.FallHeight = moduleBase + Version switch
         {
+            Version1_0_1_0 => 0x37344A,
+            Version1_0_1_1 => 0x37314A,
+            Version1_0_1_2 => 0x37666A,
             Version1_0_3_0 => 0x37CB2A,
             Version1_0_3_1 => 0x37C1EA,
             _ => 0
         };
 
+        Functions.ProcessHit = moduleBase + Version switch
+        {
+            Version1_0_1_0 => 0x31D0B0,
+            Version1_0_1_1 => 0x31CDB0,
+            Version1_0_1_2 => 0x3202D0,
+            Version1_0_3_0 => 0x326220,
+            Version1_0_3_1 => 0x3283D0,
+            _ => 0
+        };
+
+        Functions.ApplySpEffectAndProcessStatus = moduleBase + Version switch
+        {
+            Version1_0_1_0 => 0x318DF0,
+            Version1_0_1_1 => 0x318AF0,
+            Version1_0_1_2 => 0x31C010,
+            Version1_0_3_0 => 0x321FC0,
+            Version1_0_3_1 => 0x324210,
+            _ => 0
+        };
+
         Functions.FallDamage = moduleBase + Version switch
         {
+            Version1_0_1_0 => 0x31CE10,
+            Version1_0_1_1 => 0x31CB10,
+            Version1_0_1_2 => 0x320030,
             Version1_0_3_0 => 0x325F80,
             Version1_0_3_1 => 0x328130,
+            _ => 0
+        };
+
+        Functions.KillBox = moduleBase + Version switch
+        {
+            Version1_0_1_0 => 0x31BE50,
+            Version1_0_1_1 => 0x31BB50,
+            Version1_0_1_2 => 0x31F070,
+            Version1_0_3_0 => 0x325020,
+            Version1_0_3_1 => 0x3271D0,
+            _ => 0
+        };
+
+        Functions.GetHitFilter = moduleBase + Version switch
+        {
+            Version1_0_1_0 => 0x3D9520,
+            Version1_0_1_1 => 0x3D92D0,
+            Version1_0_1_2 => 0x3DC800,
+            Version1_0_3_0 => 0x3E30F0,
+            Version1_0_3_1 => 0x3E2700,
             _ => 0
         };
 
@@ -239,25 +253,24 @@ public static class DSROffsets
         PrintOffset("WorldChrMan", WorldChrMan.Base);
 
         PrintOffset("AuxDeathRetAddr", AuxDeathRetAddr);
-        PrintOffset("EnvDeathRetAddr", EnvDeathRetAddr);
 
         Console.WriteLine("\n--- Hooks ---");
-        PrintOffset("Hit", Hooks.Hit);
+        PrintOffset("ProcessHit", Hooks.ProcessHit);
         PrintOffset("ApplyHealthDelta", Hooks.ApplyHealthDelta);
-        PrintOffset("KillChr", Hooks.KillChr);
-        PrintOffset("CheckAuxAttacker", Hooks.CheckAuxAttacker);
-        PrintOffset("CheckAuxProc", Hooks.CheckAuxProc);
-        PrintOffset("SetThrowState", Hooks.SetThrowState);
-        PrintOffset("ClearThrowState", Hooks.ClearThrowState);
+        PrintOffset("KillBox", Hooks.KillBox);
+        PrintOffset("ApplySpEffectAndProcessStatus", Hooks.ApplySpEffectAndProcessStatus);
         PrintOffset("SetEvent", Hooks.SetEvent);
         PrintOffset("StartNewGame", Hooks.StartNewGame);
-        PrintOffset("CheckHitEntityId", Hooks.CheckHitEntityId);
         PrintOffset("FallHeight", Hooks.FallHeight);
       
 
 
         Console.WriteLine("\n--- Functions ---");
+        PrintOffset("ProcessHit", Functions.ProcessHit);
+        PrintOffset("ApplySpEffectAndProcessStatus", Functions.ApplySpEffectAndProcessStatus);
         PrintOffset("FallDamage", Functions.FallDamage);
+        PrintOffset("KillBox", Functions.KillBox);
+        PrintOffset("GetHitFilter", Functions.GetHitFilter);
 
 
         Console.WriteLine("\n====================================\n");

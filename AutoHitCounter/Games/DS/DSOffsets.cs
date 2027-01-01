@@ -64,7 +64,7 @@ public static class DSOffsets
         Hooks.FallHeight = moduleBase + 0xA3A83F;
         Hooks.EnvDamage = moduleBase + 0xA6C063;
         Hooks.SpEffectHpCheck = moduleBase + 0xA72EF4;
-        Hooks.KillBox = moduleBase + 0xA835A3;
+        Hooks.KillBox = moduleBase + 0xAC27B3;
         Hooks.SetEvent = moduleBase + 0x938CB0;
         Hooks.EmevdSetEvent = moduleBase + 0x7BEEC4;
         Hooks.StartNewGame = moduleBase + 0xAECA90;
@@ -74,7 +74,7 @@ public static class DSOffsets
         Functions.FallDamage = moduleBase + 0xA7FEF0;
         Functions.ApplyHpDelta = moduleBase + 0xA6A390;
         Functions.SetHp = moduleBase + 0xA688E0;
-        Functions.KillBox = moduleBase + 0xA832A0;
+        Functions.KillBox = moduleBase + 0xA68CB0;
 
         Patches.NoLogo = moduleBase + 0xAE5919;
     }

@@ -782,17 +782,18 @@ namespace AutoHitCounter.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 85 c0                   test   eax,eax
-        ///74 4a                   je     4e &lt;original&gt;
-        ///8b 0d 00 00 00 00       mov    ecx,DWORD PTR ds:0x0
-        ///85 c9                   test   ecx,ecx
-        ///74 40                   je     4e &lt;original&gt;
-        ///8b 49 3c                mov    ecx,DWORD PTR [ecx+0x3c]
-        ///85 c9                   test   ecx,ecx
-        ///74 39                   je     4e &lt;original&gt;
-        ///3b 4c 24 04             cmp    ecx,DWORD PTR [esp+0x4]
-        ///75 33                   jne    4e &lt;original&gt;
-        ///83 b9 d4 02 00 00 00    cmp    DWORD PTR [ [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to 85 c9                   test   ecx,ecx
+        ///74 47                   je     4b &lt;original&gt;
+        ///a1 00 00 00 00          mov    eax,ds:0x0
+        ///85 c0                   test   eax,eax
+        ///74 3e                   je     4b &lt;original&gt;
+        ///8b 40 3c                mov    eax,DWORD PTR [eax+0x3c]
+        ///85 c0                   test   eax,eax
+        ///74 37                   je     4b &lt;original&gt;
+        ///39 f0                   cmp    eax,esi
+        ///75 33                   jne    4b &lt;original&gt;
+        ///83 be d4 02 00 00 00    cmp    DWORD PTR [esi+0x2d4],0x0
+        ///7e 2a      [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string DSKillBox {
             get {
@@ -824,15 +825,15 @@ namespace AutoHitCounter.Properties {
         ///   Looks up a localized string similar to 48 89 7c 24 40          mov    QWORD PTR [rsp+0x40],rdi
         ///50                      push   rax
         ///80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # d &lt;_main+0xd&gt;
-        ///75 2b                   jne    3a &lt;process&gt;
-        ///80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 16 &lt;_main+0x16&gt;
-        ///74 11                   je     29 &lt;next&gt;
+        ///75 11                   jne    20 &lt;process&gt;
         ///48 b8 00 00 00 00 00    movabs rax,0x0
         ///00 00 00 
         ///48 39 44 24 30          cmp    QWORD PTR [rsp+0x30],rax
-        ///74 11                   je     3a &lt;process&gt;
+        ///75 18                   jne    38 &lt;exit&gt;
         ///
-        ///0000000000000029 &lt;n [rest of string was truncated]&quot;;.
+        ///0000000000000020 &lt;process&gt;:
+        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 27 &lt;process+0x7&gt;
+        ///48 85 c0                test   ra [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string DSRApplyHealthDelta {
             get {
@@ -841,76 +842,21 @@ namespace AutoHitCounter.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 44 8b 83 34 04 00 00    mov    r8d,DWORD PTR [rbx+0x434]
-        ///80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # e &lt;_main+0xe&gt;
-        ///74 2b                   je     3b &lt;early_exit&gt;
-        ///50                      push   rax
-        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 18 &lt;_main+0x18&gt;
+        ///   Looks up a localized string similar to 48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 7 &lt;_main+0x7&gt;
         ///48 85 c0                test   rax,rax
-        ///74 1d                   je     3a &lt;exit&gt;
-        ///48 8b 40 68             mov    rax,QWORD PTR [rax+0x68]
-        ///48 85 c0                test   rax,rax
-        ///74 14                   je     3 [rest of string was truncated]&quot;;.
+        ///0f 84 a6 00 00 00       je     b6 &lt;original&gt;
+        ///48 3b 48 68             cmp    rcx,QWORD PTR [rax+0x68]
+        ///0f 85 9c 00 00 00       jne    b6 &lt;original&gt;
+        ///4d 85 c0                test   r8,r8
+        ///0f 84 93 00 00 00       je     b6 &lt;original&gt;
+        ///49 39 c8                cmp    r8,rcx
+        ///0f 84 8a 00 00 00       je     b6 &lt;original&gt;
+        ///41 81 b8 11 11 11 11    cmp    DWORD PTR [r8+0x11111111],0x81269
+        ///69 12 08  [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string DSRAuxProc {
+        internal static string DSRApplySpEffectAndProcessStatus {
             get {
-                return ResourceManager.GetString("DSRAuxProc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 7 &lt;_main+0x7&gt;
-        ///0f b6 80 56 01 00 00    movzx  eax,BYTE PTR [rax+0x156]
-        ///48 83 7c 24 10 00       cmp    QWORD PTR [rsp+0x10],0x0
-        ///74 3d                   je     53 &lt;early_exit&gt;
-        ///50                      push   rax
-        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 1e &lt;_main+0x1e&gt;
-        ///48 85 c0                test   rax,rax
-        ///74 2f                   je     52 &lt;exit&gt;
-        ///48 8b 40 68             mov    rax,QWORD PTR [rax+0x68]
-        ///48 85 c0         [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string DSRCheckAuxAttacker {
-            get {
-                return ResourceManager.GetString("DSRCheckAuxAttacker", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 7 &lt;_main+0x7&gt;
-        ///48 85 c9                test   rcx,rcx
-        ///74 44                   je     50 &lt;normal&gt;
-        ///48 8b 49 68             mov    rcx,QWORD PTR [rcx+0x68]
-        ///48 85 c9                test   rcx,rcx
-        ///74 3b                   je     50 &lt;normal&gt;
-        ///83 b9 e8 03 00 00 00    cmp    DWORD PTR [rcx+0x3e8],0x0
-        ///74 32                   je     50 &lt;normal&gt;
-        ///48 39 f9                cmp    rcx,rdi
-        ///75 2d                   jne    50 &lt;normal&gt;
-        ///41 81 78 3c e2 13 00   [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string DSRCheckHitEntityId {
-            get {
-                return ResourceManager.GetString("DSRCheckHitEntityId", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 48 8b 8b 48 04 00 00    mov    rcx,QWORD PTR [rbx+0x448]
-        ///48 85 c9                test   rcx,rcx
-        ///74 21                   je     2d &lt;exit&gt;
-        ///50                      push   rax
-        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 14 &lt;_main+0x14&gt;
-        ///48 85 c0                test   rax,rax
-        ///74 13                   je     2c &lt;pop_exit&gt;
-        ///48 3b 58 68             cmp    rbx,QWORD PTR [rax+0x68]
-        ///75 0d                   jne    2c &lt;pop_exit&gt;
-        ///80 79 20 06             cmp    BYTE PTR [rcx+0x20],0x6
-        ///74 07      [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string DSRClearThrowState {
-            get {
-                return ResourceManager.GetString("DSRClearThrowState", resourceCulture);
+                return ResourceManager.GetString("DSRApplySpEffectAndProcessStatus", resourceCulture);
             }
         }
         
@@ -987,40 +933,42 @@ namespace AutoHitCounter.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 7 &lt;_main+0x7&gt;
-        ///80 3d 00 00 00 00 01    cmp    BYTE PTR [rip+0x0],0x1        # e &lt;_main+0xe&gt;
-        ///0f 84 97 00 00 00       je     ab &lt;skip_all&gt;
-        ///50                      push   rax
-        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 1c &lt;_main+0x1c&gt;
+        ///   Looks up a localized string similar to 53                      push   rbx
+        ///57                      push   rdi
+        ///48 83 ec 28             sub    rsp,0x28
+        ///48 89 cb                mov    rbx,rcx
+        ///48 89 d7                mov    rdi,rdx
+        ///48 85 d2                test   rdx,rdx
+        ///74 2e                   je     3f &lt;original&gt;
+        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 18 &lt;_main+0x18&gt;
         ///48 85 c0                test   rax,rax
-        ///0f 84 85 00 00 00       je     aa &lt;exit&gt;
-        ///48 8b 40 68             mov    rax,QWORD PTR [rax+0x68]
-        ///48 85 c0                test   rax,rax
-        ///74 7c          [rest of string was truncated]&quot;;.
+        ///74 22                   je     3f &lt;original&gt;
+        ///48 3b 48 68             cmp    rcx,QWORD PTR [rax+0x68]
+        ///75 1c     [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string DSRHit {
+        internal static string DSRKillBox {
             get {
-                return ResourceManager.GetString("DSRHit", resourceCulture);
+                return ResourceManager.GetString("DSRKillBox", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 48 8d 64 24 f8          lea    rsp,[rsp-0x8]
-        ///50                      push   rax
-        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # d &lt;_main+0xd&gt;
+        ///   Looks up a localized string similar to 53                      push   rbx
+        ///48 83 ec 30             sub    rsp,0x30
+        ///c7 44 24 20 00 00 00    mov    DWORD PTR [rsp+0x20],0x0
+        ///00 
+        ///48 89 cb                mov    rbx,rcx
+        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 17 &lt;_main+0x17&gt;
         ///48 85 c0                test   rax,rax
-        ///74 0c                   je     1e &lt;exit&gt;
+        ///0f 84 a4 00 00 00       je     c4 &lt;call_original&gt;
         ///48 3b 48 68             cmp    rcx,QWORD PTR [rax+0x68]
-        ///75 06                   jne    1e &lt;exit&gt;
-        ///ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 1e &lt;exit&gt;
-        ///
-        ///00000000001e &lt;exit&gt;:
-        ///58                      pop    rax
-        ///e9 00 00 00 00          jmp    24 &lt;exit [rest of string was truncated]&quot;;.
+        ///0f 85 9a 00 00 00       jne    c4 &lt;call_original&gt;
+        ///48 39 d1                cmp    rcx,rdx
+        ///0f 84 91 00 0 [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string DSRKillChr {
+        internal static string DSRProcessHit {
             get {
-                return ResourceManager.GetString("DSRKillChr", resourceCulture);
+                return ResourceManager.GetString("DSRProcessHit", resourceCulture);
             }
         }
         
@@ -1032,26 +980,6 @@ namespace AutoHitCounter.Properties {
         internal static string DSRRunStart {
             get {
                 return ResourceManager.GetString("DSRRunStart", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 81 8b dc 01 00 00 00    or     DWORD PTR [rbx+0x1dc],0x200000
-        ///00 20 00 
-        ///50                      push   rax
-        ///51                      push   rcx
-        ///48 8b 43 10             mov    rax,QWORD PTR [rbx+0x10]
-        ///48 85 c0                test   rax,rax
-        ///74 39                   je     4e &lt;exit&gt;
-        ///48 8b 40 10             mov    rax,QWORD PTR [rax+0x10]
-        ///48 85 c0                test   rax,rax
-        ///74 30                   je     4e &lt;exit&gt;
-        ///48 8b 80 48 04 00 00    mov    rax,QWORD PTR [rax+0x448]
-        ///48 85 c0                test   [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string DSRSetThrowState {
-            get {
-                return ResourceManager.GetString("DSRSetThrowState", resourceCulture);
             }
         }
         

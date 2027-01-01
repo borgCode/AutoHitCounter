@@ -29,6 +29,13 @@ namespace AutoHitCounter.Memory
         public void InstallAbsoluteHook(nint codeLoc, nint origin, byte[] originalBytes)
             => WriteHook(codeLoc, origin, originalBytes, GetAbsoluteHookBytes(originalBytes.Length, codeLoc));
 
+        public void InstallPointerHook(nint codeLoc, nint pointerAddr, nint originalTarget)
+        {
+            memoryService.MakeWritable(pointerAddr, IntPtr.Size);
+            WriteHook(codeLoc, pointerAddr, AsmHelper.GetAbsAddressBytes(originalTarget),
+                AsmHelper.GetAbsAddressBytes(codeLoc));
+        }
+
         private void InstallHook(nint codeLoc, nint origin, byte[] originalBytes, byte opcode)
             => WriteHook(codeLoc, origin, originalBytes, GetHookBytes(originalBytes.Length, codeLoc, origin, opcode));
 

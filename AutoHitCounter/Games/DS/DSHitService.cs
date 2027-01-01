@@ -168,11 +168,11 @@ public class DSHitService(IMemoryService memoryService, HookManager hookManager)
         var bytes = AsmLoader.GetAsmBytes(AsmScript.DSKillBox);
 
         AsmHelper.WriteImmediateDwords(bytes, [
-            ((int)WorldChrMan.Base, 0x4 + 2),
-            ((int)hit, 0x48 + 2)
+            ((int)WorldChrMan.Base, 0x4 + 1),
+            ((int)hit, 0x45 + 2)
         ]);
 
-        AsmHelper.WriteRelativeOffset(bytes, code + 0x4E, Functions.KillBox, 5, 0x4E + 1);
+        AsmHelper.WriteRelativeOffset(bytes, code + 0x4B, Functions.KillBox, 5, 0x4B + 1);
 
         memoryService.WriteBytes(code, bytes);
 

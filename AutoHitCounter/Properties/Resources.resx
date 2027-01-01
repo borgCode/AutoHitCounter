@@ -1576,110 +1576,27 @@ ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 2f &lt;skip&gt;
 48 85 db                test   rbx,rbx
 e9 00 00 00 00          jmp    3d &lt;exit+0xd&gt;</value>
   </data>
-  <data name="DSRHit" xml:space="preserve">
-    <value>c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 7 &lt;_main+0x7&gt;
-80 3d 00 00 00 00 01    cmp    BYTE PTR [rip+0x0],0x1        # e &lt;_main+0xe&gt;
-0f 84 97 00 00 00       je     ab &lt;skip_all&gt;
-50                      push   rax
-48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 1c &lt;_main+0x1c&gt;
-48 85 c0                test   rax,rax
-0f 84 85 00 00 00       je     aa &lt;exit&gt;
-48 8b 40 68             mov    rax,QWORD PTR [rax+0x68]
-48 85 c0                test   rax,rax
-74 7c                   je     aa &lt;exit&gt;
-83 b8 e8 03 00 00 00    cmp    DWORD PTR [rax+0x3e8],0x0
-74 73                   je     aa &lt;exit&gt;
-48 39 c1                cmp    rcx,rax
-75 6e                   jne    aa &lt;exit&gt;
-48 39 c2                cmp    rdx,rax
-74 69                   je     aa &lt;exit&gt;
-48 85 d2                test   rdx,rdx
-74 0c                   je     52 &lt;null_attacker&gt;
-81 ba c8 00 00 00 69    cmp    DWORD PTR [rdx+0xc8],0x81269
-12 08 00 
-74 58                   je     aa &lt;exit&gt;
-
-000000000052 &lt;null_attacker&gt;:
-41 81 78 3c 88 13 00    cmp    DWORD PTR [r8+0x3c],0x1388
-00 
-74 47                   je     a3 &lt;set_env_flag&gt;
-41 81 78 3c e2 13 00    cmp    DWORD PTR [r8+0x3c],0x13e2
-00 
-74 3d                   je     a3 &lt;set_env_flag&gt;
-41 81 78 3c e3 13 00    cmp    DWORD PTR [r8+0x3c],0x13e3
-00 
-74 33                   je     a3 &lt;set_env_flag&gt;
-45 0f 57 ff             xorps  xmm15,xmm15
-45 0f 2f 38             comiss xmm15,DWORD PTR [r8]
-72 21                   jb     9b &lt;hit&gt;
-45 0f 2f 78 04          comiss xmm15,DWORD PTR [r8+0x4]
-72 1a                   jb     9b &lt;hit&gt;
-45 0f 2f 78 08          comiss xmm15,DWORD PTR [r8+0x8]
-72 13                   jb     9b &lt;hit&gt;
-45 0f 2f 78 0c          comiss xmm15,DWORD PTR [r8+0xc]
-72 0c                   jb     9b &lt;hit&gt;
-41 0f b6 40 1c          movzx  eax,BYTE PTR [r8+0x1c]
-ff c8                   dec    eax
-83 f8 0a                cmp    eax,0xa
-77 0f                   ja     aa &lt;exit&gt;
-
-00000000009b &lt;hit&gt;:
-ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # a1 &lt;hit+0x6&gt;
-eb 07                   jmp    aa &lt;exit&gt;
-
-0000000000a3 &lt;set_env_flag&gt;:
-c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # aa &lt;exit&gt;
-
-0000000000aa &lt;exit&gt;:
-58                      pop    rax
-
-0000000000ab &lt;skip_all&gt;:
-48 89 6c 24 10          mov    QWORD PTR [rsp+0x10],rbp
-e9 00 00 00 00          jmp    b5 &lt;skip_all+0xa&gt;</value>
-  </data>
   <data name="DSRApplyHealthDelta" xml:space="preserve">
     <value>48 89 7c 24 40          mov    QWORD PTR [rsp+0x40],rdi
 50                      push   rax
 80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # d &lt;_main+0xd&gt;
-75 2b                   jne    3a &lt;process&gt;
-80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 16 &lt;_main+0x16&gt;
-74 11                   je     29 &lt;next&gt;
+75 11                   jne    20 &lt;process&gt;
 48 b8 00 00 00 00 00    movabs rax,0x0
 00 00 00 
 48 39 44 24 30          cmp    QWORD PTR [rsp+0x30],rax
-74 11                   je     3a &lt;process&gt;
+75 18                   jne    38 &lt;exit&gt;
 
-0000000000000029 &lt;next&gt;:
-48 b8 00 00 00 00 00    movabs rax,0x0
-00 00 00 
-48 39 44 24 30          cmp    QWORD PTR [rsp+0x30],rax
-75 18                   jne    52 &lt;exit&gt;
-
-000000000000003a &lt;process&gt;:
-48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 41 &lt;process+0x7&gt;
+0000000000000020 &lt;process&gt;:
+48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 27 &lt;process+0x7&gt;
 48 85 c0                test   rax,rax
-74 0c                   je     52 &lt;exit&gt;
+74 0c                   je     38 &lt;exit&gt;
 48 3b 58 68             cmp    rbx,QWORD PTR [rax+0x68]
-75 06                   jne    52 &lt;exit&gt;
-ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 52 &lt;exit&gt;
+75 06                   jne    38 &lt;exit&gt;
+ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 38 &lt;exit&gt;
 
-0000000000000052 &lt;exit&gt;:
+0000000000000038 &lt;exit&gt;:
 58                      pop    rax
-e9 00 00 00 00          jmp    58 &lt;exit+0x6&gt;</value>
-  </data>
-  <data name="DSRKillChr" xml:space="preserve">
-    <value>48 8d 64 24 f8          lea    rsp,[rsp-0x8]
-50                      push   rax
-48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # d &lt;_main+0xd&gt;
-48 85 c0                test   rax,rax
-74 0c                   je     1e &lt;exit&gt;
-48 3b 48 68             cmp    rcx,QWORD PTR [rax+0x68]
-75 06                   jne    1e &lt;exit&gt;
-ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 1e &lt;exit&gt;
-
-00000000001e &lt;exit&gt;:
-58                      pop    rax
-e9 00 00 00 00          jmp    24 &lt;exit+0x6&gt;</value>
+e9 00 00 00 00          jmp    3e &lt;exit+0x6&gt;</value>
   </data>
   <data name="DSREventLog" xml:space="preserve">
     <value>50                      push   rax
@@ -2145,57 +2062,6 @@ ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 16 &lt;exit&gt;
 000000000016 &lt;exit&gt;:
 e9 00 00 00 00          jmp    1b &lt;exit+0x5&gt;</value>
   </data>
-  <data name="DSRCheckAuxAttacker" xml:space="preserve">
-    <value>c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 7 &lt;_main+0x7&gt;
-0f b6 80 56 01 00 00    movzx  eax,BYTE PTR [rax+0x156]
-48 83 7c 24 10 00       cmp    QWORD PTR [rsp+0x10],0x0
-74 3d                   je     53 &lt;early_exit&gt;
-50                      push   rax
-48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 1e &lt;_main+0x1e&gt;
-48 85 c0                test   rax,rax
-74 2f                   je     52 &lt;exit&gt;
-48 8b 40 68             mov    rax,QWORD PTR [rax+0x68]
-48 85 c0                test   rax,rax
-74 26                   je     52 &lt;exit&gt;
-48 3b 44 24 10          cmp    rax,QWORD PTR [rsp+0x10]
-75 1f                   jne    52 &lt;exit&gt;
-48 3b 44 24 18          cmp    rax,QWORD PTR [rsp+0x18]
-74 18                   je     52 &lt;exit&gt;
-48 8b 44 24 18          mov    rax,QWORD PTR [rsp+0x18]
-81 b8 c8 00 00 00 69    cmp    DWORD PTR [rax+0xc8],0x81269
-12 08 00 
-74 07                   je     52 &lt;exit&gt;
-c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 52 &lt;exit&gt;
-
-000000000052 &lt;exit&gt;:
-58                      pop    rax
-
-000000000053 &lt;early_exit&gt;:
-e9 00 00 00 00          jmp    58 &lt;early_exit+0x5&gt;</value>
-  </data>
-  <data name="DSRAuxProc" xml:space="preserve">
-    <value>44 8b 83 34 04 00 00    mov    r8d,DWORD PTR [rbx+0x434]
-80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # e &lt;_main+0xe&gt;
-74 2b                   je     3b &lt;early_exit&gt;
-50                      push   rax
-48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 18 &lt;_main+0x18&gt;
-48 85 c0                test   rax,rax
-74 1d                   je     3a &lt;exit&gt;
-48 8b 40 68             mov    rax,QWORD PTR [rax+0x68]
-48 85 c0                test   rax,rax
-74 14                   je     3a &lt;exit&gt;
-48 39 d8                cmp    rax,rbx
-75 0f                   jne    3a &lt;exit&gt;
-f6 80 48 09 00 00 0f    test   BYTE PTR [rax+0x948],0xf
-74 06                   je     3a &lt;exit&gt;
-ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 3a &lt;exit&gt;
-
-00000000003a &lt;exit&gt;:
-58                      pop    rax
-
-00000000003b &lt;early_exit&gt;:
-e9 00 00 00 00          jmp    40 &lt;early_exit+0x5&gt;</value>
-  </data>
   <data name="ScholarClearWetPoisonBit" xml:space="preserve">
     <value>20 84 2a 20 01 00 00    and    BYTE PTR [rdx+rbp*1+0x120],al
 80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # e &lt;_main+0xe&gt;
@@ -2450,56 +2316,6 @@ c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 43 &lt;exit&gt;
 58                      pop    rax
 e9 00 00 00 00          jmp    49 &lt;exit+0x6&gt;</value>
   </data>
-  <data name="DSRClearThrowState" xml:space="preserve">
-    <value>48 8b 8b 48 04 00 00    mov    rcx,QWORD PTR [rbx+0x448]
-48 85 c9                test   rcx,rcx
-74 21                   je     2d &lt;exit&gt;
-50                      push   rax
-48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 14 &lt;_main+0x14&gt;
-48 85 c0                test   rax,rax
-74 13                   je     2c &lt;pop_exit&gt;
-48 3b 58 68             cmp    rbx,QWORD PTR [rax+0x68]
-75 0d                   jne    2c &lt;pop_exit&gt;
-80 79 20 06             cmp    BYTE PTR [rcx+0x20],0x6
-74 07                   je     2c &lt;pop_exit&gt;
-c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 2c &lt;pop_exit&gt;
-
-00000000002c &lt;pop_exit&gt;:
-58                      pop    rax
-
-00000000002d &lt;exit&gt;:
-e9 00 00 00 00          jmp    32 &lt;exit+0x5&gt;</value>
-  </data>
-  <data name="DSRSetThrowState" xml:space="preserve">
-    <value>81 8b dc 01 00 00 00    or     DWORD PTR [rbx+0x1dc],0x200000
-00 20 00 
-50                      push   rax
-51                      push   rcx
-48 8b 43 10             mov    rax,QWORD PTR [rbx+0x10]
-48 85 c0                test   rax,rax
-74 39                   je     4e &lt;exit&gt;
-48 8b 40 10             mov    rax,QWORD PTR [rax+0x10]
-48 85 c0                test   rax,rax
-74 30                   je     4e &lt;exit&gt;
-48 8b 80 48 04 00 00    mov    rax,QWORD PTR [rax+0x448]
-48 85 c0                test   rax,rax
-74 24                   je     4e &lt;exit&gt;
-8b 40 24                mov    eax,DWORD PTR [rax+0x24]
-48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 34 &lt;_main+0x34&gt;
-48 85 c9                test   rcx,rcx
-74 15                   je     4e &lt;exit&gt;
-48 8b 49 68             mov    rcx,QWORD PTR [rcx+0x68]
-48 85 c9                test   rcx,rcx
-74 0c                   je     4e &lt;exit&gt;
-3b 41 08                cmp    eax,DWORD PTR [rcx+0x8]
-75 07                   jne    4e &lt;exit&gt;
-c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 4e &lt;exit&gt;
-
-00000000004e &lt;exit&gt;:
-59                      pop    rcx
-58                      pop    rax
-e9 00 00 00 00          jmp    55 &lt;exit+0x7&gt;</value>
-  </data>
   <data name="SKApplySpEffectDamage" xml:space="preserve">
     <value>50                      push   rax
 51                      push   rcx
@@ -2599,35 +2415,6 @@ e9 00 00 00 00          jmp    11 &lt;_main+0x11&gt;</value>
 000000000017 &lt;done&gt;:
 5b                      pop    rbx
 e9 00 00 00 00          jmp    1d &lt;done+0x6&gt;</value>
-  </data>
-  <data name="DSRCheckHitEntityId" xml:space="preserve">
-    <value>48 8b 0d 00 00 00 00    mov    rcx,QWORD PTR [rip+0x0]        # 7 &lt;_main+0x7&gt;
-48 85 c9                test   rcx,rcx
-74 44                   je     50 &lt;normal&gt;
-48 8b 49 68             mov    rcx,QWORD PTR [rcx+0x68]
-48 85 c9                test   rcx,rcx
-74 3b                   je     50 &lt;normal&gt;
-83 b9 e8 03 00 00 00    cmp    DWORD PTR [rcx+0x3e8],0x0
-74 32                   je     50 &lt;normal&gt;
-48 39 f9                cmp    rcx,rdi
-75 2d                   jne    50 &lt;normal&gt;
-41 81 78 3c e2 13 00    cmp    DWORD PTR [r8+0x3c],0x13e2
-00 
-74 0a                   je     37 &lt;set_env_flag&gt;
-41 81 78 3c e3 13 00    cmp    DWORD PTR [r8+0x3c],0x13e3
-00 
-75 19                   jne    50 &lt;normal&gt;
-
-000000000037 &lt;set_env_flag&gt;:
-c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 3e &lt;set_env_flag+0x7&gt;
-ff 90 68 04 00 00       call   QWORD PTR [rax+0x468]
-c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 4b &lt;set_env_flag+0x14&gt;
-e9 00 00 00 00          jmp    50 &lt;normal&gt;
-
-000000000050 &lt;normal&gt;:
-48 89 f9                mov    rcx,rdi
-ff 90 68 04 00 00       call   QWORD PTR [rax+0x468]
-e9 00 00 00 00          jmp    5e &lt;normal+0xe&gt;</value>
   </data>
   <data name="NRIsPlayerDead" xml:space="preserve">
     <value>48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 7 &lt;_main+0x7&gt;
@@ -3662,33 +3449,33 @@ ff 05 00 00 00 00       inc    DWORD PTR ds:0x0
 e9 fc ff ff ff          jmp    29 &lt;original+0x1&gt;</value>
   </data>
   <data name="DSKillBox" xml:space="preserve">
-    <value>85 c0                   test   eax,eax
-74 4a                   je     4e &lt;original&gt;
-8b 0d 00 00 00 00       mov    ecx,DWORD PTR ds:0x0
-85 c9                   test   ecx,ecx
-74 40                   je     4e &lt;original&gt;
-8b 49 3c                mov    ecx,DWORD PTR [ecx+0x3c]
-85 c9                   test   ecx,ecx
-74 39                   je     4e &lt;original&gt;
-3b 4c 24 04             cmp    ecx,DWORD PTR [esp+0x4]
-75 33                   jne    4e &lt;original&gt;
-83 b9 d4 02 00 00 00    cmp    DWORD PTR [ecx+0x2d4],0x0
-7e 2a                   jle    4e &lt;original&gt;
-0f bf 48 0c             movsx  ecx,WORD PTR [eax+0xc]
-85 c9                   test   ecx,ecx
-7c 22                   jl     4e &lt;original&gt;
-8b 50 08                mov    edx,DWORD PTR [eax+0x8]
-3b 8a 80 01 00 00       cmp    ecx,DWORD PTR [edx+0x180]
-7d 17                   jge    4e &lt;original&gt;
+    <value>85 c9                   test   ecx,ecx
+74 47                   je     4b &lt;original&gt;
+a1 00 00 00 00          mov    eax,ds:0x0
+85 c0                   test   eax,eax
+74 3e                   je     4b &lt;original&gt;
+8b 40 3c                mov    eax,DWORD PTR [eax+0x3c]
+85 c0                   test   eax,eax
+74 37                   je     4b &lt;original&gt;
+39 f0                   cmp    eax,esi
+75 33                   jne    4b &lt;original&gt;
+83 be d4 02 00 00 00    cmp    DWORD PTR [esi+0x2d4],0x0
+7e 2a                   jle    4b &lt;original&gt;
+0f bf 41 0c             movsx  eax,WORD PTR [ecx+0xc]
+85 c0                   test   eax,eax
+7c 22                   jl     4b &lt;original&gt;
+8b 51 08                mov    edx,DWORD PTR [ecx+0x8]
+3b 82 80 01 00 00       cmp    eax,DWORD PTR [edx+0x180]
+7d 17                   jge    4b &lt;original&gt;
 8b 92 88 01 00 00       mov    edx,DWORD PTR [edx+0x188]
-8b 0c 8a                mov    ecx,DWORD PTR [edx+ecx*4]
-8b 49 5c                mov    ecx,DWORD PTR [ecx+0x5c]
-80 39 0f                cmp    BYTE PTR [ecx],0xf
-75 06                   jne    4e &lt;original&gt;
+8b 04 82                mov    eax,DWORD PTR [edx+eax*4]
+8b 40 5c                mov    eax,DWORD PTR [eax+0x5c]
+80 38 0f                cmp    BYTE PTR [eax],0xf
+75 06                   jne    4b &lt;original&gt;
 ff 05 00 00 00 00       inc    DWORD PTR ds:0x0
 
-0000004e &lt;original&gt;:
-e9 fc ff ff ff          jmp    4f &lt;original+0x1&gt;</value>
+0000004b &lt;original&gt;:
+e9 fc ff ff ff          jmp    4c &lt;original+0x1&gt;</value>
   </data>
   <data name="DSRunStart" xml:space="preserve">
     <value>8b 15 00 00 00 00       mov    edx,DWORD PTR ds:0x0
@@ -3936,7 +3723,7 @@ c3                      ret</value>
 c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 21 &lt;_main+0x21&gt;
 e8 00 00 00 00          call   26 &lt;_main+0x26&gt;
 c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 2d &lt;_main+0x2d&gt;
-83 bb e8 03 00 00 00    cmp    DWORD PTR [rbx+0x3e8],0x0
+83 bb 11 11 11 11 00    cmp    DWORD PTR [rbx+0x11111111],0x0
 7e 2d                   jle    63 &lt;exit&gt;
 48 8b 43 18             mov    rax,QWORD PTR [rbx+0x18]
 48 8b 40 30             mov    rax,QWORD PTR [rax+0x30]
@@ -3946,7 +3733,7 @@ f6 40 14 01             test   BYTE PTR [rax+0x14],0x1
 75 1a                   jne    63 &lt;exit&gt;
 
 0000000000000049 &lt;notDead&gt;:
-f6 83 a7 02 00 00 04    test   BYTE PTR [rbx+0x2a7],0x4
+f6 83 11 11 11 11 04    test   BYTE PTR [rbx+0x11111111],0x4
 75 11                   jne    63 &lt;exit&gt;
 66 0f 7e f0             movd   eax,xmm6
 3d 00 00 a0 41          cmp    eax,0x41a00000
@@ -4003,5 +3790,175 @@ c3                      ret
 
 00000064 &lt;original&gt;:
 e9 fc ff ff ff          jmp    65 &lt;original+0x1&gt;</value>
+  </data>
+  <data name="DSRProcessHit" xml:space="preserve">
+    <value>53                      push   rbx
+48 83 ec 30             sub    rsp,0x30
+c7 44 24 20 00 00 00    mov    DWORD PTR [rsp+0x20],0x0
+00 
+48 89 cb                mov    rbx,rcx
+48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 17 &lt;_main+0x17&gt;
+48 85 c0                test   rax,rax
+0f 84 a4 00 00 00       je     c4 &lt;call_original&gt;
+48 3b 48 68             cmp    rcx,QWORD PTR [rax+0x68]
+0f 85 9a 00 00 00       jne    c4 &lt;call_original&gt;
+48 39 d1                cmp    rcx,rdx
+0f 84 91 00 00 00       je     c4 &lt;call_original&gt;
+83 b9 11 11 11 11 00    cmp    DWORD PTR [rcx+0x11111111],0x0
+0f 8e 84 00 00 00       jle    c4 &lt;call_original&gt;
+41 8b 40 3c             mov    eax,DWORD PTR [r8+0x3c]
+3d 88 13 00 00          cmp    eax,0x1388
+0f 84 ba 00 00 00       je     109 &lt;env&gt;
+3d e2 13 00 00          cmp    eax,0x13e2
+0f 84 af 00 00 00       je     109 &lt;env&gt;
+3d e3 13 00 00          cmp    eax,0x13e3
+0f 84 a4 00 00 00       je     109 &lt;env&gt;
+48 8b 81 11 11 11 11    mov    rax,QWORD PTR [rcx+0x11111111]
+48 85 c0                test   rax,rax
+74 06                   je     77 &lt;check_action&gt;
+80 78 20 00             cmp    BYTE PTR [rax+0x20],0x0
+75 4d                   jne    c4 &lt;call_original&gt;
+
+0000000000000077 &lt;check_action&gt;:
+48 8b 81 11 11 11 11    mov    rax,QWORD PTR [rcx+0x11111111]
+48 8b 40 48             mov    rax,QWORD PTR [rax+0x48]
+f7 80 a4 00 00 00 00    test   DWORD PTR [rax+0xa4],0xc000
+c0 00 00 
+75 36                   jne    c4 &lt;call_original&gt;
+48 85 d2                test   rdx,rdx
+74 0c                   je     9f &lt;null_attacker&gt;
+81 ba 11 11 11 11 69    cmp    DWORD PTR [rdx+0x11111111],0x81269
+12 08 00 
+74 25                   je     c4 &lt;call_original&gt;
+
+000000000000009f &lt;null_attacker&gt;:
+c6 44 24 20 01          mov    BYTE PTR [rsp+0x20],0x1
+41 83 38 00             cmp    DWORD PTR [r8],0x0
+7f 15                   jg     bf &lt;has_damage&gt;
+41 83 78 04 00          cmp    DWORD PTR [r8+0x4],0x0
+7f 0e                   jg     bf &lt;has_damage&gt;
+41 83 78 08 00          cmp    DWORD PTR [r8+0x8],0x0
+7f 07                   jg     bf &lt;has_damage&gt;
+41 83 78 0c 00          cmp    DWORD PTR [r8+0xc],0x0
+7e 05                   jle    c4 &lt;call_original&gt;
+
+00000000000000bf &lt;has_damage&gt;:
+c6 44 24 21 01          mov    BYTE PTR [rsp+0x21],0x1
+
+00000000000000c4 &lt;call_original&gt;:
+e8 00 00 00 00          call   c9 &lt;call_original+0x5&gt;
+80 7c 24 20 01          cmp    BYTE PTR [rsp+0x20],0x1
+75 33                   jne    103 &lt;done&gt;
+48 8b 83 11 11 11 11    mov    rax,QWORD PTR [rbx+0x11111111]
+48 85 c0                test   rax,rax
+74 06                   je     e2 &lt;check_damage&gt;
+80 78 20 02             cmp    BYTE PTR [rax+0x20],0x2
+74 1b                   je     fd &lt;count&gt;
+
+00000000000000e2 &lt;check_damage&gt;:
+80 7c 24 21 01          cmp    BYTE PTR [rsp+0x21],0x1
+74 14                   je     fd &lt;count&gt;
+48 8b 83 11 11 11 11    mov    rax,QWORD PTR [rbx+0x11111111]
+48 8b 40 48             mov    rax,QWORD PTR [rax+0x48]
+83 b8 ec 01 00 00 00    cmp    DWORD PTR [rax+0x1ec],0x0
+74 06                   je     103 &lt;done&gt;
+
+00000000000000fd &lt;count&gt;:
+ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 103 &lt;done&gt;
+
+0000000000000103 &lt;done&gt;:
+48 83 c4 30             add    rsp,0x30
+5b                      pop    rbx
+c3                      ret
+
+0000000000000109 &lt;env&gt;:
+c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 110 &lt;env+0x7&gt;
+e8 00 00 00 00          call   115 &lt;env+0xc&gt;
+c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 11c &lt;env+0x13&gt;
+eb e5                   jmp    103 &lt;done&gt;</value>
+  </data>
+  <data name="DSRKillBox" xml:space="preserve">
+    <value>53                      push   rbx
+57                      push   rdi
+48 83 ec 28             sub    rsp,0x28
+48 89 cb                mov    rbx,rcx
+48 89 d7                mov    rdi,rdx
+48 85 d2                test   rdx,rdx
+74 2e                   je     3f &lt;original&gt;
+48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 18 &lt;_main+0x18&gt;
+48 85 c0                test   rax,rax
+74 22                   je     3f &lt;original&gt;
+48 3b 48 68             cmp    rcx,QWORD PTR [rax+0x68]
+75 1c                   jne    3f &lt;original&gt;
+83 b9 11 11 11 11 00    cmp    DWORD PTR [rcx+0x11111111],0x0
+7e 13                   jle    3f &lt;original&gt;
+48 8d 4a 10             lea    rcx,[rdx+0x10]
+e8 00 00 00 00          call   35 &lt;_main+0x35&gt;
+3c 0f                   cmp    al,0xf
+75 06                   jne    3f &lt;original&gt;
+ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 3f &lt;original&gt;
+
+000000000000003f &lt;original&gt;:
+48 89 d9                mov    rcx,rbx
+48 89 fa                mov    rdx,rdi
+48 83 c4 28             add    rsp,0x28
+5f                      pop    rdi
+5b                      pop    rbx
+e9 00 00 00 00          jmp    50 &lt;original+0x11&gt;</value>
+  </data>
+  <data name="DSRApplySpEffectAndProcessStatus" xml:space="preserve">
+    <value>48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 7 &lt;_main+0x7&gt;
+48 85 c0                test   rax,rax
+0f 84 a6 00 00 00       je     b6 &lt;original&gt;
+48 3b 48 68             cmp    rcx,QWORD PTR [rax+0x68]
+0f 85 9c 00 00 00       jne    b6 &lt;original&gt;
+4d 85 c0                test   r8,r8
+0f 84 93 00 00 00       je     b6 &lt;original&gt;
+49 39 c8                cmp    r8,rcx
+0f 84 8a 00 00 00       je     b6 &lt;original&gt;
+41 81 b8 11 11 11 11    cmp    DWORD PTR [r8+0x11111111],0x81269
+69 12 08 00 
+74 7d                   je     b6 &lt;original&gt;
+83 b9 11 11 11 11 00    cmp    DWORD PTR [rcx+0x11111111],0x0
+7e 74                   jle    b6 &lt;original&gt;
+48 8b 81 11 11 11 11    mov    rax,QWORD PTR [rcx+0x11111111]
+48 85 c0                test   rax,rax
+74 06                   je     54 &lt;track&gt;
+80 78 20 00             cmp    BYTE PTR [rax+0x20],0x0
+75 62                   jne    b6 &lt;original&gt;
+
+0000000000000054 &lt;track&gt;:
+53                      push   rbx
+48 83 ec 40             sub    rsp,0x40
+48 89 cb                mov    rbx,rcx
+48 8b 44 24 70          mov    rax,QWORD PTR [rsp+0x70]
+48 89 44 24 20          mov    QWORD PTR [rsp+0x20],rax
+48 8b 44 24 78          mov    rax,QWORD PTR [rsp+0x78]
+48 89 44 24 28          mov    QWORD PTR [rsp+0x28],rax
+48 8b 84 24 80 00 00    mov    rax,QWORD PTR [rsp+0x80]
+00 
+48 89 44 24 30          mov    QWORD PTR [rsp+0x30],rax
+48 8b 84 24 88 00 00    mov    rax,QWORD PTR [rsp+0x88]
+00 
+48 89 44 24 38          mov    QWORD PTR [rsp+0x38],rax
+e8 00 00 00 00          call   8f &lt;track+0x3b&gt;
+48 8b 8b 11 11 11 11    mov    rcx,QWORD PTR [rbx+0x11111111]
+48 85 c9                test   rcx,rcx
+74 06                   je     a1 &lt;check_proc&gt;
+80 79 20 00             cmp    BYTE PTR [rcx+0x20],0x0
+75 0f                   jne    b0 &lt;done&gt;
+
+00000000000000a1 &lt;check_proc&gt;:
+f6 83 11 11 11 11 0f    test   BYTE PTR [rbx+0x11111111],0xf
+74 06                   je     b0 &lt;done&gt;
+ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # b0 &lt;done&gt;
+
+00000000000000b0 &lt;done&gt;:
+48 83 c4 40             add    rsp,0x40
+5b                      pop    rbx
+c3                      ret
+
+00000000000000b6 &lt;original&gt;:
+e9 00 00 00 00          jmp    bb &lt;original+0x5&gt;</value>
   </data>
 </root>

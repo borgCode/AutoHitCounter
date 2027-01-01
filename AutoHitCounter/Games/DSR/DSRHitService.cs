@@ -1,6 +1,5 @@
 ﻿// 
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using AutoHitCounter.Enums;
@@ -19,14 +18,10 @@ public class DSRHitService(IMemoryService memoryService, HookManager hookManager
 
     public void InstallHooks()
     {
-        InstallHitHook();
+        InstallProcessHitHook();
         InstallApplyHealthDeltaHook();
-        InstallKillChrHook();
-        InstallCheckAuxAttacker();
-        InstallAuxProcHook();
-        InstallClearThrowStateHook();
-        InstallSetThrowStateHook();
-        InstallCheckHitEntityIdHook();
+        InstallKillBoxHook();
+        InstallApplySpEffectAndProcessStatusHook();
         InstallFallHeightHook();
     }
 
@@ -44,11 +39,6 @@ public class DSRHitService(IMemoryService memoryService, HookManager hookManager
             InstallHooks();
     }
 
-    public void ResetFlags()
-    {
-        memoryService.Write(Base + InThrowFlag, false);
-    }
-
     private void InstallHook(nint code, nint hookAddr, byte[] originalBytes)
     {
         hookManager.InstallHook(code, hookAddr, originalBytes);
@@ -61,159 +51,106 @@ public class DSRHitService(IMemoryService memoryService, HookManager hookManager
         _hooks.Add(code);
     }
 
-    private void InstallHitHook()
+    private void InstallPointerHook(nint code, nint pointerAddr, nint originalTarget)
     {
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRHit);
-        var hit = Base + Hit;
-        var envDeathFlag = Base + CheckEnvDeathFlag;
-        var throwFlag = Base + InThrowFlag;
-        var code = Base + HitCode;
-        var originalBytes = DSROriginalBytes.Hit.GetOriginal();
+        hookManager.InstallPointerHook(code, pointerAddr, originalTarget);
+        _hooks.Add(code);
+    }
 
-        Array.Copy(originalBytes, 0, bytes, 0xAB, originalBytes.Length);
-        
+    private void InstallProcessHitHook()
+    {
+        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRProcessHit);
+        var code = Base + ProcessHit;
+        var hit = Base + Hit;
+        var countLethalFlag = Base + CountLethalFlag;
+
         AsmHelper.WriteRelativeOffsets(bytes, [
-            (code, envDeathFlag, 7, 2),
-            (code + 0x7, throwFlag, 7, 0x7 + 2),
-            (code + 0x15, WorldChrMan.Base, 7, 0x15 + 3),
-            (code + 0x9B, hit, 6, 0x9B + 2),
-            (code + 0xA3, envDeathFlag, 7, 0xA3 + 2),
-            (code + 0xB0, Hooks.Hit + 5, 5, 0xB0 + 1),
+            (code + 0x10, WorldChrMan.Base, 7, 0x10 + 3),
+            (code + 0xC4, Functions.ProcessHit, 5, 0xC4 + 1),
+            (code + 0xFD, hit, 6, 0xFD + 2),
+            (code + 0x109, countLethalFlag, 7, 0x109 + 2),
+            (code + 0x110, Functions.ProcessHit, 5, 0x110 + 1),
+            (code + 0x115, countLethalFlag, 7, 0x115 + 2)
+        ]);
+
+        AsmHelper.WriteImmediateDwords(bytes, [
+            (ChrIns.Health, 0x33 + 2),
+            (ChrIns.ThrowNode, 0x65 + 3),
+            (ChrIns.ChrCtrl, 0x77 + 3),
+            (ChrIns.NpcParamId, 0x93 + 2),
+            (ChrIns.ThrowNode, 0xD0 + 3),
+            (ChrIns.ChrCtrl, 0xE9 + 3)
         ]);
 
         memoryService.WriteBytes(code, bytes);
-        InstallHook(code, Hooks.Hit, [0x48, 0x89, 0x6C, 0x24, 0x10]);
+        InstallPointerHook(code, Hooks.ProcessHit, Functions.ProcessHit);
     }
 
     private void InstallApplyHealthDeltaHook()
     {
         var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRApplyHealthDelta);
         var hit = Base + Hit;
-        var envDeathFlag = Base + CheckEnvDeathFlag;
-        var fallFlag = Base + InFallFlag;
+        var countLethalFlag = Base + CountLethalFlag;
         var code = Base + ApplyHealthDelta;
 
 
         AsmHelper.WriteRelativeOffsets(bytes, [
-            (code + 0x6, fallFlag, 7, 0x6 + 2),
-            (code + 0xF, envDeathFlag, 7, 0xF + 2),
-            (code + 0x3A, WorldChrMan.Base, 7, 0x3A + 3),
-            (code + 0x4C, hit, 6, 0x4C + 2),
-            (code + 0x53, Hooks.ApplyHealthDelta + 5, 5, 0x53 + 1),
+            (code + 0x6, countLethalFlag, 7, 0x6 + 2),
+            (code + 0x20, WorldChrMan.Base, 7, 0x20 + 3),
+            (code + 0x32, hit, 6, 0x32 + 2),
+            (code + 0x39, Hooks.ApplyHealthDelta + 5, 5, 0x39 + 1),
         ]);
 
-        AsmHelper.WriteAbsoluteAddresses(bytes, [
-            (EnvDeathRetAddr, 0x18 + 2),
-            (AuxDeathRetAddr, 0x29 + 2)
-        ]);
+        AsmHelper.WriteAbsoluteAddress(bytes, AuxDeathRetAddr, 0xF + 2);
 
         memoryService.WriteBytes(code, bytes);
         InstallHook(code, Hooks.ApplyHealthDelta, [0x48, 0x89, 0x7C, 0x24, 0x40]);
     }
 
-    private void InstallKillChrHook()
+    private void InstallKillBoxHook()
     {
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRKillChr);
+        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRKillBox);
+        var code = Base + KillBox;
         var hit = Base + Hit;
-        var code = Base + KillChr;
-        var originalBytes = DSROriginalBytes.KillChr.GetOriginal();
-        
-        Array.Copy(originalBytes, 0, bytes, 0, originalBytes.Length);
 
         AsmHelper.WriteRelativeOffsets(bytes, [
-            (code + 0x6, WorldChrMan.Base, 7, 0x6 + 3),
-            (code + 0x18, hit, 6, 0x18 + 2),
-            (code + 0x1F, Hooks.KillChr + 5, 5, 0x1F + 1)
-        ]);
-        
-        memoryService.WriteBytes(code, bytes);
-        InstallHook(code, Hooks.KillChr, originalBytes);
-    }
-
-    private void InstallCheckAuxAttacker()
-    {
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRCheckAuxAttacker);
-        var code = Base + CheckAuxAttacker;
-        var checkAuxProcFlag = Base + CheckAuxProcFlag;
-        
-        AsmHelper.WriteRelativeOffsets(bytes, [
-            (code, checkAuxProcFlag, 7, 2),
-            (code + 0x17, WorldChrMan.Base, 7, 0x17 + 3),
-            (code + 0x4B, checkAuxProcFlag, 7, 0x4B + 2),
-            (code + 0x53, Hooks.CheckAuxAttacker + 7, 5, 0x53 + 1)
-        ]);
-        
-        memoryService.WriteBytes(code, bytes);
-        InstallHook(code, Hooks.CheckAuxAttacker, [0x0F, 0xB6, 0x80, 0x56, 0x01, 0x00, 0x00]);
-    }
-
-    private void InstallAuxProcHook()
-    {
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRAuxProc);
-        var code = Base + CheckAuxProc;
-        var hit = Base + Hit;
-        var checkAuxProcFlag = Base + CheckAuxProcFlag;
-        
-        AsmHelper.WriteRelativeOffsets(bytes, [
-            (code + 0x7, checkAuxProcFlag, 7, 0x7 + 2),
             (code + 0x11, WorldChrMan.Base, 7, 0x11 + 3),
-            (code + 0x34, hit, 6, 0x34 + 2),
-            (code + 0x3B, Hooks.CheckAuxProc + 7, 5, 0x3B + 1)
+            (code + 0x30, Functions.GetHitFilter, 5, 0x30 + 1),
+            (code + 0x39, hit, 6, 0x39 + 2),
+            (code + 0x4B, Functions.KillBox, 5, 0x4B + 1)
         ]);
-        
+
+        AsmHelper.WriteImmediateDword(bytes, ChrIns.Health, 0x23 + 2);
+
         memoryService.WriteBytes(code, bytes);
-        InstallHook(code, Hooks.CheckAuxProc, [0x44, 0x8B, 0x83, 0x34, 0x04, 0x00, 0x00]);
+
+        var originalBytes = AsmHelper.BuildNearCall(Hooks.KillBox, Functions.KillBox);
+        InstallCallHook(code, Hooks.KillBox, originalBytes);
     }
 
-    private void InstallClearThrowStateHook()
+    private void InstallApplySpEffectAndProcessStatusHook()
     {
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRClearThrowState);
-        var code = Base + ClearThrowState;
-        var throwFlag = Base + InThrowFlag;
-        
-        AsmHelper.WriteRelativeOffsets(bytes, [
-            (code + 0xD, WorldChrMan.Base, 7, 0xD + 3),
-            (code + 0x25, throwFlag, 7, 0x25 + 2),
-            (code + 0x2D, Hooks.ClearThrowState + 7, 5, 0x2D + 1)
-        ]);
-        
-        memoryService.WriteBytes(code, bytes);
-        InstallHook(code, Hooks.ClearThrowState, [ 0x48, 0x8B, 0x8B, 0x48, 0x04, 0x00, 0x00]);
-    }
+        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRApplySpEffectAndProcessStatus);
+        var code = Base + ApplySpEffectAndProcessStatus;
+        var hit = Base + Hit;
 
-    private void InstallSetThrowStateHook()
-    {
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRSetThrowState);
-        var code = Base + SetThrowState;
-        var throwFlag = Base + InThrowFlag;
-        
         AsmHelper.WriteRelativeOffsets(bytes, [
-            (code + 0x2D, WorldChrMan.Base, 7, 0x2D + 3),
-            (code + 0x47, throwFlag, 7, 0x47 + 2),
-            (code + 0x50, Hooks.SetThrowState + 10, 5, 0x50 + 1),
+            (code, WorldChrMan.Base, 7, 3),
+            (code + 0x8A, Functions.ApplySpEffectAndProcessStatus, 5, 0x8A + 1),
+            (code + 0xAA, hit, 6, 0xAA + 2),
+            (code + 0xB6, Functions.ApplySpEffectAndProcessStatus, 5, 0xB6 + 1)
         ]);
-        
-        memoryService.WriteBytes(code, bytes);
-        InstallHook(code, Hooks.SetThrowState, [ 0x81, 0x8B, 0xDC, 0x01, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00]);
-    }
 
-    private void InstallCheckHitEntityIdHook()
-    {
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRCheckHitEntityId);
-        var code = Base + CheckHitEntityId;
-        var envDeathFlag = Base + CheckEnvDeathFlag;
-        
-        
-        AsmHelper.WriteRelativeOffsets(bytes, [
-            (code, WorldChrMan.Base, 7,  3),
-            (code + 0x37, envDeathFlag, 7, 0x37 + 2),
-            (code + 0x44, envDeathFlag, 7, 0x44 + 2),
-            (code + 0x4B, Hooks.CheckHitEntityId + 9, 5, 0x4B + 1),
-            (code + 0x59, Hooks.CheckHitEntityId + 9, 5, 0x59 + 1),
+        AsmHelper.WriteImmediateDwords(bytes, [
+            (ChrIns.NpcParamId, 0x2C + 3),
+            (ChrIns.Health, 0x39 + 2),
+            (ChrIns.ThrowNode, 0x42 + 3),
+            (ChrIns.ThrowNode, 0x8F + 3),
+            (ChrIns.AuxProcFlags, 0xA1 + 2)
         ]);
-        
+
         memoryService.WriteBytes(code, bytes);
-        InstallHook(code, Hooks.CheckHitEntityId, [ 0x48, 0x89, 0xF9, 0xFF, 0x90, 0x68, 0x04, 0x00, 0x00]);
+        InstallPointerHook(code, Hooks.ApplySpEffectAndProcessStatus, Functions.ApplySpEffectAndProcessStatus);
     }
 
     private void InstallFallHeightHook()
@@ -221,15 +158,20 @@ public class DSRHitService(IMemoryService memoryService, HookManager hookManager
         var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRFallHeight);
         var code = Base + FallHeight;
         var hit = Base + Hit;
-        var fallFlag = Base + InFallFlag;
+        var countLethalFlag = Base + CountLethalFlag;
 
         AsmHelper.WriteRelativeOffsets(bytes, [
             (code + 0x8, WorldChrMan.Base, 7, 0x8 + 3),
-            (code + 0x1A, fallFlag, 7, 0x1A + 2),
+            (code + 0x1A, countLethalFlag, 7, 0x1A + 2),
             (code + 0x21, Functions.FallDamage, 5, 0x21 + 1),
-            (code + 0x26, fallFlag, 7, 0x26 + 2),
+            (code + 0x26, countLethalFlag, 7, 0x26 + 2),
             (code + 0x5D, hit, 6, 0x5D + 2),
             (code + 0x69, Functions.FallDamage, 5, 0x69 + 1)
+        ]);
+
+        AsmHelper.WriteImmediateDwords(bytes, [
+            (ChrIns.Health, 0x2D + 2),
+            (ChrIns.NoDamageFlag, 0x49 + 2)
         ]);
 
         memoryService.WriteBytes(code, bytes);

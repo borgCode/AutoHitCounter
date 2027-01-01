@@ -7,6 +7,7 @@ namespace AutoHitCounter.Memory
     {
         public const uint MemCommit = 0x1000;
         public const uint MemReserve = 0x2000;
+        public const uint PageReadwrite = 0x04;
         public const uint PageExecuteReadwrite = 0x40;
         public const uint PageNoAccess = 0x01;
         public const uint PageGuard = 0x100;
@@ -53,6 +54,10 @@ namespace AutoHitCounter.Memory
 
         [DllImport("kernel32.dll", SetLastError = true)]
         public static extern bool VirtualFreeEx(IntPtr hProcess, IntPtr lpAddress, uint dwSize, uint dwFreeType);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        public static extern bool VirtualProtectEx(IntPtr hProcess, IntPtr lpAddress, UIntPtr dwSize,
+            uint flNewProtect, out uint lpflOldProtect);
 
         [DllImport("kernel32.dll")]
         public static extern int VirtualQueryEx(IntPtr hProcess, IntPtr lpAddress,

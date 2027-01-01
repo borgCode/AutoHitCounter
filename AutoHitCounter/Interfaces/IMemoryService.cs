@@ -18,6 +18,7 @@ namespace AutoHitCounter.Interfaces
         nint FollowPointers32(nint baseAddress, int[] offsets, bool readFinalPtr);
 
         void WriteBytes(nint addr, byte[] val);
+        void MakeWritable(nint addr, int size);
         void Write<T>(nint addr, T value) where T : unmanaged;
         
         nint AllocCustomCodeMem();

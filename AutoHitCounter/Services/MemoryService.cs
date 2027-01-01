@@ -101,6 +101,11 @@ namespace AutoHitCounter.Services
             Kernel32.WriteProcessMemory(ProcessHandle, addr, val, val.Length, 0);
         }
 
+        public void MakeWritable(nint addr, int size)
+        {
+            Kernel32.VirtualProtectEx(ProcessHandle, addr, (UIntPtr)size, Kernel32.PageReadwrite, out _);
+        }
+
         public nint AllocCustomCodeMem()
         {
             nint searchRangeStart = BaseAddress - CodeCaveSearchStart;

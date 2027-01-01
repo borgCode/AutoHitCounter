@@ -91,11 +91,7 @@ public class DSRModule : IGameModule, IDisposable, IVersionedGameModule
     {
         if (_runStartService.IsNewGameStarted()) OnRunStart?.Invoke();
 
-        if (!IsLoaded())
-        {
-            _hitService.ResetFlags();
-            return;
-        }
+        if (!IsLoaded()) return;
 
         _hitService.EnsureHooksInstalled();
 
