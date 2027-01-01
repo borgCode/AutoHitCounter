@@ -13,6 +13,7 @@ public class DSCustomCodeOffsets
     public const int FallDamage = 0x400;
     public const int SpEffectHpCheck = 0x500;
     public const int KillBox = 0x600;
+    public const int FallHeight = 0x700;
 
     public const int RunStartFlag = 0x2000;
     public const int RunStartCode = 0x2010;

@@ -28,6 +28,7 @@ public static class DSOffsets
         public static nint ProcessHit;
         public static nint ApplySpEffectAndProcessStatus;
         public static nint FallDamage;
+        public static nint FallHeight;
         public static nint SpEffectHpCheck;
         public static nint KillBox;
         public static nint SetEvent;
@@ -39,6 +40,7 @@ public static class DSOffsets
     {
         public static nint ProcessHit;
         public static nint ApplySpEffectAndProcessStatus;
+        public static nint FallDamage;
         public static nint ApplyHpDelta;
         public static nint SetHp;
         public static nint KillBox;
@@ -53,6 +55,7 @@ public static class DSOffsets
         Hooks.ProcessHit = moduleBase + 0xA80662;
         Hooks.ApplySpEffectAndProcessStatus = moduleBase + 0xA7EA70;
         Hooks.FallDamage = moduleBase + 0xA8004D;
+        Hooks.FallHeight = moduleBase + 0xA3A83F;
         Hooks.SpEffectHpCheck = moduleBase + 0xA72EF4;
         Hooks.KillBox = moduleBase + 0xA835A3;
         Hooks.SetEvent = moduleBase + 0x938CB0;
@@ -61,6 +64,7 @@ public static class DSOffsets
 
         Functions.ProcessHit = moduleBase + 0xA7FC80;
         Functions.ApplySpEffectAndProcessStatus = moduleBase + 0xA6B320;
+        Functions.FallDamage = moduleBase + 0xA7FEF0;
         Functions.ApplyHpDelta = moduleBase + 0xA6A390;
         Functions.SetHp = moduleBase + 0xA688E0;
         Functions.KillBox = moduleBase + 0xA832A0;

@@ -741,6 +741,26 @@ namespace AutoHitCounter.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ff 35 00 00 00 00       push   DWORD PTR ds:0x0
+        ///ff 74 24 08             push   DWORD PTR [esp+0x8]
+        ///e8 fc ff ff ff          call   b &lt;_main+0xb&gt;
+        ///58                      pop    eax
+        ///3b 05 00 00 00 00       cmp    eax,DWORD PTR ds:0x0
+        ///75 41                   jne    59 &lt;done&gt;
+        ///8b 0d 00 00 00 00       mov    ecx,DWORD PTR ds:0x0
+        ///85 c9                   test   ecx,ecx
+        ///74 37                   je     59 &lt;done&gt;
+        ///3b 79 3c                cmp    edi,DWORD PTR [ecx+0x3c]
+        ///75 32                   jne    59 &lt;done&gt;
+        /// [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string DSFallHeight {
+            get {
+                return ResourceManager.GetString("DSFallHeight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 85 c0                   test   eax,eax
         ///74 4a                   je     4e &lt;original&gt;
         ///8b 0d 00 00 00 00       mov    ecx,DWORD PTR ds:0x0

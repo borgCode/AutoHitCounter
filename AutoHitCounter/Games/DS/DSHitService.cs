@@ -18,6 +18,7 @@ public class DSHitService(IMemoryService memoryService, HookManager hookManager)
         InstallProcessHitHook();
         InstallApplySpEffectAndProcessStatusHook();
         InstallFallDamageHook();
+        InstallFallHeightHook();
         InstallSpEffectHpCheckHook();
         InstallKillBoxHook();
     }
@@ -91,6 +92,28 @@ public class DSHitService(IMemoryService memoryService, HookManager hookManager)
 
         var originalBytes = AsmHelper.BuildNearCall(Hooks.FallDamage, Functions.ApplyHpDelta);
         hookManager.InstallCallHook(code, Hooks.FallDamage, originalBytes);
+    }
+
+    private void InstallFallHeightHook()
+    {
+        var code = Base + FallHeight;
+        var hit = Base + Hit;
+
+        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSFallHeight);
+
+        AsmHelper.WriteImmediateDwords(bytes, [
+            ((int)hit, 0x0 + 2),
+            ((int)hit, 0x10 + 2),
+            ((int)WorldChrMan.Base, 0x18 + 2),
+            ((int)hit, 0x53 + 2)
+        ]);
+
+        AsmHelper.WriteRelativeOffset(bytes, code + 0xA, Functions.FallDamage, 5, 0xA + 1);
+
+        memoryService.WriteBytes(code, bytes);
+
+        var originalBytes = AsmHelper.BuildNearCall(Hooks.FallHeight, Functions.FallDamage);
+        hookManager.InstallCallHook(code, Hooks.FallHeight, originalBytes);
     }
 
     private void InstallSpEffectHpCheckHook()

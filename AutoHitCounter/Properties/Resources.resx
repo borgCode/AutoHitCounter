@@ -3625,6 +3625,38 @@ e8 fc ff ff ff          call   3d &lt;set_hp+0x3&gt;
 00000041 &lt;done&gt;:
 c3                      ret</value>
   </data>
+  <data name="DSFallHeight" xml:space="preserve">
+    <value>ff 35 00 00 00 00       push   DWORD PTR ds:0x0
+ff 74 24 08             push   DWORD PTR [esp+0x8]
+e8 fc ff ff ff          call   b &lt;_main+0xb&gt;
+58                      pop    eax
+3b 05 00 00 00 00       cmp    eax,DWORD PTR ds:0x0
+75 41                   jne    59 &lt;done&gt;
+8b 0d 00 00 00 00       mov    ecx,DWORD PTR ds:0x0
+85 c9                   test   ecx,ecx
+74 37                   je     59 &lt;done&gt;
+3b 79 3c                cmp    edi,DWORD PTR [ecx+0x3c]
+75 32                   jne    59 &lt;done&gt;
+83 bf d4 02 00 00 00    cmp    DWORD PTR [edi+0x2d4],0x0
+7e 29                   jle    59 &lt;done&gt;
+8b 47 0c                mov    eax,DWORD PTR [edi+0xc]
+8b 40 1c                mov    eax,DWORD PTR [eax+0x1c]
+85 c0                   test   eax,eax
+74 06                   je     40 &lt;notDead&gt;
+f6 40 14 01             test   BYTE PTR [eax+0x14],0x1
+75 19                   jne    59 &lt;done&gt;
+
+00000040 &lt;notDead&gt;:
+f6 87 ff 01 00 00 04    test   BYTE PTR [edi+0x1ff],0x4
+75 10                   jne    59 &lt;done&gt;
+81 7c 24 10 00 00 a0    cmp    DWORD PTR [esp+0x10],0x41a00000
+41 
+7c 06                   jl     59 &lt;done&gt;
+ff 05 00 00 00 00       inc    DWORD PTR ds:0x0
+
+00000059 &lt;done&gt;:
+c2 04 00                ret    0x4</value>
+  </data>
   <data name="DSSpEffectHpCheck" xml:space="preserve">
     <value>83 7c 24 08 00          cmp    DWORD PTR [esp+0x8],0x0
 7f 21                   jg     28 &lt;original&gt;
