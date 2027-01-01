@@ -29,6 +29,7 @@ public static class DSOffsets
         public static nint ApplySpEffectAndProcessStatus;
         public static nint FallDamage;
         public static nint FallHeight;
+        public static nint EnvDamage;
         public static nint SpEffectHpCheck;
         public static nint KillBox;
         public static nint SetEvent;
@@ -61,6 +62,7 @@ public static class DSOffsets
         Hooks.ApplySpEffectAndProcessStatus = moduleBase + 0xA7EA70;
         Hooks.FallDamage = moduleBase + 0xA8004D;
         Hooks.FallHeight = moduleBase + 0xA3A83F;
+        Hooks.EnvDamage = moduleBase + 0xA6C063;
         Hooks.SpEffectHpCheck = moduleBase + 0xA72EF4;
         Hooks.KillBox = moduleBase + 0xA835A3;
         Hooks.SetEvent = moduleBase + 0x938CB0;

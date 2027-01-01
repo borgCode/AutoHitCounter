@@ -701,6 +701,27 @@ namespace AutoHitCounter.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 8b 43 3c                mov    eax,DWORD PTR [ebx+0x3c]
+        ///3d 88 13 00 00          cmp    eax,0x1388
+        ///74 0e                   je     18 &lt;env&gt;
+        ///3d e2 13 00 00          cmp    eax,0x13e2
+        ///74 07                   je     18 &lt;env&gt;
+        ///3d e3 13 00 00          cmp    eax,0x13e3
+        ///75 4c                   jne    64 &lt;original&gt;
+        ///
+        ///00000018 &lt;env&gt;:
+        ///a1 00 00 00 00          mov    eax,ds:0x0
+        ///85 c0                   test   eax,eax
+        ///74 43                   je     64 &lt;original&gt;
+        ///3b 70 3c                cmp    esi,DWORD PTR [eax+ [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string DSEnvDamage {
+            get {
+                return ResourceManager.GetString("DSEnvDamage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 50                      push   eax
         ///51                      push   ecx
         ///a1 00 00 00 00          mov    eax,ds:0x0
@@ -786,10 +807,10 @@ namespace AutoHitCounter.Properties {
         ///c7 45 fc 00 00 00 00    mov    DWORD PTR [ebp-0x4],0x0
         ///a1 00 00 00 00          mov    eax,ds:0x0
         ///85 c0                   test   eax,eax
-        ///74 7d                   je     93 &lt;call_original&gt;
+        ///74 77                   je     8d &lt;call_original&gt;
         ///8b 40 3c                mov    eax,DWORD PTR [eax+0x3c]
         ///85 c0                   test   eax,eax
-        ///74 76                   je     93 &lt;call_original&gt;
+        ///74 70                   je     8d &lt;call_original&gt;
         ///3b 45 08                cmp    eax,DWORD PTR [ebp+0x8]
         ///75 [rest of string was truncated]&quot;;.
         /// </summary>

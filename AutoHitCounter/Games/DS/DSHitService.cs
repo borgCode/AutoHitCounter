@@ -16,6 +16,7 @@ public class DSHitService(IMemoryService memoryService, HookManager hookManager)
     public void InstallHooks()
     {
         InstallProcessHitHook();
+        InstallEnvDamageHook();
         InstallApplySpEffectAndProcessStatusHook();
         InstallFallDamageHook();
         InstallFallHeightHook();
@@ -40,15 +41,38 @@ public class DSHitService(IMemoryService memoryService, HookManager hookManager)
 
         AsmHelper.WriteImmediateDwords(bytes, [
             ((int)WorldChrMan.Base, 0xD + 1),
-            ((int)hit, 0xEE + 2)
+            ((int)hit, 0xD7 + 2)
         ]);
 
-        AsmHelper.WriteRelativeOffset(bytes, code + 0xA2, Functions.ProcessHit, 5, 0xA2 + 1);
+        AsmHelper.WriteRelativeOffset(bytes, code + 0x9C, Functions.ProcessHit, 5, 0x9C + 1);
 
         memoryService.WriteBytes(code, bytes);
 
         var originalBytes = AsmHelper.BuildNearCall(Hooks.ProcessHit, Functions.ProcessHit);
         hookManager.InstallCallHook(code, Hooks.ProcessHit, originalBytes);
+    }
+
+    private void InstallEnvDamageHook()
+    {
+        var code = Base + EnvDamage;
+        var hit = Base + Hit;
+
+        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSEnvDamage);
+
+        AsmHelper.WriteImmediateDwords(bytes, [
+            ((int)WorldChrMan.Base, 0x18 + 1),
+            ((int)hit, 0x4E + 2)
+        ]);
+
+        AsmHelper.WriteRelativeOffsets(bytes, [
+            (code + 0x5E, Functions.SetHp, 5, 0x5E + 1),
+            (code + 0x64, Functions.ApplyHpDelta, 5, 0x64 + 1)
+        ]);
+
+        memoryService.WriteBytes(code, bytes);
+
+        var originalBytes = AsmHelper.BuildNearCall(Hooks.EnvDamage, Functions.ApplyHpDelta);
+        hookManager.InstallCallHook(code, Hooks.EnvDamage, originalBytes);
     }
 
     private void InstallApplySpEffectAndProcessStatusHook()

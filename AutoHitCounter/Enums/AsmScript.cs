@@ -10,6 +10,7 @@ public enum AsmScript
     DSApplySpEffectAndProcessStatus,
     DSFallDamage,
     DSFallHeight,
+    DSEnvDamage,
     DSSpEffectHpCheck,
     DSKillBox,
     DSRunStart,
