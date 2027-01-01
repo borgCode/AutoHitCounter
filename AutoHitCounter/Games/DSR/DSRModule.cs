@@ -29,6 +29,7 @@ public class DSRModule : IGameModule, IDisposable, IVersionedGameModule
     private DSREventService _eventService;
     private EventLogReader _eventLogReader;
     private DSRRunStartService _runStartService;
+    private DSRSettingsService _settingsService;
 
     public event Action OnHit;
     public event Action OnEventSet;
@@ -53,6 +54,9 @@ public class DSRModule : IGameModule, IDisposable, IVersionedGameModule
     private void Initialize()
     {
         InitializeOffsets();
+
+        _settingsService = new DSRSettingsService(_memoryService);
+        ApplySettings(onlyEnabled: true);
 
         Base = _memoryService.AllocCustomCodeMem();
 
@@ -142,5 +146,8 @@ public class DSRModule : IGameModule, IDisposable, IVersionedGameModule
 
     public void ApplySettings(bool onlyEnabled = false)
     {
+        if (_settingsService == null) return;
+        var noLogo = SettingsManager.Default.DSRNoLogo;
+        if (noLogo || !onlyEnabled) _settingsService.ToggleNoLogo(noLogo);
     }
 }

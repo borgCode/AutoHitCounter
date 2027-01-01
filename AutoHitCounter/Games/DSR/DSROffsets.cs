@@ -87,6 +87,11 @@ public static class DSROffsets
         public static nint GetHitFilter;
     }
 
+    public static class Patches
+    {
+        public static nint NoLogo;
+    }
+
     private static void InitializeBaseAddresses(nint moduleBase)
     {
         WorldChrMan.Base = moduleBase + Version switch
@@ -121,6 +126,16 @@ public static class DSROffsets
         };
         
         
+        Patches.NoLogo = moduleBase + Version switch
+        {
+            Version1_0_1_0 => 0x7F3352,
+            Version1_0_1_1 => 0x7F31D2,
+            Version1_0_1_2 => 0x7F8DF2,
+            Version1_0_3_0 => 0x7FEA22,
+            Version1_0_3_1 => 0x803342,
+            _ => 0
+        };
+
         Hooks.ProcessHit = moduleBase + Version switch
         {
             Version1_0_1_0 => 0x1314C98,
@@ -271,6 +286,7 @@ public static class DSROffsets
         PrintOffset("FallDamage", Functions.FallDamage);
         PrintOffset("KillBox", Functions.KillBox);
         PrintOffset("GetHitFilter", Functions.GetHitFilter);
+        PrintOffset("NoLogo", Patches.NoLogo);
 
 
         Console.WriteLine("\n====================================\n");
