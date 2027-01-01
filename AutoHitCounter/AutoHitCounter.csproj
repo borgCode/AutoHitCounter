@@ -155,6 +155,7 @@
     <Compile Include="Games\DS\DSModule.cs" />
     <Compile Include="Games\DS\DSOffsets.cs" />
     <Compile Include="Games\DS\DSRunStartService.cs" />
+    <Compile Include="Games\DS\DSSettingsService.cs" />
     <Compile Include="Games\DS2\DS2EventService.cs" />
     <Compile Include="Games\DS2\DS2HitService.cs" />
     <Compile Include="Games\DS2\DS2IgtService.cs" />

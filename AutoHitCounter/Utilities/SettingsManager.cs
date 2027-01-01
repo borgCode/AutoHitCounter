@@ -50,6 +50,7 @@ public class SettingsManager
     public bool DS2RtaNoLoad { get; set; }
     public bool NRNoLogo { get; set; }
     public bool BBNoLogo { get; set; }
+    public bool DSNoLogo { get; set; }
     public bool ExternalIntegrationEnabled { get; set; }
     public string ExternalIntegrationEndpointUrl { get; set; }
     public string ExternalIntegrationUserIdentifier { get; set; }

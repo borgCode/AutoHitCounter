@@ -7,6 +7,7 @@ using AutoHitCounter.Interfaces;
 using AutoHitCounter.Memory;
 using AutoHitCounter.Models;
 using AutoHitCounter.Services;
+using AutoHitCounter.Utilities;
 using static AutoHitCounter.Games.DS.DSCustomCodeOffsets;
 using static AutoHitCounter.Games.DS.DSOffsets;
 
@@ -25,6 +26,7 @@ public class DSModule : IGameModule, IDisposable
     private DSEventService _eventService;
     private DSEmevdEventService _emevdEventService;
     private DSRunStartService _runStartService;
+    private DSSettingsService _settingsService;
     private EventLogReader _eventLogReader;
     private EventLogReader _emevdEventLogReader;
 
@@ -50,6 +52,9 @@ public class DSModule : IGameModule, IDisposable
     private void Initialize()
     {
         DSOffsets.Initialize(_memoryService.BaseAddress);
+
+        _settingsService = new DSSettingsService(_memoryService);
+        ApplySettings(onlyEnabled: true);
 
         Base = _memoryService.AllocCustomCodeMem();
 
@@ -128,6 +133,9 @@ public class DSModule : IGameModule, IDisposable
 
     public void ApplySettings(bool onlyEnabled = false)
     {
+        if (_settingsService == null) return;
+        var noLogo = SettingsManager.Default.DSNoLogo;
+        if (noLogo || !onlyEnabled) _settingsService.ToggleNoLogo(noLogo);
     }
 
     public void Dispose()

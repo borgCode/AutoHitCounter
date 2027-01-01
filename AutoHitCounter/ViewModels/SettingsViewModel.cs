@@ -20,7 +20,7 @@ public class SettingsViewModel : BaseViewModel
     public event Action OnGameSettingChanged;
 
     public IReadOnlyList<GameTitle> GameTitles { get; } = EnumExtensions.GetValues<GameTitle>()
-        .Where(title => title != GameTitle.DarkSouls && title != GameTitle.DarkSoulsRemastered && title != GameTitle.Manual).ToList();
+        .Where(title => title != GameTitle.DarkSoulsRemastered && title != GameTitle.Manual).ToList();
 
     private GameTitle _selectedSettingsGame;
     private OverlaySettingsWindow _overlaySettingsWindow;
@@ -339,6 +339,24 @@ public class SettingsViewModel : BaseViewModel
 
     #endregion
 
+    #region Dark Souls
+
+    private bool _dsNoLogo;
+
+    public bool DSNoLogo
+    {
+        get => _dsNoLogo;
+        set
+        {
+            if (!SetProperty(ref _dsNoLogo, value)) return;
+            SettingsManager.Default.DSNoLogo = value;
+            SettingsManager.Default.Save();
+            OnGameSettingChanged?.Invoke();
+        }
+    }
+
+    #endregion
+
     #region External Integration
 
     private bool _isExternalIntegrationEnabled;
@@ -395,6 +413,7 @@ public class SettingsViewModel : BaseViewModel
         ApplyDS2Settings();
         ApplyNRSettings();
         ApplyBBSettings();
+        ApplyDSSettings();
 
         IsAlwaysOnTopEnabled = SettingsManager.Default.AlwaysOnTop;
 
@@ -482,6 +501,12 @@ public class SettingsViewModel : BaseViewModel
     {
         _bbNoLogo = SettingsManager.Default.BBNoLogo;
         OnPropertyChanged(nameof(BBNoLogo));
+    }
+
+    private void ApplyDSSettings()
+    {
+        _dsNoLogo = SettingsManager.Default.DSNoLogo;
+        OnPropertyChanged(nameof(DSNoLogo));
     }
 
     #endregion

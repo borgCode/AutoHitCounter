@@ -46,6 +46,11 @@ public static class DSOffsets
         public static nint KillBox;
     }
 
+    public static class Patches
+    {
+        public static nint NoLogo;
+    }
+
     public static void Initialize(nint moduleBase)
     {
         WorldChrMan.Base = moduleBase + 0xF7D644;
@@ -68,5 +73,7 @@ public static class DSOffsets
         Functions.ApplyHpDelta = moduleBase + 0xA6A390;
         Functions.SetHp = moduleBase + 0xA688E0;
         Functions.KillBox = moduleBase + 0xA832A0;
+
+        Patches.NoLogo = moduleBase + 0xAE5919;
     }
 }
