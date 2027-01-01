@@ -24,6 +24,7 @@ public enum AsmScript
     DSRSetThrowState,
     DSRRunStart,
     DSRCheckHitEntityId,
+    DSRFallHeight,
     
     VanillaCheckPlayerDead,
     VanillaHit,

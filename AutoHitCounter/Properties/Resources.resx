@@ -1640,34 +1640,32 @@ e9 00 00 00 00          jmp    b5 &lt;skip_all+0xa&gt;</value>
   <data name="DSRApplyHealthDelta" xml:space="preserve">
     <value>48 89 7c 24 40          mov    QWORD PTR [rsp+0x40],rdi
 50                      push   rax
+80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # d &lt;_main+0xd&gt;
+75 2b                   jne    3a &lt;process&gt;
+80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 16 &lt;_main+0x16&gt;
+74 11                   je     29 &lt;next&gt;
 48 b8 00 00 00 00 00    movabs rax,0x0
 00 00 00 
 48 39 44 24 30          cmp    QWORD PTR [rsp+0x30],rax
-74 2b                   je     42 &lt;process&gt;
-80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 1e &lt;_main+0x1e&gt;
-74 11                   je     31 &lt;next&gt;
-48 b8 00 00 00 00 00    movabs rax,0x0
-00 00 00 
-48 39 44 24 30          cmp    QWORD PTR [rsp+0x30],rax
-74 11                   je     42 &lt;process&gt;
+74 11                   je     3a &lt;process&gt;
 
-000000000031 &lt;next&gt;:
+0000000000000029 &lt;next&gt;:
 48 b8 00 00 00 00 00    movabs rax,0x0
 00 00 00 
 48 39 44 24 30          cmp    QWORD PTR [rsp+0x30],rax
-75 18                   jne    5a &lt;exit&gt;
+75 18                   jne    52 &lt;exit&gt;
 
-000000000042 &lt;process&gt;:
-48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 49 &lt;process+0x7&gt;
+000000000000003a &lt;process&gt;:
+48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 41 &lt;process+0x7&gt;
 48 85 c0                test   rax,rax
-74 0c                   je     5a &lt;exit&gt;
+74 0c                   je     52 &lt;exit&gt;
 48 3b 58 68             cmp    rbx,QWORD PTR [rax+0x68]
-75 06                   jne    5a &lt;exit&gt;
-ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 5a &lt;exit&gt;
+75 06                   jne    52 &lt;exit&gt;
+ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 52 &lt;exit&gt;
 
-00000000005a &lt;exit&gt;:
+0000000000000052 &lt;exit&gt;:
 58                      pop    rax
-e9 00 00 00 00          jmp    60 &lt;exit+0x6&gt;</value>
+e9 00 00 00 00          jmp    58 &lt;exit+0x6&gt;</value>
   </data>
   <data name="DSRKillChr" xml:space="preserve">
     <value>48 8d 64 24 f8          lea    rsp,[rsp-0x8]
@@ -3936,5 +3934,43 @@ c3                      ret
 000000000000003e &lt;none&gt;:
 31 c0                   xor    eax,eax
 c3                      ret</value>
+  </data>
+  <data name="DSRFallHeight" xml:space="preserve">
+    <value>53                      push   rbx
+48 83 ec 20             sub    rsp,0x20
+48 89 cb                mov    rbx,rcx
+48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # f &lt;_main+0xf&gt;
+48 85 c0                test   rax,rax
+74 55                   je     69 &lt;notPlayer&gt;
+48 3b 58 68             cmp    rbx,QWORD PTR [rax+0x68]
+75 4f                   jne    69 &lt;notPlayer&gt;
+c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 21 &lt;_main+0x21&gt;
+e8 00 00 00 00          call   26 &lt;_main+0x26&gt;
+c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 2d &lt;_main+0x2d&gt;
+83 bb e8 03 00 00 00    cmp    DWORD PTR [rbx+0x3e8],0x0
+7e 2d                   jle    63 &lt;exit&gt;
+48 8b 43 18             mov    rax,QWORD PTR [rbx+0x18]
+48 8b 40 30             mov    rax,QWORD PTR [rax+0x30]
+48 85 c0                test   rax,rax
+74 06                   je     49 &lt;notDead&gt;
+f6 40 14 01             test   BYTE PTR [rax+0x14],0x1
+75 1a                   jne    63 &lt;exit&gt;
+
+0000000000000049 &lt;notDead&gt;:
+f6 83 a7 02 00 00 04    test   BYTE PTR [rbx+0x2a7],0x4
+75 11                   jne    63 &lt;exit&gt;
+66 0f 7e f0             movd   eax,xmm6
+3d 00 00 a0 41          cmp    eax,0x41a00000
+7c 06                   jl     63 &lt;exit&gt;
+ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 63 &lt;exit&gt;
+
+0000000000000063 &lt;exit&gt;:
+48 83 c4 20             add    rsp,0x20
+5b                      pop    rbx
+c3                      ret
+
+0000000000000069 &lt;notPlayer&gt;:
+e8 00 00 00 00          call   6e &lt;notPlayer+0x5&gt;
+eb f3                   jmp    63 &lt;exit&gt;</value>
   </data>
 </root>

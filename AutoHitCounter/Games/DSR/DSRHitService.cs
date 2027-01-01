@@ -15,7 +15,7 @@ namespace AutoHitCounter.Games.DSR;
 public class DSRHitService(IMemoryService memoryService, HookManager hookManager) : IHitService
 {
     private int _lastHitCount;
-    private readonly List<nint> _hooks = [];
+    private readonly HashSet<nint> _hooks = [];
 
     public void InstallHooks()
     {
@@ -27,6 +27,7 @@ public class DSRHitService(IMemoryService memoryService, HookManager hookManager
         InstallClearThrowStateHook();
         InstallSetThrowStateHook();
         InstallCheckHitEntityIdHook();
+        InstallFallHeightHook();
     }
 
     public bool HasHit()
@@ -39,7 +40,7 @@ public class DSRHitService(IMemoryService memoryService, HookManager hookManager
 
     public void EnsureHooksInstalled()
     {
-        if (_hooks.Any(h => memoryService.Read<byte>(h) != 0xE9))
+        if (_hooks.Any(code => !hookManager.IsHookInstalled(code)))
             InstallHooks();
     }
 
@@ -51,7 +52,13 @@ public class DSRHitService(IMemoryService memoryService, HookManager hookManager
     private void InstallHook(nint code, nint hookAddr, byte[] originalBytes)
     {
         hookManager.InstallHook(code, hookAddr, originalBytes);
-        _hooks.Add(hookAddr);
+        _hooks.Add(code);
+    }
+
+    private void InstallCallHook(nint code, nint hookAddr, byte[] originalBytes)
+    {
+        hookManager.InstallCallHook(code, hookAddr, originalBytes);
+        _hooks.Add(code);
     }
 
     private void InstallHitHook()
@@ -83,20 +90,21 @@ public class DSRHitService(IMemoryService memoryService, HookManager hookManager
         var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRApplyHealthDelta);
         var hit = Base + Hit;
         var envDeathFlag = Base + CheckEnvDeathFlag;
+        var fallFlag = Base + InFallFlag;
         var code = Base + ApplyHealthDelta;
 
 
         AsmHelper.WriteRelativeOffsets(bytes, [
-            (code + 0x17, envDeathFlag, 7, 0x17 + 2),
-            (code + 0x42, WorldChrMan.Base, 7, 0x42 + 3),
-            (code + 0x54, hit, 6, 0x54 + 2),
-            (code + 0x5B, Hooks.ApplyHealthDelta + 5, 5, 0x5B + 1),
+            (code + 0x6, fallFlag, 7, 0x6 + 2),
+            (code + 0xF, envDeathFlag, 7, 0xF + 2),
+            (code + 0x3A, WorldChrMan.Base, 7, 0x3A + 3),
+            (code + 0x4C, hit, 6, 0x4C + 2),
+            (code + 0x53, Hooks.ApplyHealthDelta + 5, 5, 0x53 + 1),
         ]);
 
         AsmHelper.WriteAbsoluteAddresses(bytes, [
-            (FallDmgRetAddr, 0x6 + 2),
-            (EnvDeathRetAddr, 0x20 + 2),
-            (AuxDeathRetAddr, 0x31 + 2)
+            (EnvDeathRetAddr, 0x18 + 2),
+            (AuxDeathRetAddr, 0x29 + 2)
         ]);
 
         memoryService.WriteBytes(code, bytes);
@@ -206,5 +214,27 @@ public class DSRHitService(IMemoryService memoryService, HookManager hookManager
         
         memoryService.WriteBytes(code, bytes);
         InstallHook(code, Hooks.CheckHitEntityId, [ 0x48, 0x89, 0xF9, 0xFF, 0x90, 0x68, 0x04, 0x00, 0x00]);
+    }
+
+    private void InstallFallHeightHook()
+    {
+        var bytes = AsmLoader.GetAsmBytes(AsmScript.DSRFallHeight);
+        var code = Base + FallHeight;
+        var hit = Base + Hit;
+        var fallFlag = Base + InFallFlag;
+
+        AsmHelper.WriteRelativeOffsets(bytes, [
+            (code + 0x8, WorldChrMan.Base, 7, 0x8 + 3),
+            (code + 0x1A, fallFlag, 7, 0x1A + 2),
+            (code + 0x21, Functions.FallDamage, 5, 0x21 + 1),
+            (code + 0x26, fallFlag, 7, 0x26 + 2),
+            (code + 0x5D, hit, 6, 0x5D + 2),
+            (code + 0x69, Functions.FallDamage, 5, 0x69 + 1)
+        ]);
+
+        memoryService.WriteBytes(code, bytes);
+
+        var originalBytes = AsmHelper.BuildNearCall(Hooks.FallHeight, Functions.FallDamage);
+        InstallCallHook(code, Hooks.FallHeight, originalBytes);
     }
 }

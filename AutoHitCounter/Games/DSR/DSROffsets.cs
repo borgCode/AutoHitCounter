@@ -51,7 +51,6 @@ public static class DSROffsets
         public const int Igt = 0xA4;
     }
 
-    public static nint FallDmgRetAddr;
     public static nint AuxDeathRetAddr;
     public static nint EnvDeathRetAddr;
     
@@ -69,6 +68,12 @@ public static class DSROffsets
         public static nint SetEvent;
         public static nint StartNewGame;
         public static nint CheckHitEntityId;
+        public static nint FallHeight;
+    }
+
+    public static class Functions
+    {
+        public static nint FallDamage;
     }
 
     private static void InitializeBaseAddresses(nint moduleBase)
@@ -94,14 +99,6 @@ public static class DSROffsets
         };
 
 
-        FallDmgRetAddr= moduleBase+ Version switch
-        {
-            // WARNING: No match found for: Version1_0_1_0, Version1_0_1_1, Version1_0_1_2
-            Version1_0_3_0 => 0x32610E,
-            Version1_0_3_1 => 0x3282BE,
-            _ => 0
-        };
-        
         AuxDeathRetAddr = moduleBase + Version switch
         {
             Version1_0_1_0 => 0x31CF9E,
@@ -217,6 +214,20 @@ public static class DSROffsets
             _ => 0
         };
 
+        Hooks.FallHeight = moduleBase + Version switch
+        {
+            Version1_0_3_0 => 0x37CB2A,
+            Version1_0_3_1 => 0x37C1EA,
+            _ => 0
+        };
+
+        Functions.FallDamage = moduleBase + Version switch
+        {
+            Version1_0_3_0 => 0x325F80,
+            Version1_0_3_1 => 0x328130,
+            _ => 0
+        };
+
 
 
 
@@ -227,7 +238,6 @@ public static class DSROffsets
         Console.WriteLine("--- Globals ---");
         PrintOffset("WorldChrMan", WorldChrMan.Base);
 
-        PrintOffset("FallDmgRetAddr", FallDmgRetAddr);
         PrintOffset("AuxDeathRetAddr", AuxDeathRetAddr);
         PrintOffset("EnvDeathRetAddr", EnvDeathRetAddr);
 
@@ -242,10 +252,12 @@ public static class DSROffsets
         PrintOffset("SetEvent", Hooks.SetEvent);
         PrintOffset("StartNewGame", Hooks.StartNewGame);
         PrintOffset("CheckHitEntityId", Hooks.CheckHitEntityId);
+        PrintOffset("FallHeight", Hooks.FallHeight);
       
 
 
         Console.WriteLine("\n--- Functions ---");
+        PrintOffset("FallDamage", Functions.FallDamage);
 
 
         Console.WriteLine("\n====================================\n");

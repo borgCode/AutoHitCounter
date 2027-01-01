@@ -9,6 +9,7 @@ public class DSRCustomCodeOffsets
     public const int CheckEnvDeathFlag = 0x0;
     public const int CheckAuxProcFlag = 0x1;
     public const int InThrowFlag = 0x2;
+    public const int InFallFlag = 0x3;
     
     public const int Hit = 0x10;
     public const int HitCode = 0x100;
@@ -20,6 +21,7 @@ public class DSRCustomCodeOffsets
     public const int ClearThrowState = 0xA00;
     public const int SetThrowState = 0xB00;
     public const int CheckHitEntityId = 0xD00;
+    public const int FallHeight = 0xE00;
     
     public const int RunStartFlag = 0x2000;
     public const int RunStartCode = 0x2010;

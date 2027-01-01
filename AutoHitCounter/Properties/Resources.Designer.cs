@@ -802,16 +802,16 @@ namespace AutoHitCounter.Properties {
         /// <summary>
         ///   Looks up a localized string similar to 48 89 7c 24 40          mov    QWORD PTR [rsp+0x40],rdi
         ///50                      push   rax
+        ///80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # d &lt;_main+0xd&gt;
+        ///75 2b                   jne    3a &lt;process&gt;
+        ///80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 16 &lt;_main+0x16&gt;
+        ///74 11                   je     29 &lt;next&gt;
         ///48 b8 00 00 00 00 00    movabs rax,0x0
         ///00 00 00 
         ///48 39 44 24 30          cmp    QWORD PTR [rsp+0x30],rax
-        ///74 2b                   je     42 &lt;process&gt;
-        ///80 3d 00 00 00 00 00    cmp    BYTE PTR [rip+0x0],0x0        # 1e &lt;_main+0x1e&gt;
-        ///74 11                   je     31 &lt;next&gt;
-        ///48 b8 00 00 00 00 00    movabs rax,0x0
-        ///00 00 00 
-        ///48 39 44 24 30          cmp    QWORD PTR [rsp+0x30],rax
-        ///74 11                   je     42 &lt;p [rest of string was truncated]&quot;;.
+        ///74 11                   je     3a &lt;process&gt;
+        ///
+        ///0000000000000029 &lt;n [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string DSRApplyHealthDelta {
             get {
@@ -944,6 +944,24 @@ namespace AutoHitCounter.Properties {
         internal static string DSREvents {
             get {
                 return ResourceManager.GetString("DSREvents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 53                      push   rbx
+        ///48 83 ec 20             sub    rsp,0x20
+        ///48 89 cb                mov    rbx,rcx
+        ///48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # f &lt;_main+0xf&gt;
+        ///48 85 c0                test   rax,rax
+        ///74 55                   je     69 &lt;notPlayer&gt;
+        ///48 3b 58 68             cmp    rbx,QWORD PTR [rax+0x68]
+        ///75 4f                   jne    69 &lt;notPlayer&gt;
+        ///c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 21 &lt;_main+0x21&gt;
+        ///e8 00 00 00 00          call   26 &lt;_main+0x26 [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string DSRFallHeight {
+            get {
+                return ResourceManager.GetString("DSRFallHeight", resourceCulture);
             }
         }
         
