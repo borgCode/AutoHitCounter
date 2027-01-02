@@ -66,20 +66,20 @@ public class DSRHitService(IMemoryService memoryService, HookManager hookManager
 
         AsmHelper.WriteRelativeOffsets(bytes, [
             (code + 0x10, WorldChrMan.Base, 7, 0x10 + 3),
-            (code + 0xC4, Functions.ProcessHit, 5, 0xC4 + 1),
-            (code + 0xFD, hit, 6, 0xFD + 2),
-            (code + 0x109, countLethalFlag, 7, 0x109 + 2),
-            (code + 0x110, Functions.ProcessHit, 5, 0x110 + 1),
-            (code + 0x115, countLethalFlag, 7, 0x115 + 2)
+            (code + 0xE0, Functions.ProcessHit, 5, 0xE0 + 1),
+            (code + 0x119, hit, 6, 0x119 + 2),
+            (code + 0x125, countLethalFlag, 7, 0x125 + 2),
+            (code + 0x12C, Functions.ProcessHit, 5, 0x12C + 1),
+            (code + 0x131, countLethalFlag, 7, 0x131 + 2)
         ]);
 
         AsmHelper.WriteImmediateDwords(bytes, [
             (ChrIns.Health, 0x33 + 2),
             (ChrIns.ThrowNode, 0x65 + 3),
             (ChrIns.ChrCtrl, 0x77 + 3),
-            (ChrIns.NpcParamId, 0x93 + 2),
-            (ChrIns.ThrowNode, 0xD0 + 3),
-            (ChrIns.ChrCtrl, 0xE9 + 3)
+            (ChrIns.NpcParamId, 0xAF + 2),
+            (ChrIns.ThrowNode, 0xEC + 3),
+            (ChrIns.ChrCtrl, 0x105 + 3)
         ]);
 
         memoryService.WriteBytes(code, bytes);

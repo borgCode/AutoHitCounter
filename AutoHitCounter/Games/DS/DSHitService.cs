@@ -41,10 +41,10 @@ public class DSHitService(IMemoryService memoryService, HookManager hookManager)
 
         AsmHelper.WriteImmediateDwords(bytes, [
             ((int)WorldChrMan.Base, 0xD + 1),
-            ((int)hit, 0xD7 + 2)
+            ((int)hit, 0x108 + 2)
         ]);
 
-        AsmHelper.WriteRelativeOffset(bytes, code + 0x9C, Functions.ProcessHit, 5, 0x9C + 1);
+        AsmHelper.WriteRelativeOffset(bytes, code + 0xCD, Functions.ProcessHit, 5, 0xCD + 1);
 
         memoryService.WriteBytes(code, bytes);
 

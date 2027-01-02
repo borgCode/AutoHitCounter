@@ -3217,83 +3217,93 @@ e9 00 00 00 00          jmp    84 &lt;exit+0xa&gt;</value>
 c7 45 fc 00 00 00 00    mov    DWORD PTR [ebp-0x4],0x0
 a1 00 00 00 00          mov    eax,ds:0x0
 85 c0                   test   eax,eax
-74 77                   je     8d &lt;call_original&gt;
+0f 84 a4 00 00 00       je     be &lt;call_original&gt;
 8b 40 3c                mov    eax,DWORD PTR [eax+0x3c]
 85 c0                   test   eax,eax
-74 70                   je     8d &lt;call_original&gt;
+0f 84 99 00 00 00       je     be &lt;call_original&gt;
 3b 45 08                cmp    eax,DWORD PTR [ebp+0x8]
-75 6b                   jne    8d &lt;call_original&gt;
+0f 85 90 00 00 00       jne    be &lt;call_original&gt;
 3b 45 0c                cmp    eax,DWORD PTR [ebp+0xc]
-74 66                   je     8d &lt;call_original&gt;
+0f 84 87 00 00 00       je     be &lt;call_original&gt;
 83 b8 d4 02 00 00 00    cmp    DWORD PTR [eax+0x2d4],0x0
-7e 5d                   jle    8d &lt;call_original&gt;
+7e 7e                   jle    be &lt;call_original&gt;
 8b 88 30 03 00 00       mov    ecx,DWORD PTR [eax+0x330]
 85 c9                   test   ecx,ecx
-74 06                   je     40 &lt;check_attacker&gt;
+74 06                   je     50 &lt;check_attacker&gt;
 80 79 10 00             cmp    BYTE PTR [ecx+0x10],0x0
-75 4d                   jne    8d &lt;call_original&gt;
+75 6e                   jne    be &lt;call_original&gt;
 
-00000040 &lt;check_attacker&gt;:
+00000050 &lt;check_attacker&gt;:
 8b 4d 0c                mov    ecx,DWORD PTR [ebp+0xc]
 85 c9                   test   ecx,ecx
-74 09                   je     50 &lt;null_attacker&gt;
+74 09                   je     60 &lt;null_attacker&gt;
 81 79 64 69 12 08 00    cmp    DWORD PTR [ecx+0x64],0x81269
-74 3d                   je     8d &lt;call_original&gt;
+74 5e                   je     be &lt;call_original&gt;
 
-00000050 &lt;null_attacker&gt;:
+00000060 &lt;null_attacker&gt;:
 8b 55 10                mov    edx,DWORD PTR [ebp+0x10]
 8b 4a 3c                mov    ecx,DWORD PTR [edx+0x3c]
 81 f9 88 13 00 00       cmp    ecx,0x1388
-74 2f                   je     8d &lt;call_original&gt;
+74 50                   je     be &lt;call_original&gt;
 81 f9 e2 13 00 00       cmp    ecx,0x13e2
-74 27                   je     8d &lt;call_original&gt;
+74 48                   je     be &lt;call_original&gt;
 81 f9 e3 13 00 00       cmp    ecx,0x13e3
-74 1f                   je     8d &lt;call_original&gt;
+74 40                   je     be &lt;call_original&gt;
+f6 82 c5 00 00 00 01    test   BYTE PTR [edx+0xc5],0x1
+74 18                   je     9f &lt;not_juggled&gt;
+8b 48 28                mov    ecx,DWORD PTR [eax+0x28]
+8b 49 2c                mov    ecx,DWORD PTR [ecx+0x2c]
+f6 81 80 00 00 00 10    test   BYTE PTR [ecx+0x80],0x10
+74 09                   je     9f &lt;not_juggled&gt;
+f6 81 86 00 00 00 01    test   BYTE PTR [ecx+0x86],0x1
+75 1f                   jne    be &lt;call_original&gt;
+
+0000009f &lt;not_juggled&gt;:
 c6 45 fc 01             mov    BYTE PTR [ebp-0x4],0x1
 83 3a 00                cmp    DWORD PTR [edx],0x0
-7f 12                   jg     89 &lt;has_damage&gt;
+7f 12                   jg     ba &lt;has_damage&gt;
 83 7a 04 00             cmp    DWORD PTR [edx+0x4],0x0
-7f 0c                   jg     89 &lt;has_damage&gt;
+7f 0c                   jg     ba &lt;has_damage&gt;
 83 7a 08 00             cmp    DWORD PTR [edx+0x8],0x0
-7f 06                   jg     89 &lt;has_damage&gt;
+7f 06                   jg     ba &lt;has_damage&gt;
 83 7a 0c 00             cmp    DWORD PTR [edx+0xc],0x0
-7e 04                   jle    8d &lt;call_original&gt;
+7e 04                   jle    be &lt;call_original&gt;
 
-00000089 &lt;has_damage&gt;:
+000000ba &lt;has_damage&gt;:
 c6 45 fd 01             mov    BYTE PTR [ebp-0x3],0x1
 
-0000008d &lt;call_original&gt;:
+000000be &lt;call_original&gt;:
 ff 75 18                push   DWORD PTR [ebp+0x18]
 ff 75 14                push   DWORD PTR [ebp+0x14]
 ff 75 10                push   DWORD PTR [ebp+0x10]
 ff 75 0c                push   DWORD PTR [ebp+0xc]
 ff 75 08                push   DWORD PTR [ebp+0x8]
-e8 fc ff ff ff          call   9d &lt;call_original+0x10&gt;
+e8 fc ff ff ff          call   ce &lt;call_original+0x10&gt;
 80 7d fc 01             cmp    BYTE PTR [ebp-0x4],0x1
-75 36                   jne    dd &lt;done&gt;
+75 36                   jne    10e &lt;done&gt;
 8b 45 08                mov    eax,DWORD PTR [ebp+0x8]
 8b 88 30 03 00 00       mov    ecx,DWORD PTR [eax+0x330]
 85 c9                   test   ecx,ecx
-74 06                   je     ba &lt;check_damage&gt;
+74 06                   je     eb &lt;check_damage&gt;
 80 79 10 02             cmp    BYTE PTR [ecx+0x10],0x2
-74 1d                   je     d7 &lt;count&gt;
+74 1d                   je     108 &lt;count&gt;
 
-000000ba &lt;check_damage&gt;:
+000000eb &lt;check_damage&gt;:
 80 7d fd 01             cmp    BYTE PTR [ebp-0x3],0x1
-74 17                   je     d7 &lt;count&gt;
+74 17                   je     108 &lt;count&gt;
 8b 48 28                mov    ecx,DWORD PTR [eax+0x28]
 85 c9                   test   ecx,ecx
-74 16                   je     dd &lt;done&gt;
+74 16                   je     10e &lt;done&gt;
 8b 49 2c                mov    ecx,DWORD PTR [ecx+0x2c]
 85 c9                   test   ecx,ecx
-74 0f                   je     dd &lt;done&gt;
+74 0f                   je     10e &lt;done&gt;
 83 b9 cc 01 00 00 00    cmp    DWORD PTR [ecx+0x1cc],0x0
-74 06                   je     dd &lt;done&gt;
+74 06                   je     10e &lt;done&gt;
 
-000000d7 &lt;count&gt;:
+00000108 &lt;count&gt;:
 ff 05 00 00 00 00       inc    DWORD PTR ds:0x0
 
-000000dd &lt;done&gt;:
+0000010e &lt;done&gt;:
 89 ec                   mov    esp,ebp
 5d                      pop    ebp
 c2 14 00                ret    0x14</value>
@@ -3799,83 +3809,92 @@ c7 44 24 20 00 00 00    mov    DWORD PTR [rsp+0x20],0x0
 48 89 cb                mov    rbx,rcx
 48 8b 05 00 00 00 00    mov    rax,QWORD PTR [rip+0x0]        # 17 &lt;_main+0x17&gt;
 48 85 c0                test   rax,rax
-0f 84 a4 00 00 00       je     c4 &lt;call_original&gt;
+0f 84 c0 00 00 00       je     e0 &lt;call_original&gt;
 48 3b 48 68             cmp    rcx,QWORD PTR [rax+0x68]
-0f 85 9a 00 00 00       jne    c4 &lt;call_original&gt;
+0f 85 b6 00 00 00       jne    e0 &lt;call_original&gt;
 48 39 d1                cmp    rcx,rdx
-0f 84 91 00 00 00       je     c4 &lt;call_original&gt;
+0f 84 ad 00 00 00       je     e0 &lt;call_original&gt;
 83 b9 11 11 11 11 00    cmp    DWORD PTR [rcx+0x11111111],0x0
-0f 8e 84 00 00 00       jle    c4 &lt;call_original&gt;
+0f 8e a0 00 00 00       jle    e0 &lt;call_original&gt;
 41 8b 40 3c             mov    eax,DWORD PTR [r8+0x3c]
 3d 88 13 00 00          cmp    eax,0x1388
-0f 84 ba 00 00 00       je     109 &lt;env&gt;
+0f 84 d6 00 00 00       je     125 &lt;env&gt;
 3d e2 13 00 00          cmp    eax,0x13e2
-0f 84 af 00 00 00       je     109 &lt;env&gt;
+0f 84 cb 00 00 00       je     125 &lt;env&gt;
 3d e3 13 00 00          cmp    eax,0x13e3
-0f 84 a4 00 00 00       je     109 &lt;env&gt;
+0f 84 c0 00 00 00       je     125 &lt;env&gt;
 48 8b 81 11 11 11 11    mov    rax,QWORD PTR [rcx+0x11111111]
 48 85 c0                test   rax,rax
 74 06                   je     77 &lt;check_action&gt;
 80 78 20 00             cmp    BYTE PTR [rax+0x20],0x0
-75 4d                   jne    c4 &lt;call_original&gt;
+75 69                   jne    e0 &lt;call_original&gt;
 
 0000000000000077 &lt;check_action&gt;:
 48 8b 81 11 11 11 11    mov    rax,QWORD PTR [rcx+0x11111111]
 48 8b 40 48             mov    rax,QWORD PTR [rax+0x48]
 f7 80 a4 00 00 00 00    test   DWORD PTR [rax+0xa4],0xc000
 c0 00 00 
-75 36                   jne    c4 &lt;call_original&gt;
+75 52                   jne    e0 &lt;call_original&gt;
+41 f6 80 c9 00 00 00    test   BYTE PTR [r8+0xc9],0x1
+01 
+74 12                   je     aa &lt;not_juggled&gt;
+f6 80 a0 00 00 00 10    test   BYTE PTR [rax+0xa0],0x10
+74 09                   je     aa &lt;not_juggled&gt;
+f6 80 a6 00 00 00 01    test   BYTE PTR [rax+0xa6],0x1
+75 36                   jne    e0 &lt;call_original&gt;
+
+00000000000000aa &lt;not_juggled&gt;:
 48 85 d2                test   rdx,rdx
-74 0c                   je     9f &lt;null_attacker&gt;
+74 0c                   je     bb &lt;null_attacker&gt;
 81 ba 11 11 11 11 69    cmp    DWORD PTR [rdx+0x11111111],0x81269
 12 08 00 
-74 25                   je     c4 &lt;call_original&gt;
+74 25                   je     e0 &lt;call_original&gt;
 
-000000000000009f &lt;null_attacker&gt;:
+00000000000000bb &lt;null_attacker&gt;:
 c6 44 24 20 01          mov    BYTE PTR [rsp+0x20],0x1
 41 83 38 00             cmp    DWORD PTR [r8],0x0
-7f 15                   jg     bf &lt;has_damage&gt;
+7f 15                   jg     db &lt;has_damage&gt;
 41 83 78 04 00          cmp    DWORD PTR [r8+0x4],0x0
-7f 0e                   jg     bf &lt;has_damage&gt;
+7f 0e                   jg     db &lt;has_damage&gt;
 41 83 78 08 00          cmp    DWORD PTR [r8+0x8],0x0
-7f 07                   jg     bf &lt;has_damage&gt;
+7f 07                   jg     db &lt;has_damage&gt;
 41 83 78 0c 00          cmp    DWORD PTR [r8+0xc],0x0
-7e 05                   jle    c4 &lt;call_original&gt;
+7e 05                   jle    e0 &lt;call_original&gt;
 
-00000000000000bf &lt;has_damage&gt;:
+00000000000000db &lt;has_damage&gt;:
 c6 44 24 21 01          mov    BYTE PTR [rsp+0x21],0x1
 
-00000000000000c4 &lt;call_original&gt;:
-e8 00 00 00 00          call   c9 &lt;call_original+0x5&gt;
+00000000000000e0 &lt;call_original&gt;:
+e8 00 00 00 00          call   e5 &lt;call_original+0x5&gt;
 80 7c 24 20 01          cmp    BYTE PTR [rsp+0x20],0x1
-75 33                   jne    103 &lt;done&gt;
+75 33                   jne    11f &lt;done&gt;
 48 8b 83 11 11 11 11    mov    rax,QWORD PTR [rbx+0x11111111]
 48 85 c0                test   rax,rax
-74 06                   je     e2 &lt;check_damage&gt;
+74 06                   je     fe &lt;check_damage&gt;
 80 78 20 02             cmp    BYTE PTR [rax+0x20],0x2
-74 1b                   je     fd &lt;count&gt;
+74 1b                   je     119 &lt;count&gt;
 
-00000000000000e2 &lt;check_damage&gt;:
+00000000000000fe &lt;check_damage&gt;:
 80 7c 24 21 01          cmp    BYTE PTR [rsp+0x21],0x1
-74 14                   je     fd &lt;count&gt;
+74 14                   je     119 &lt;count&gt;
 48 8b 83 11 11 11 11    mov    rax,QWORD PTR [rbx+0x11111111]
 48 8b 40 48             mov    rax,QWORD PTR [rax+0x48]
 83 b8 ec 01 00 00 00    cmp    DWORD PTR [rax+0x1ec],0x0
-74 06                   je     103 &lt;done&gt;
+74 06                   je     11f &lt;done&gt;
 
-00000000000000fd &lt;count&gt;:
-ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 103 &lt;done&gt;
+0000000000000119 &lt;count&gt;:
+ff 05 00 00 00 00       inc    DWORD PTR [rip+0x0]        # 11f &lt;done&gt;
 
-0000000000000103 &lt;done&gt;:
+000000000000011f &lt;done&gt;:
 48 83 c4 30             add    rsp,0x30
 5b                      pop    rbx
 c3                      ret
 
-0000000000000109 &lt;env&gt;:
-c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 110 &lt;env+0x7&gt;
-e8 00 00 00 00          call   115 &lt;env+0xc&gt;
-c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 11c &lt;env+0x13&gt;
-eb e5                   jmp    103 &lt;done&gt;</value>
+0000000000000125 &lt;env&gt;:
+c6 05 00 00 00 00 01    mov    BYTE PTR [rip+0x0],0x1        # 12c &lt;env+0x7&gt;
+e8 00 00 00 00          call   131 &lt;env+0xc&gt;
+c6 05 00 00 00 00 00    mov    BYTE PTR [rip+0x0],0x0        # 138 &lt;env+0x13&gt;
+eb e5                   jmp    11f &lt;done&gt;</value>
   </data>
   <data name="DSRKillBox" xml:space="preserve">
     <value>53                      push   rbx
